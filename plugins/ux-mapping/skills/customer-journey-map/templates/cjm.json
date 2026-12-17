@@ -1,0 +1,20 @@
+{
+  "title": "<Persona> <does what>: journey map",
+  "persona": { "name": "<Role or archetype>", "description": "<context in one line: device, situation, experience>" },
+  "scenario": "<what they are trying to get done, from trigger to outcome>",
+  "source": "<what this map is based on: 8 interviews + support tickets / analytics / team assumptions (to validate)>",
+  "stages": [
+    {
+      "name": "<Stage, e.g. Discover>",
+      "time": "<optional: day 1 / 5 min>",
+      "goal": "<what the user wants at this stage>",
+      "actions": ["<what they do>"],
+      "touchpoints": ["<where: Google, landing page, email, support chat>"],
+      "thoughts": ["<a real quote or a paraphrase from research>"],
+      "emotion": 0,
+      "emotionLabel": "<optional one word: curious / annoyed>",
+      "pains": ["<what goes wrong or costs effort>"],
+      "opportunities": ["<what the product could do about it>"]
+    }
+  ]
+}

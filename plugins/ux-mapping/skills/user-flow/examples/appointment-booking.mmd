@@ -1,0 +1,24 @@
+%% Illustrative example (not a real project): booking a first appointment at a clinic.
+%% Persona: new patient on mobile · Entry: Google search · Success: appointment confirmed
+flowchart LR
+    start([Entry: search result]) --> svc[Choose a service]
+    svc --> spec{Knows the doctor?}
+    spec -- Yes --> doc[Pick a doctor]
+    spec -- No --> any[Any available doctor]
+    doc --> slot[Pick a time slot]
+    any --> slot
+    slot --> free{Slot still free?}
+    free -- No --> taken[Slot taken: show the 3 nearest]
+    taken --> slot
+    free -- Yes --> acc{Has an account?}
+    acc -- Yes --> login[/Sign in with phone code/]
+    acc -- No --> guest[/Name and phone, no password/]
+    login --> confirm[Review and confirm]
+    guest --> confirm
+    confirm --> sms[[Send SMS and calendar invite]]
+    sms --> done([Success: appointment booked])
+
+    classDef happy stroke:#4f46e5,stroke-width:2px
+    classDef error stroke:#dc2626,stroke-dasharray:4 3
+    class svc,doc,slot,confirm,done happy
+    class taken error

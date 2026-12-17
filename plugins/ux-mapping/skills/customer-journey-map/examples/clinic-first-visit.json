@@ -1,0 +1,58 @@
+{
+  "title": "New patient books a first visit: journey map",
+  "persona": { "name": "New patient", "description": "on a phone, mild symptoms, never been to this clinic" },
+  "scenario": "From noticing a problem to coming back for a follow-up",
+  "source": "Illustrative example, not research data",
+  "stages": [
+    {
+      "name": "Notice", "time": "Day 0",
+      "goal": "Understand if this needs a doctor",
+      "actions": ["Searches symptoms", "Asks a friend"],
+      "touchpoints": ["Google", "Messenger"],
+      "thoughts": ["Is this serious or will it pass?"],
+      "emotion": -1, "emotionLabel": "worried",
+      "pains": ["Conflicting advice online"],
+      "opportunities": ["Symptom guide that ends in a clear 'book / wait' answer"]
+    },
+    {
+      "name": "Choose", "time": "Day 0",
+      "goal": "Find a clinic and a doctor to trust",
+      "actions": ["Compares 3 clinics", "Reads reviews"],
+      "touchpoints": ["Google Maps", "Clinic site"],
+      "thoughts": ["Which doctor actually treats this?"],
+      "emotion": 0,
+      "pains": ["Doctor profiles don't say what they treat"],
+      "opportunities": ["Filter doctors by symptom, not by title"]
+    },
+    {
+      "name": "Book", "time": "Day 0, 4 min",
+      "goal": "Get a slot that fits work hours",
+      "actions": ["Picks a slot", "Enters name and phone"],
+      "touchpoints": ["Booking flow", "SMS"],
+      "thoughts": ["Do I really have to create an account?"],
+      "emotion": -2, "emotionLabel": "annoyed",
+      "pains": ["Forced sign-up", "Slot taken at the last step"],
+      "opportunities": ["Guest booking", "Hold the slot for 5 minutes"]
+    },
+    {
+      "name": "Visit", "time": "Day 3",
+      "goal": "Get a diagnosis and a plan",
+      "actions": ["Arrives", "Fills a paper form", "Sees the doctor"],
+      "touchpoints": ["Reception", "Doctor"],
+      "thoughts": ["Finally someone explains it"],
+      "emotion": 1, "emotionLabel": "relieved",
+      "pains": ["Same data asked again on paper"],
+      "opportunities": ["Pre-fill the form from the booking"]
+    },
+    {
+      "name": "Follow up", "time": "Day 10",
+      "goal": "Know what to do next",
+      "actions": ["Looks for test results", "Books a follow-up"],
+      "touchpoints": ["Email", "Patient account"],
+      "thoughts": ["Where are my results?"],
+      "emotion": 0,
+      "pains": ["Results only by phone call"],
+      "opportunities": ["Results and next step in one message with a re-book link"]
+    }
+  ]
+}
