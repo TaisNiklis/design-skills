@@ -24,7 +24,9 @@
         "Refund rules (Q-03)",
         "Usability test plan"
       ]
-    }
+    },
+    "stageNote": "UI design is about two-thirds done. Search, slot picking and guest booking were approved on 17 December; pre-payment and 'Call me back' are in design now. Next comes the clickable prototype for the January usability test. The payment step waits for the provider's API docs.",
+    "stageSource": "call-05"
   },
   "team": [
     {
@@ -58,79 +60,98 @@
       "contact": "Slack #medvisit-dev"
     }
   ],
-  "goals": {
-    "problem": "Half of first-visit patients give up on online booking and call instead: they can't tell which doctor they need and are forced to register before seeing free slots.",
-    "business": [
-      "Move first-visit bookings from phone to self-service",
-      "Cut front-desk call load before the spring peak"
-    ],
-    "metrics": [
+  "scope": {
+    "note": "One design for responsive web and the iOS/Android app.",
+    "in": [
       {
-        "name": "First visits booked online",
-        "baseline": "38%",
-        "target": "60%",
+        "text": "Research: patient interviews, funnel analysis, journey map",
+        "status": "done",
+        "source": "res-01"
+      },
+      {
+        "text": "User flows and wireframes for the whole booking flow",
+        "status": "done",
+        "source": "call-04"
+      },
+      {
+        "text": "UI: doctor search and filters",
+        "status": "done",
+        "source": "call-05",
+        "refs": [
+          "F-01",
+          "F-02"
+        ]
+      },
+      {
+        "text": "UI: slot picking",
+        "status": "done",
+        "source": "call-05",
+        "refs": [
+          "F-03"
+        ]
+      },
+      {
+        "text": "UI: guest booking with SMS code",
+        "status": "done",
+        "source": "call-05",
+        "refs": [
+          "F-04"
+        ]
+      },
+      {
+        "text": "UI: pre-payment for selected services",
+        "status": "in-progress",
+        "refs": [
+          "F-05"
+        ]
+      },
+      {
+        "text": "UI: 'Call me back'",
+        "status": "in-progress",
+        "refs": [
+          "F-06"
+        ]
+      },
+      {
+        "text": "UI: confirmation and reminders",
+        "status": "planned",
+        "refs": [
+          "F-07"
+        ]
+      },
+      {
+        "text": "Clickable prototype and usability test",
+        "status": "planned"
+      },
+      {
+        "text": "Dev handoff and design QA",
+        "status": "planned"
+      }
+    ],
+    "out": [
+      {
+        "text": "Personal medical records",
+        "note": "Separate project next year",
         "source": "call-01",
         "by": "Olena K."
       },
       {
-        "name": "Booking flow completion",
-        "baseline": "41%",
-        "target": "65%",
-        "source": "call-02",
+        "text": "Clinic admin panel",
+        "note": "The front desk keeps the current panel",
+        "source": "call-01",
         "by": "Dmytro P."
       },
       {
-        "name": "Calls to front desk per week",
-        "baseline": "≈1,900",
-        "target": "−25%",
+        "text": "Online consultations",
+        "note": "Phase 2",
         "source": "call-02",
-        "by": "Iryna S."
-      }
-    ],
-    "users": [
-      "First-time patients who don't know which specialist they need",
-      "Returning patients booking a follow-up with the same doctor",
-      "Parents booking for a child"
-    ]
-  },
-  "scope": {
-    "in": [
-      "Doctor search and filters",
-      "Slot picking and booking confirmation",
-      "Guest booking without registration",
-      "Pre-payment for selected services",
-      "Responsive web and the iOS/Android app (shared design)"
-    ],
-    "out": [
-      "Personal medical records",
-      "Online consultations (phase 2)",
-      "Clinic admin panel"
-    ],
-    "deliverables": [
-      {
-        "name": "Research readout and CJM",
-        "status": "done",
-        "due": "2026-10-28"
+        "by": "Olena K."
       },
       {
-        "name": "User flows and wireframes",
-        "status": "done",
-        "due": "2026-11-26"
-      },
-      {
-        "name": "UI design, all states",
-        "status": "in-progress",
-        "due": "2027-01-16"
-      },
-      {
-        "name": "Clickable prototype and usability test",
-        "status": "planned",
-        "due": "2027-01-30"
-      },
-      {
-        "name": "Dev handoff and design QA",
-        "status": "planned",
-        "due": "2027-02-20"
+        "text": "'Notify me' when a full doctor gets a free slot",
+        "note": "Phase 2",
+        "source": "call-05",
+        "by": "Olena K."
       }
     ]
   },
@@ -144,13 +165,13 @@
     {
       "text": "Booking API returns slots for 14 days ahead only",
       "type": "tech",
-      "source": "call-03",
+      "source": "doc-api",
       "by": "Andrii M."
     },
     {
       "text": "Personal data consent must be a separate, unticked checkbox",
       "type": "legal",
-      "source": "call-04",
+      "source": "doc-02",
       "by": "Olena K."
     },
     {
@@ -276,7 +297,8 @@
       "answeredIn": "call-04",
       "topic": "tech",
       "askedBy": "us",
-      "answeredBy": "Andrii M."
+      "answeredBy": "Andrii M.",
+      "about": "F-04"
     },
     {
       "id": "Q-02",
@@ -286,7 +308,8 @@
       "status": "open",
       "source": "call-04",
       "topic": "payments",
-      "askedBy": "us"
+      "askedBy": "us",
+      "about": "F-05"
     },
     {
       "id": "Q-03",
@@ -296,7 +319,8 @@
       "status": "open",
       "source": "call-05",
       "topic": "payments",
-      "askedBy": "client"
+      "askedBy": "client",
+      "about": "F-05"
     },
     {
       "id": "Q-04",
@@ -305,7 +329,8 @@
       "status": "open",
       "source": "call-03",
       "topic": "content",
-      "askedBy": "us"
+      "askedBy": "us",
+      "about": "F-01"
     },
     {
       "id": "Q-05",
@@ -317,7 +342,29 @@
       "answeredIn": "call-05",
       "topic": "product",
       "askedBy": "us",
-      "answeredBy": "Olena K."
+      "answeredBy": "Olena K.",
+      "about": "F-03"
+    },
+    {
+      "id": "Q-06",
+      "text": "Who signs off the final UI: Olena alone, or with the medical director?",
+      "about": "project",
+      "topic": "process",
+      "askedBy": "us",
+      "owner": "Olena K.",
+      "due": "2027-01-08",
+      "status": "open",
+      "source": "call-05"
+    },
+    {
+      "id": "Q-07",
+      "text": "Can a registered patient cancel a booking online, or only by phone?",
+      "about": "R-02",
+      "topic": "product",
+      "askedBy": "us",
+      "owner": "Dmytro P.",
+      "status": "open",
+      "source": "call-05"
     }
   ],
   "actions": [
@@ -404,182 +451,6 @@
     {
       "term": "Front desk",
       "meaning": "Clinic reception that takes phone bookings"
-    }
-  ],
-  "inputs": [
-    {
-      "id": "IN-01",
-      "what": "Brief and goals deck",
-      "kind": "brief",
-      "from": "Olena K.",
-      "status": "received",
-      "date": "2026-10-10",
-      "link": "https://example.com/brief",
-      "source": "call-01"
-    },
-    {
-      "id": "IN-02",
-      "what": "Medvisit UI kit (Figma library)",
-      "kind": "brand",
-      "from": "Dmytro P.",
-      "status": "received",
-      "date": "2026-10-15",
-      "link": "https://www.figma.com/",
-      "source": "call-01"
-    },
-    {
-      "id": "IN-03",
-      "what": "Google Analytics and Hotjar access",
-      "kind": "access",
-      "from": "Dmytro P.",
-      "status": "received",
-      "date": "2026-10-16",
-      "source": "call-01"
-    },
-    {
-      "id": "IN-04",
-      "what": "Booking funnel export, Jan–Sep 2026",
-      "kind": "data",
-      "from": "Dmytro P.",
-      "status": "received",
-      "date": "2026-10-21",
-      "source": "call-01"
-    },
-    {
-      "id": "IN-05",
-      "what": "Front desk call reasons, two weeks of logs",
-      "kind": "research",
-      "from": "Iryna S.",
-      "status": "received",
-      "date": "2026-10-24",
-      "source": "call-01"
-    },
-    {
-      "id": "IN-06",
-      "what": "Booking API docs",
-      "kind": "tech",
-      "from": "Andrii M.",
-      "status": "received",
-      "date": "2026-11-14",
-      "link": "https://example.com/api",
-      "source": "call-03"
-    },
-    {
-      "id": "IN-07",
-      "what": "Consent wording from the legal team",
-      "kind": "legal",
-      "from": "Olena K.",
-      "status": "received",
-      "date": "2026-12-09",
-      "source": "call-04"
-    },
-    {
-      "id": "IN-08",
-      "what": "Payment provider API docs",
-      "kind": "tech",
-      "from": "Dmytro P.",
-      "status": "requested",
-      "due": "2026-12-23",
-      "source": "call-04",
-      "note": "Late; blocks the payment step"
-    },
-    {
-      "id": "IN-09",
-      "what": "Services that need pre-payment, with prices",
-      "kind": "content",
-      "from": "Olena K.",
-      "status": "requested",
-      "due": "2027-01-08",
-      "source": "call-05"
-    }
-  ],
-  "facts": [
-    {
-      "text": "72% of booking traffic is mobile",
-      "by": "Dmytro P.",
-      "evidence": "Google Analytics, Jan–Sep 2026",
-      "source": "call-01"
-    },
-    {
-      "text": "38% of first visits are booked online; the rest by phone",
-      "by": "Olena K.",
-      "source": "call-01"
-    },
-    {
-      "text": "Front desk takes about 1,900 calls a week; roughly a third are about booking",
-      "by": "Iryna S.",
-      "evidence": "Call logs, IN-05",
-      "source": "call-02"
-    },
-    {
-      "text": "CRM can create a patient record from a phone number (since the November update)",
-      "by": "Andrii M.",
-      "source": "call-04"
-    },
-    {
-      "text": "No-shows: 14% for consultations, 22% for ultrasound",
-      "by": "Dmytro P.",
-      "evidence": "CRM report, 2026",
-      "source": "call-05"
-    }
-  ],
-  "docs": [
-    {
-      "label": "Figma: booking redesign",
-      "url": "https://www.figma.com/",
-      "kind": "design",
-      "from": "us",
-      "date": "2026-11-03"
-    },
-    {
-      "label": "User flow (FigJam)",
-      "url": "https://www.figma.com/",
-      "kind": "design",
-      "from": "us",
-      "date": "2026-11-10"
-    },
-    {
-      "label": "Research readout",
-      "url": "https://example.com/readout",
-      "kind": "research",
-      "from": "us",
-      "date": "2026-10-28"
-    },
-    {
-      "label": "Customer journey map",
-      "url": "https://example.com/cjm",
-      "kind": "research",
-      "from": "us",
-      "date": "2026-10-28"
-    },
-    {
-      "label": "Brief and goals deck",
-      "url": "https://example.com/brief",
-      "kind": "client",
-      "from": "client",
-      "date": "2026-10-10"
-    },
-    {
-      "label": "Booking API docs",
-      "url": "https://example.com/api",
-      "kind": "tech",
-      "from": "client",
-      "date": "2026-11-14"
-    },
-    {
-      "label": "Statement of work",
-      "url": "https://example.com/sow",
-      "kind": "contract",
-      "from": "us",
-      "date": "2026-10-07",
-      "note": "Scope and payment stages"
-    },
-    {
-      "label": "Call recordings",
-      "url": "https://example.com/calls",
-      "kind": "meetings",
-      "from": "us",
-      "date": "2026-12-17"
     }
   ],
   "sources": [
@@ -701,23 +572,6 @@
       "type": "call"
     },
     {
-      "id": "doc-01",
-      "type": "document",
-      "date": "2026-11-20",
-      "title": "Symptom-to-specialty list",
-      "author": "Dmytro P.",
-      "summary": "The clinic's list of 120 symptoms mapped to 18 specialties, approved by the medical director.",
-      "link": "https://example.com/symptoms",
-      "changes": [
-        {
-          "kind": "changed",
-          "type": "feature",
-          "ref": "F-01",
-          "text": "Suggestions use the clinic's list, not free text"
-        }
-      ]
-    },
-    {
       "id": "call-04",
       "date": "2026-11-26",
       "title": "Wireframes sign-off",
@@ -762,18 +616,24 @@
       "type": "call"
     },
     {
-      "id": "doc-02",
-      "type": "document",
-      "date": "2026-12-09",
-      "title": "Consent wording from legal",
-      "author": "Olena K.",
-      "summary": "Final text of the personal data consent and the rule that it is a separate, unticked checkbox.",
+      "id": "email-01",
+      "type": "email",
+      "date": "2026-12-04",
+      "title": "Payment docs delayed",
+      "author": "Dmytro P.",
+      "summary": "The payment provider will send API docs only on 23 December, not on 9 December as planned.",
       "changes": [
         {
           "kind": "changed",
+          "type": "document",
+          "ref": "doc-payapi",
+          "text": "Payment API docs now due 23 Dec"
+        },
+        {
+          "kind": "changed",
           "type": "feature",
-          "ref": "F-04",
-          "text": "Consent text and checkbox rule added to guest booking"
+          "ref": "F-05",
+          "text": "Payment step depends on the late docs"
         }
       ]
     },
@@ -970,6 +830,18 @@
             "by": "Olena K.",
             "text": "UI approved; show 'next free date' on every doctor card"
           }
+        ],
+        "notes": [
+          {
+            "text": "The clinic's list maps 120 symptoms to 18 specialties",
+            "source": "doc-01",
+            "by": "Dmytro P."
+          },
+          {
+            "text": "In interviews, 6 of 8 patients searched by what hurts, not by specialty",
+            "source": "res-01",
+            "by": "Taisiia S."
+          }
         ]
       },
       {
@@ -1084,6 +956,13 @@
             "by": "Olena K.",
             "text": "Consent wording and checkbox rule added"
           }
+        ],
+        "notes": [
+          {
+            "text": "Forced sign-up was the biggest drop-off in the funnel",
+            "source": "res-01",
+            "by": "Taisiia S."
+          }
         ]
       },
       {
@@ -1117,10 +996,23 @@
             "text": "Pre-payment added to scope"
           },
           {
+            "date": "2026-12-04",
+            "source": "email-01",
+            "by": "Dmytro P.",
+            "text": "Provider's API docs delayed to 23 December"
+          },
+          {
             "date": "2026-12-17",
             "source": "call-05",
             "by": "Olena K.",
             "text": "Only for ultrasound and lab tests (D-05)"
+          }
+        ],
+        "notes": [
+          {
+            "text": "No-shows: 14% for consultations, 22% for ultrasound",
+            "source": "call-05",
+            "by": "Dmytro P."
           }
         ]
       },
@@ -1151,6 +1043,13 @@
             "by": "Iryna S.",
             "text": "New feature: a safety net for older patients (D-06)"
           }
+        ],
+        "notes": [
+          {
+            "text": "About a third of front-desk calls are about booking",
+            "source": "call-02",
+            "by": "Iryna S."
+          }
         ]
       },
       {
@@ -1173,6 +1072,270 @@
           }
         ]
       }
+    ],
+    "users": [
+      "First-time patients who don't know which specialist they need",
+      "Returning patients booking a follow-up with the same doctor",
+      "Parents booking for a child"
+    ],
+    "brief": {
+      "source": "doc-brief",
+      "problem": "Half of first-visit patients give up on online booking and call instead: they can't tell which doctor they need and are forced to register before seeing free slots.",
+      "business": [
+        "Move first-visit bookings from phone to self-service",
+        "Cut front-desk call load before the spring peak"
+      ],
+      "metrics": [
+        {
+          "name": "First visits booked online",
+          "baseline": "38%",
+          "target": "60%",
+          "source": "call-01",
+          "by": "Olena K."
+        },
+        {
+          "name": "Booking flow completion",
+          "baseline": "41%",
+          "target": "65%",
+          "source": "call-02",
+          "by": "Dmytro P."
+        },
+        {
+          "name": "Calls to front desk per week",
+          "baseline": "≈1,900",
+          "target": "−25%",
+          "source": "call-02",
+          "by": "Iryna S."
+        }
+      ]
+    },
+    "facts": [
+      {
+        "text": "72% of booking traffic is mobile",
+        "by": "Dmytro P.",
+        "evidence": "Google Analytics, Jan–Sep 2026",
+        "source": "doc-funnel"
+      },
+      {
+        "text": "38% of first visits are booked online; the rest by phone",
+        "by": "Olena K.",
+        "source": "call-01"
+      },
+      {
+        "text": "Front desk takes about 1,900 calls a week; roughly a third are about booking",
+        "by": "Iryna S.",
+        "evidence": "Front desk call logs, two weeks",
+        "source": "doc-calllogs"
+      },
+      {
+        "text": "CRM can create a patient record from a phone number (since the November update)",
+        "by": "Andrii M.",
+        "source": "call-04"
+      },
+      {
+        "text": "No-shows: 14% for consultations, 22% for ultrasound",
+        "by": "Dmytro P.",
+        "evidence": "CRM report, 2026",
+        "source": "call-05"
+      }
     ]
-  }
+  },
+  "docs": [
+    {
+      "id": "doc-brief",
+      "label": "Brief and goals deck",
+      "url": "https://example.com/brief",
+      "kind": "brief",
+      "from": "client",
+      "by": "Olena K.",
+      "date": "2026-10-10",
+      "status": "received",
+      "source": "call-01",
+      "comment": "12 slides: the problem (patients call instead of booking online), goals for 2027, target of 60% online first visits, the March release date. Slide 9 has the current funnel."
+    },
+    {
+      "id": "doc-uikit",
+      "label": "Medvisit UI kit (Figma library)",
+      "url": "https://www.figma.com/",
+      "kind": "design",
+      "from": "client",
+      "by": "Dmytro P.",
+      "date": "2026-10-15",
+      "status": "received",
+      "source": "call-01",
+      "comment": "Colours, type, buttons, inputs, cards. No date picker and no stepper: we design those and add them to the kit."
+    },
+    {
+      "id": "doc-analytics",
+      "label": "Google Analytics and Hotjar",
+      "url": "https://analytics.google.com/",
+      "kind": "access",
+      "from": "client",
+      "by": "Dmytro P.",
+      "date": "2026-10-16",
+      "status": "received",
+      "source": "call-01",
+      "comment": "Read access for Taisiia. Hotjar records only the booking pages."
+    },
+    {
+      "id": "doc-funnel",
+      "label": "Booking funnel export, Jan–Sep 2026",
+      "url": "https://example.com/funnel",
+      "kind": "data",
+      "from": "client",
+      "by": "Dmytro P.",
+      "date": "2026-10-21",
+      "status": "received",
+      "source": "call-01",
+      "comment": "Step-by-step conversion of the current booking flow, split by device. Source of the 41% completion and 72% mobile figures."
+    },
+    {
+      "id": "doc-calllogs",
+      "label": "Front desk call reasons, two weeks",
+      "url": "https://example.com/calls-log",
+      "kind": "data",
+      "from": "client",
+      "by": "Iryna S.",
+      "date": "2026-10-24",
+      "status": "received",
+      "source": "call-01",
+      "comment": "Reasons for about 3,800 calls, coded by the front desk. Booking questions are the largest group."
+    },
+    {
+      "id": "doc-api",
+      "label": "Booking API docs",
+      "url": "https://example.com/api",
+      "kind": "tech",
+      "from": "client",
+      "by": "Andrii M.",
+      "date": "2026-11-14",
+      "status": "received",
+      "source": "call-03",
+      "comment": "Endpoints for doctors, slots and bookings. Slots only 14 days ahead; no endpoint for waiting lists."
+    },
+    {
+      "id": "doc-01",
+      "label": "Symptom-to-specialty list",
+      "url": "https://example.com/symptoms",
+      "kind": "content",
+      "from": "client",
+      "by": "Dmytro P.",
+      "date": "2026-11-20",
+      "status": "received",
+      "source": "call-03",
+      "comment": "120 symptoms mapped to 18 specialties, approved by the medical director. The only allowed source for search suggestions.",
+      "changes": [
+        {
+          "kind": "changed",
+          "type": "feature",
+          "ref": "F-01",
+          "text": "Suggestions use the clinic's list, not free text"
+        }
+      ]
+    },
+    {
+      "id": "doc-02",
+      "label": "Consent wording from legal",
+      "url": "https://example.com/consent",
+      "kind": "legal",
+      "from": "client",
+      "by": "Olena K.",
+      "date": "2026-12-09",
+      "status": "received",
+      "source": "call-04",
+      "comment": "Final consent text in Ukrainian and English. Must be a separate, unticked checkbox; the link opens the full policy.",
+      "changes": [
+        {
+          "kind": "changed",
+          "type": "feature",
+          "ref": "F-04",
+          "text": "Consent text and checkbox rule added to guest booking"
+        }
+      ]
+    },
+    {
+      "id": "doc-payapi",
+      "label": "Payment provider API docs",
+      "kind": "tech",
+      "from": "client",
+      "by": "Dmytro P.",
+      "status": "requested",
+      "due": "2026-12-23",
+      "source": "call-04",
+      "comment": "Blocks the pre-payment step: we need the list of payment methods and the error codes."
+    },
+    {
+      "id": "doc-prices",
+      "label": "Services that need pre-payment, with prices",
+      "kind": "content",
+      "from": "client",
+      "by": "Olena K.",
+      "status": "requested",
+      "due": "2027-01-08",
+      "source": "call-05",
+      "comment": "To show the amount on the payment step and in the confirmation."
+    },
+    {
+      "id": "doc-figma",
+      "label": "Figma: booking redesign",
+      "url": "https://www.figma.com/",
+      "kind": "design",
+      "from": "us",
+      "by": "Taisiia S.",
+      "date": "2026-11-03",
+      "comment": "Pages: Flows, Wireframes, UI (approved screens are marked green), Components. Work in progress lives on the 'WIP' page."
+    },
+    {
+      "id": "doc-flow",
+      "label": "User flow (FigJam)",
+      "url": "https://www.figma.com/",
+      "kind": "design",
+      "from": "us",
+      "by": "Taisiia S.",
+      "date": "2026-11-10",
+      "comment": "The booking flow for guests and registered patients, with error branches. Updated after every review."
+    },
+    {
+      "id": "doc-readout",
+      "label": "Research readout",
+      "url": "https://example.com/readout",
+      "kind": "research",
+      "from": "us",
+      "by": "Taisiia S.",
+      "date": "2026-10-28",
+      "source": "res-01",
+      "comment": "Findings from 8 interviews and the funnel: two main drop-offs, quotes, and five opportunities ranked by impact."
+    },
+    {
+      "id": "doc-cjm",
+      "label": "Customer journey map",
+      "url": "https://example.com/cjm",
+      "kind": "research",
+      "from": "us",
+      "by": "Taisiia S.",
+      "date": "2026-10-28",
+      "source": "res-01",
+      "comment": "First-visit journey from symptom to visit, with emotions and pain points per stage."
+    },
+    {
+      "id": "doc-sow",
+      "label": "Statement of work",
+      "url": "https://example.com/sow",
+      "kind": "contract",
+      "from": "us",
+      "by": "Taisiia S.",
+      "date": "2026-10-07",
+      "comment": "Scope, deliverables and payment stages. Phase 2 items are listed as options."
+    },
+    {
+      "id": "doc-rec",
+      "label": "Call recordings",
+      "url": "https://example.com/calls",
+      "kind": "meetings",
+      "from": "us",
+      "by": "Taisiia S.",
+      "date": "2026-12-17",
+      "comment": "One folder per call, named by date. Transcripts sit next to the recordings."
+    }
+  ]
 }

@@ -3,133 +3,103 @@
 The passport is the one place where the current truth about a client project lives. It is not
 a task tracker, not a transcript archive and not a design file: it points to those.
 
-The page is one column throughout: sections follow one another, never side by side.
+The page is one column throughout: sections follow one another, never side by side. It has four
+tabs: **Overview**, **Project description** (with a page per role and per feature),
+**Documents** and **History**.
 
-## Provenance: every change says where, when and who
+**Tier** says how often a field turns up in charters, project posters, RAID logs, decision logs
+and client-call templates (see `research.md`): **core** in almost every source, fill it from
+the first call; **common** in most, fill it when it comes up; **situational**, leave it out
+rather than writing "n/a".
 
-Every item (decision, question, action, constraint, risk, fact, metric, role, feature and each
-entry in a `history`) carries:
+## Provenance: every fact says where, when and who
 
-- `source`: the id of an entry in `sources[]`, which says **where** and **when**: a call, a
-  document, research, an email, a chat or a workshop, with its date and title;
+Every item (scope line, decision, question, action, constraint, risk, fact, metric, note, role,
+feature and each `history` entry) carries:
+
+- `source`: the id of where it came from: a `sources[]` entry (call, research, email, chat,
+  workshop) or a `docs[]` entry (a document or link). The source gives **where** and **when**.
 - `by`: **who** decided it or said it.
 
-Roles and features keep a `history[]` of `{ date, source, by, text }`, newest last, so a
-feature's whole story (idea from research → approved on a call → changed by a client document)
-stays on the feature itself. Never overwrite a field silently: add a history entry.
-
-Fields are grouped by the tab they appear in. **Tier** says how often the field turns up in
-charters, project posters, RAID logs, decision logs and client-call templates (see
-`research.md`):
-
-- **core**: in almost every source; fill it from the first call.
-- **common**: in most sources; fill it when it comes up.
-- **situational**: only some projects need it; leave it out rather than writing "n/a".
+Roles and features keep a `history[]` of `{ date, source, by, text }`, oldest first, so their
+whole story stays on them. Never overwrite a field silently: add a history entry. Ids written
+in text (`Q-03`, `D-05`, `doc-01`) become links.
 
 ## Overview
 
-| Field | JSON | Tier | Why it is there |
+| Field | JSON | Tier | Why |
 |---|---|---|---|
-| Project name, client | `project.name`, `project.client` | core | What and for whom |
-| One-line summary | `project.summary` | core | What we are changing and why, in one sentence |
-| Phase | `project.phase` | core | Where we are now: discovery, research, UX, UI, test, handoff |
-| Health + note | `project.health`, `project.healthNote` | core | on-track / at-risk / off-track and the reason, so a risk is never hidden in a call log |
-| Start, deadline | `project.start`, `project.deadline` | core | The fixed dates |
-| Milestones | `milestones[]` | core | name, date, status (done / current / next) |
-| Next milestone | `project.nextMilestone` | common | The one date everyone is working towards |
-| Next call | `project.nextCall` | common | date, title, agenda: built from open questions and actions |
-| Since the last update | `sources[last].changes` | core | Rendered automatically from the latest source (`meta.updatedAfter`) |
-| Problem | `goals.problem` | core | The problem in the user's and business's terms |
-| Business goals | `goals.business[]` | core | What the client wants to achieve |
-| Success metrics | `goals.metrics[]` | common | name, baseline, target, source. Never invent a baseline |
-| Audience | `goals.users[]` | core | Who the product is for: segments, roles, situations |
-| Scope in / out | `scope.in[]`, `scope.out[]` | core | "Out" matters as much as "in": it stops scope creep |
-| Deliverables | `scope.deliverables[]` | core | name, status, due |
-| Team | `team[]` | core | name, role, side (us / client), who approves, how to reach them |
-| Constraints | `constraints[]` | core | tech, brand, legal, budget, time: each with its source call |
-| Risks | `risks[]` | common | text, impact, plan |
-| Action items | `actions[]` | core | text, owner, side, due, status: only the ones agreed on calls, not the whole task list |
-| Glossary | `glossary[]` | situational | The client's own words and abbreviations |
-| Assumptions | `assumptions[]` | situational | What we take as true without proof; turn each into a question when it matters |
+| Summary | `project.summary` | core | What we are changing and why, in one sentence |
+| Phase, health + note | `project.phase`, `.health`, `.healthNote` | core | on-track / at-risk / off-track and the reason |
+| Deadline, next milestone | `project.deadline`, `.nextMilestone`, `milestones[]` | core | The dates everyone works towards |
+| Next call | `project.nextCall` | common | date, title, agenda (from open questions and actions) |
+| Where we are now | `project.stageNote`, `.stageSource` | core | 2–4 sentences on the current stage; rewrite after every update |
+| Scope: in | `scope.in[]` | core | text, status (done / in-progress / planned), refs to features, source |
+| Scope: discussed, not in | `scope.out[]` | core | text, note (phase 2, separate project…), source, by: who ruled it out, and when |
+| Project team | `team[]` | core | name, role, side, who approves, how to reach them |
+| Risks | `risks[]` | common | text, impact, plan, source, by |
+| Constraints | `constraints[]` | core | type (tech, brand, legal, budget, time), text, source, by |
+| Assumptions | `assumptions[]` | situational | What we take as true without proof |
+| Glossary | `glossary[]` | situational | The client's own words |
 
 ## Project description
 
-| Field | JSON | Tier | Why it is there |
+The main view describes the product in detail; roles and features each get their own page.
+
+| Field | JSON | Tier | Why |
 |---|---|---|---|
-| What the product is | `product.description` | core | Two or three sentences: what it does, for whom, where it runs |
-| Platforms | `product.platforms[]` | core | Web, iOS, Android, admin panel… |
-| User roles | `product.roles[]` | core | id, name, description, `can[]`, `cannot[]`, source, by, `history[]` |
-| Features | `product.features[]` | core | id, name, area, status, where (screen or place in the product), Figma link, roles, summary, `how[]` (steps), `rules[]`, `refs[]` (decisions, questions), `history[]` |
+| What the product is | `product.description` | core | What it does, for whom, where it runs |
+| Platforms | `product.platforms[]` | core | Web, iOS, Android, admin… |
+| Who it is for | `product.users[]` | core | Segments and situations |
+| Brief | `product.brief` | core | `source` (the brief document), problem, business goals, metrics (name, baseline, target, source, by) |
+| What we know | `product.facts[]` | common | Facts and numbers from the client or research, each with source and by |
+| Project-wide questions | `questions[]` with `about: "project"` | core | Questions not about one role or feature |
+| User roles | `product.roles[]` | core | id, name, description, can[], cannot[], source, by, history[] |
+| Features | `product.features[]` | core | id, name, area, status, where, figma, roles[], summary, how[], rules[], notes[], refs[] (decisions), history[] |
 
-Feature `status`: idea, planned, designing, approved, in-dev, released. `area` groups features
-(Search, Booking, After booking…) and builds the index at the top of the tab.
+A **role page** shows the description, can / cannot, the features that list this role, the
+questions about it, its history and the documents it draws on.
 
-Update a feature after **any** source, not only calls: a client document that changes a rule,
-research that adds a step, an email that moves a feature out of scope.
+A **feature page** shows the summary, where it lives, for which roles, how it works, rules, what
+we know (`notes[]`), its questions (open and answered), the decisions in `refs`, its history of
+changes and the documents it draws on.
 
-## From the client
+Feature `status`: idea, planned, designing, approved, in-dev, released.
 
-| Field | JSON | Tier | Why it is there |
-|---|---|---|---|
-| Materials and access | `inputs[]` | core | what, kind, from whom, status (requested / received), date or due, link, source call |
-| Facts and numbers | `facts[]` | common | What the client told us (traffic split, conversion, call volume), who said it and what it rests on |
+## Questions
 
-Typical `inputs` for a product-design project:
+`questions[]`: id, text, `about` (`"project"`, a role id or a feature id), topic, askedBy (us /
+client), owner, due, status (open / answered), answer, answeredIn, answeredBy, source.
 
-- **brief**: brief, goals deck, previous RFP.
-- **brand**: brand book, UI kit or design system, fonts, logo files, image library.
-- **access**: analytics (GA, Mixpanel, Amplitude), heatmaps (Hotjar, Clarity), Figma, staging, admin panel, CMS.
-- **data**: funnel exports, support tickets, call-centre logs, NPS and reviews, app-store reviews.
-- **research**: earlier research reports, personas, CJMs, competitor lists.
-- **tech**: API docs, data model, platform limits, release process.
-- **content**: texts, prices, legal copy, translations.
-- **legal**: consent wording, regulatory requirements, accessibility level.
+A question is shown on the page of what it is about, and again in History → Questions, where
+all of them can be filtered by open / answered. It is closed only by an answer. Anything still
+being discussed is a question, not a decision.
 
-## Questions (question bank)
+## Documents
 
-| Field | JSON | Tier |
-|---|---|---|
-| id, text | `questions[].id`, `.text` | core |
-| status: open / answered | `.status` | core |
-| owner (who must answer), due | `.owner`, `.due` | core |
-| answer and the call it was answered in | `.answer`, `.answeredIn` | core |
-| topic | `.topic` | common |
-| who asked: us / client | `.askedBy` | common |
+`docs[]`: id, label, url, kind (brief, design, access, data, tech, content, legal, research,
+contract, meetings), from (client / us), by, date, status (received / requested), due,
+`comment` (what is inside, in detail, and what matters in it), source (the call where it was
+asked for or handed over), optional `changes[]` when the document itself changed something.
 
-Rule: a question is closed only by an answer, never by being forgotten. Anything still being
-discussed on a call is a question, not a decision.
+Requested documents show first, with their due date. Each document lists where it is used,
+computed from every `source` that points at it. There is no separate "from the client" list:
+materials, accesses and links are all documents.
 
-## Decisions (decision bank)
+## History
 
-| Field | JSON | Tier |
-|---|---|---|
-| id, date, decision | `decisions[].id`, `.date`, `.text` | core |
-| why | `.why` | core |
-| who approved | `.by` | core |
-| source call | `.source` | core |
-| alternatives considered | `.alternatives[]` | common |
-| replaces / replaced by | `.supersedes`, `.status: "superseded"` | common |
-
-Rule: never delete a decision. When it changes, add a new one with `supersedes` and mark the
-old one `superseded`, so "why did we do it this way?" has an answer months later.
-
-## Documents and links
-
-`docs[]`: label, url, kind (design, research, client, tech, contract, meetings), from (us /
-client), date, note. One list, grouped by kind, so nobody searches chat history for a link.
-
-## History (sources)
-
-`sources[]`: id, type (call, document, research, email, chat, workshop), date, title,
-participants (calls) or author (documents, research), summary (2–3 sentences), optional link,
-and `changes[]`. Each change is `{ kind: added | changed | closed | removed, type, ref, text }`;
-`ref` points at a decision, question, action, input, role or feature id. Older passports keep
-calls in `calls[]`; the renderer reads both.
+- **Timeline**: `sources[]` (id, type, date, title, participants or author, summary, link,
+  `changes[]`) plus documents that have `changes[]`, newest first, with the next call on top.
+  A change is `{ kind: added | changed | closed | removed, type, ref, text }`.
+- **Decisions**: `decisions[]` (id, date, text, why, alternatives[], by, source, supersedes,
+  status). Never delete: supersede.
+- **Questions**: all of them.
+- **Next steps**: `actions[]` (id, text, owner, side, due, status, source).
 
 ## What stays out
 
-- Full transcripts and recordings: link them in `docs` or `calls[].recording`.
-- The whole task backlog: it lives in the tracker; the passport keeps only agreed next steps.
-- Design iterations and screenshots: they live in Figma; the passport links the file.
+- Full transcripts and recordings: link them in `docs`.
+- The whole task backlog: the tracker has it; the passport keeps agreed next steps.
+- Design iterations: Figma has them; the passport links the file.
 - Personal opinions about people. In a passport shared with the client, also budget and
   internal notes.
