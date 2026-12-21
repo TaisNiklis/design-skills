@@ -11,13 +11,13 @@
       "name": "portfolio",
       "source": "./plugins/portfolio",
       "description": "Portfolio work: write product-design case studies and turn UI into presentation shots (SVG).",
-      "version": "0.2.0"
+      "version": "0.2.1"
     },
     {
       "name": "ux-mapping",
       "source": "./plugins/ux-mapping",
       "description": "UX artefacts: user flows, customer journey maps and swimlane journey maps, as data first, then FigJam boards and SVG for cases.",
-      "version": "0.2.0"
+      "version": "0.3.0"
     }
   ]
 }

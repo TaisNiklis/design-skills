@@ -14,9 +14,14 @@
 | Current state ("as is") | How work is split today, with real handoffs and workarounds | Research synthesis, process audit, a case's "problem" section. **Default** |
 | Future state ("to be") | Who does what after the redesign | A case's "solution" section; pair it with the as-is map so the removed handoffs and manual work are visible |
 
+## Scenario boundaries
+Name where the map starts (the trigger: "Customer leaves a request") and where it ends (the
+outcome: "Kitchen installed and paid"). Things after the end (warranty, returns, repeat
+orders) are a second map, unless the brief is about them. If the user isn't sure, end at the
+moment the customer considers the job done and say what was left out.
+
 ## Lanes
-A lane is anyone or anything that acts in the scenario. 3–6 lanes; more than that, split the
-map by sub-scenario or merge roles that always act together.
+A lane is anyone or anything that acts in the scenario. 3–6 lanes read well.
 
 | `kind` | Who | Examples |
 |---|---|---|
@@ -31,6 +36,17 @@ internal admin, they can be two `platform` lanes.
 
 Name lanes by **role**, not by person ("Support agent", not "Olena").
 
+### Too many roles
+Real processes often have 8–10 roles. Options, in order:
+1. **Merge roles that act at different steps** into one lane and name both: "Field crews
+   (measurer, installers)" when the measurer works at step 2 and the installers at step 6.
+   Say which role does what in the item ("Measurer photographs walls").
+2. **Merge roles that always act together** ("Designer & workshop").
+3. **Group external parties** into one `external` lane ("Contractors: carrier, stone
+   supplier") unless a handoff between two of them matters.
+4. Still more than 6: an **overview map** with merged lanes plus a **detail map** per phase
+   (e.g. "Sale" and "Fulfilment"), each with its own lanes.
+
 ## Steps
 Steps are moments of the interaction, named from the scenario's point of view, in time order.
 Typical sets, adapt them:
@@ -39,6 +55,13 @@ Typical sets, adapt them:
 - B2B onboarding: Sign → Set up account → Import data → Train the team → First use → Review
 - Internal request: Submit → Triage → Approve → Fulfil → Close
 4–7 steps. A step where every lane is busy and arrows cross is two steps.
+
+### Long processes
+A process of weeks (order → production → delivery → installation) still fits 5–7 steps:
+merge stretches where nothing changes hands ("Prepay and produce"), and put the duration in
+`time` ("Weeks 2–5"). Leave `time` out when it isn't known; don't write `[TODO]` there. More
+than 7 steps that all matter: split into two maps by phase, with the last step of the first
+map repeated as the first step of the second.
 
 ## Cells
 - What **this lane** does at **this step**. Verb first, 3–8 words, at most 3 items.
@@ -50,18 +73,36 @@ Typical sets, adapt them:
 ## Marks
 | `mark` | Means | Look for |
 |---|---|---|
+| `gap` | Should happen at this step and doesn't: the system, or a person, is silent | No status update, no reminder, no notification, no one tells the next role. Write what *should* happen ("Tells the customer the delivery date"); the map labels it "Missing" |
 | `pain` | Goes wrong inside this lane | Errors, rework, a customer giving up |
 | `manual` | A person does by hand what the platform could do | Retyping, calling to confirm, copying between systems, spreadsheets on the side |
 | `wait` | This lane waits for another one | "Waits for a call", "waits for approval" |
 
-Marks are the raw material for the insight: manual work and waits are what a redesign usually
-removes. Keep marks for real problems; a map with every item marked says nothing.
+An item can carry several marks, most important first: `"mark": ["manual", "pain"]` (answers
+status calls by hand, and it hurts). The first one sets the colour; the others are named.
+
+Marks are the raw material for the insight: gaps, manual work and waits are what a redesign
+usually removes. Keep marks for real problems; a map with every item marked says nothing.
+When half the cells are marked, keep the strongest mark per item and move the rest to
+step-level pains.
+
+## Assumptions
+`"assumption": true` on an item the material doesn't back (the map shows "?"). Use it item by
+item, not only in `source`: the team can then confirm or strike each one in the session.
 
 ## Handoffs
 A handoff is anything that passes from one lane to another at a step: data, a request, a
 document, a call, a notification, a physical thing.
 - `from`, `to` (lane ids) and `what` (2–4 words: "booking request", "paper form").
-- At most 3 per step. Each is drawn as an arrow from the source cell to the target cell.
+- At most 3 per step. Each is drawn as an arrow from the source cell's "→ Lane · what" line
+  to the target card, entering it from the side.
+- `toItem`: the index (from 0) of the card in the target cell that the handoff triggers.
+  Default: the first card.
+- `missing: true`: a handoff that should happen and doesn't (the carrier agrees a date with
+  the customer, and the team never hears). Drawn dashed red. Pair it with a `gap` item in the
+  lane that should send it.
+- A handoff into a lane that does nothing at that step gets an automatic "Receives: what"
+  item; better to write what that lane does with it.
 - Look for: handoffs that go through a person when they could go through the platform,
   handoffs that go back and forth, handoffs with no clear receiver.
 
@@ -95,8 +136,10 @@ if they need one, and add it in Figma.
 - [ ] 4–7 steps, named as moments of the interaction, in time order
 - [ ] Every lane acts in at least one step; empty cells are deliberate
 - [ ] Every handoff has `from`, `to` and `what`; ≤ 3 per step
+- [ ] Where the system or a person is silent, there is a `gap` item and/or a `missing` handoff
 - [ ] Manual work, waits and pains are marked where they happen, not everywhere
 - [ ] Every step-level pain has an opportunity or a `[TODO]`
-- [ ] No invented facts or numbers; assumptions are labelled
+- [ ] No invented facts or numbers; items not backed by the material have `assumption: true`
+- [ ] `lang` matches the people who will read the map
 - [ ] Cells are short (≤ 3 items, 3–8 words each); readable at the target size
 - [ ] The 2–3 key moments are named in the report

@@ -155,7 +155,9 @@
         if (!L) { L = { top, x: q.left - R0.left, h: q.height, s: '' }; lines.push(L); }
         L.s += s[i];
       }
-      const fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+      // Keep the whole font stack (first family first, for Figma) so the SVG falls back
+      // gracefully where that font isn't installed.
+      const fam = cs.fontFamily.split(',').map(f => f.replace(/["']/g, '').trim()).filter(Boolean).map(f => (/\s/.test(f) ? `'${f}'` : f)).join(', ');
       const c = color(cs.color);
       const tt = cs.textTransform;
       const ls = parseFloat(cs.letterSpacing) || 0;
