@@ -69,19 +69,22 @@
         "name": "First visits booked online",
         "baseline": "38%",
         "target": "60%",
-        "source": "call-01"
+        "source": "call-01",
+        "by": "Olena K."
       },
       {
         "name": "Booking flow completion",
         "baseline": "41%",
         "target": "65%",
-        "source": "call-02"
+        "source": "call-02",
+        "by": "Dmytro P."
       },
       {
         "name": "Calls to front desk per week",
         "baseline": "≈1,900",
         "target": "−25%",
-        "source": "call-02"
+        "source": "call-02",
+        "by": "Iryna S."
       }
     ],
     "users": [
@@ -135,22 +138,26 @@
     {
       "text": "Use the existing Medvisit UI kit; new components only where the kit has none",
       "type": "brand",
-      "source": "call-01"
+      "source": "call-01",
+      "by": "Olena K."
     },
     {
       "text": "Booking API returns slots for 14 days ahead only",
       "type": "tech",
-      "source": "call-03"
+      "source": "call-03",
+      "by": "Andrii M."
     },
     {
       "text": "Personal data consent must be a separate, unticked checkbox",
       "type": "legal",
-      "source": "call-04"
+      "source": "call-04",
+      "by": "Olena K."
     },
     {
       "text": "Release before the March peak; dev needs designs by 16 January",
       "type": "time",
-      "source": "call-01"
+      "source": "call-01",
+      "by": "Olena K."
     }
   ],
   "milestones": [
@@ -268,7 +275,8 @@
       "source": "call-03",
       "answeredIn": "call-04",
       "topic": "tech",
-      "askedBy": "us"
+      "askedBy": "us",
+      "answeredBy": "Andrii M."
     },
     {
       "id": "Q-02",
@@ -308,7 +316,8 @@
       "source": "call-03",
       "answeredIn": "call-05",
       "topic": "product",
-      "askedBy": "us"
+      "askedBy": "us",
+      "answeredBy": "Olena K."
     }
   ],
   "actions": [
@@ -372,13 +381,15 @@
       "text": "Payment step slips past the 16 January handoff",
       "impact": "high",
       "mitigation": "Hand off booking without payment first; payment as a second package",
-      "source": "call-05"
+      "source": "call-05",
+      "by": "Taisiia S."
     },
     {
       "text": "UI kit has no date-picker for slots",
       "impact": "medium",
       "mitigation": "Design one component and add it to the kit",
-      "source": "call-03"
+      "source": "call-03",
+      "by": "Andrii M."
     }
   ],
   "glossary": [
@@ -393,173 +404,6 @@
     {
       "term": "Front desk",
       "meaning": "Clinic reception that takes phone bookings"
-    }
-  ],
-  "calls": [
-    {
-      "id": "call-01",
-      "date": "2026-10-14",
-      "title": "Kickoff",
-      "participants": [
-        "Olena K.",
-        "Dmytro P.",
-        "Taisiia S."
-      ],
-      "summary": "Agreed the goal (more first visits booked online), the deadline and mobile first.",
-      "changes": [
-        {
-          "kind": "added",
-          "type": "decision",
-          "ref": "D-01",
-          "text": "Mobile first"
-        },
-        {
-          "kind": "added",
-          "type": "metric",
-          "text": "Target: 60% of first visits booked online"
-        },
-        {
-          "kind": "added",
-          "type": "deadline",
-          "text": "Designs to dev by 16 January"
-        }
-      ]
-    },
-    {
-      "id": "call-02",
-      "date": "2026-10-28",
-      "title": "Research readout",
-      "participants": [
-        "Olena K.",
-        "Dmytro P.",
-        "Iryna S.",
-        "Taisiia S."
-      ],
-      "summary": "Presented 8 interviews and funnel data. Two main drop-offs: choosing a specialist and forced sign-up.",
-      "changes": [
-        {
-          "kind": "added",
-          "type": "decision",
-          "ref": "D-02",
-          "text": "Search by symptom"
-        },
-        {
-          "kind": "added",
-          "type": "metric",
-          "text": "Baseline: 41% booking completion"
-        }
-      ]
-    },
-    {
-      "id": "call-03",
-      "date": "2026-11-12",
-      "title": "Concepts and flows",
-      "participants": [
-        "Olena K.",
-        "Dmytro P.",
-        "Andrii M.",
-        "Taisiia S."
-      ],
-      "summary": "Reviewed three flow concepts. Dev raised the 14-day slot limit. Registration kept for now, pending a CRM check.",
-      "changes": [
-        {
-          "kind": "added",
-          "type": "decision",
-          "ref": "D-03",
-          "text": "Registration before booking"
-        },
-        {
-          "kind": "added",
-          "type": "constraint",
-          "text": "Slots for 14 days only"
-        },
-        {
-          "kind": "added",
-          "type": "question",
-          "ref": "Q-01",
-          "text": "CRM record from phone number?"
-        }
-      ]
-    },
-    {
-      "id": "call-04",
-      "date": "2026-11-26",
-      "title": "Wireframes sign-off",
-      "participants": [
-        "Olena K.",
-        "Dmytro P.",
-        "Andrii M.",
-        "Taisiia S."
-      ],
-      "summary": "Wireframes approved. CRM can work from a phone number, so registration moves after the visit.",
-      "changes": [
-        {
-          "kind": "changed",
-          "type": "decision",
-          "ref": "D-04",
-          "text": "Guest booking replaces forced registration (D-03)"
-        },
-        {
-          "kind": "closed",
-          "type": "question",
-          "ref": "Q-01",
-          "text": "CRM: yes"
-        },
-        {
-          "kind": "added",
-          "type": "scope",
-          "text": "Pre-payment for selected services is now in scope"
-        },
-        {
-          "kind": "added",
-          "type": "question",
-          "ref": "Q-02",
-          "text": "Payment provider and methods"
-        }
-      ]
-    },
-    {
-      "id": "call-05",
-      "date": "2026-12-17",
-      "title": "UI review #1",
-      "participants": [
-        "Olena K.",
-        "Dmytro P.",
-        "Iryna S.",
-        "Taisiia S."
-      ],
-      "summary": "Search and slot screens approved with small fixes. Pre-payment limited to tests. Payment docs are late, so the payment step is at risk.",
-      "changes": [
-        {
-          "kind": "added",
-          "type": "decision",
-          "ref": "D-05",
-          "text": "Pre-payment only for ultrasound and lab tests"
-        },
-        {
-          "kind": "added",
-          "type": "decision",
-          "ref": "D-06",
-          "text": "'Call me back' on every step"
-        },
-        {
-          "kind": "closed",
-          "type": "question",
-          "ref": "Q-05",
-          "text": "Show next free date; 'Notify me' in phase 2"
-        },
-        {
-          "kind": "added",
-          "type": "question",
-          "ref": "Q-03",
-          "text": "Refund rules for pre-paid tests"
-        },
-        {
-          "kind": "changed",
-          "type": "status",
-          "text": "Health: on track → at risk (payment docs late)"
-        }
-      ]
     }
   ],
   "inputs": [
@@ -737,5 +581,598 @@
       "from": "us",
       "date": "2026-12-17"
     }
-  ]
+  ],
+  "sources": [
+    {
+      "id": "call-01",
+      "date": "2026-10-14",
+      "title": "Kickoff",
+      "participants": [
+        "Olena K.",
+        "Dmytro P.",
+        "Taisiia S."
+      ],
+      "summary": "Agreed the goal (more first visits booked online), the deadline and mobile first.",
+      "changes": [
+        {
+          "kind": "added",
+          "type": "decision",
+          "ref": "D-01",
+          "text": "Mobile first"
+        },
+        {
+          "kind": "added",
+          "type": "metric",
+          "text": "Target: 60% of first visits booked online"
+        },
+        {
+          "kind": "added",
+          "type": "deadline",
+          "text": "Designs to dev by 16 January"
+        }
+      ],
+      "type": "call"
+    },
+    {
+      "id": "res-01",
+      "type": "research",
+      "date": "2026-10-27",
+      "title": "Patient interviews and funnel analysis",
+      "author": "Taisiia S.",
+      "summary": "8 interviews with first-time patients and the booking funnel for Jan–Sep. Two big drop-offs: choosing a specialist and forced sign-up. Parents often book for a child.",
+      "link": "https://example.com/readout",
+      "changes": [
+        {
+          "kind": "added",
+          "type": "role",
+          "ref": "R-02",
+          "text": "Registered patients book for family members"
+        },
+        {
+          "kind": "added",
+          "type": "feature",
+          "ref": "F-01",
+          "text": "Idea: search by symptom"
+        },
+        {
+          "kind": "added",
+          "type": "feature",
+          "ref": "F-07",
+          "text": "Reminders: patients forget visits booked weeks ahead"
+        }
+      ]
+    },
+    {
+      "id": "call-02",
+      "date": "2026-10-28",
+      "title": "Research readout",
+      "participants": [
+        "Olena K.",
+        "Dmytro P.",
+        "Iryna S.",
+        "Taisiia S."
+      ],
+      "summary": "Presented 8 interviews and funnel data. Two main drop-offs: choosing a specialist and forced sign-up.",
+      "changes": [
+        {
+          "kind": "added",
+          "type": "decision",
+          "ref": "D-02",
+          "text": "Search by symptom"
+        },
+        {
+          "kind": "added",
+          "type": "metric",
+          "text": "Baseline: 41% booking completion"
+        }
+      ],
+      "type": "call"
+    },
+    {
+      "id": "call-03",
+      "date": "2026-11-12",
+      "title": "Concepts and flows",
+      "participants": [
+        "Olena K.",
+        "Dmytro P.",
+        "Andrii M.",
+        "Taisiia S."
+      ],
+      "summary": "Reviewed three flow concepts. Dev raised the 14-day slot limit. Registration kept for now, pending a CRM check.",
+      "changes": [
+        {
+          "kind": "added",
+          "type": "decision",
+          "ref": "D-03",
+          "text": "Registration before booking"
+        },
+        {
+          "kind": "added",
+          "type": "constraint",
+          "text": "Slots for 14 days only"
+        },
+        {
+          "kind": "added",
+          "type": "question",
+          "ref": "Q-01",
+          "text": "CRM record from phone number?"
+        }
+      ],
+      "type": "call"
+    },
+    {
+      "id": "doc-01",
+      "type": "document",
+      "date": "2026-11-20",
+      "title": "Symptom-to-specialty list",
+      "author": "Dmytro P.",
+      "summary": "The clinic's list of 120 symptoms mapped to 18 specialties, approved by the medical director.",
+      "link": "https://example.com/symptoms",
+      "changes": [
+        {
+          "kind": "changed",
+          "type": "feature",
+          "ref": "F-01",
+          "text": "Suggestions use the clinic's list, not free text"
+        }
+      ]
+    },
+    {
+      "id": "call-04",
+      "date": "2026-11-26",
+      "title": "Wireframes sign-off",
+      "participants": [
+        "Olena K.",
+        "Dmytro P.",
+        "Andrii M.",
+        "Taisiia S."
+      ],
+      "summary": "Wireframes approved. CRM can work from a phone number, so registration moves after the visit.",
+      "changes": [
+        {
+          "kind": "changed",
+          "type": "decision",
+          "ref": "D-04",
+          "text": "Guest booking replaces forced registration (D-03)"
+        },
+        {
+          "kind": "closed",
+          "type": "question",
+          "ref": "Q-01",
+          "text": "CRM: yes"
+        },
+        {
+          "kind": "added",
+          "type": "scope",
+          "text": "Pre-payment for selected services is now in scope"
+        },
+        {
+          "kind": "added",
+          "type": "question",
+          "ref": "Q-02",
+          "text": "Payment provider and methods"
+        },
+        {
+          "kind": "changed",
+          "type": "role",
+          "ref": "R-01",
+          "text": "Guests can book without an account"
+        }
+      ],
+      "type": "call"
+    },
+    {
+      "id": "doc-02",
+      "type": "document",
+      "date": "2026-12-09",
+      "title": "Consent wording from legal",
+      "author": "Olena K.",
+      "summary": "Final text of the personal data consent and the rule that it is a separate, unticked checkbox.",
+      "changes": [
+        {
+          "kind": "changed",
+          "type": "feature",
+          "ref": "F-04",
+          "text": "Consent text and checkbox rule added to guest booking"
+        }
+      ]
+    },
+    {
+      "id": "call-05",
+      "date": "2026-12-17",
+      "title": "UI review #1",
+      "participants": [
+        "Olena K.",
+        "Dmytro P.",
+        "Iryna S.",
+        "Taisiia S."
+      ],
+      "summary": "Search and slot screens approved with small fixes. Pre-payment limited to tests. Payment docs are late, so the payment step is at risk.",
+      "changes": [
+        {
+          "kind": "added",
+          "type": "decision",
+          "ref": "D-05",
+          "text": "Pre-payment only for ultrasound and lab tests"
+        },
+        {
+          "kind": "added",
+          "type": "decision",
+          "ref": "D-06",
+          "text": "'Call me back' on every step"
+        },
+        {
+          "kind": "added",
+          "type": "feature",
+          "ref": "F-06",
+          "text": "New feature: Call me back"
+        },
+        {
+          "kind": "closed",
+          "type": "question",
+          "ref": "Q-05",
+          "text": "Show next free date; 'Notify me' in phase 2"
+        },
+        {
+          "kind": "added",
+          "type": "question",
+          "ref": "Q-03",
+          "text": "Refund rules for pre-paid tests"
+        },
+        {
+          "kind": "changed",
+          "type": "status",
+          "text": "Health: on track → at risk (payment docs late)"
+        }
+      ],
+      "type": "call"
+    }
+  ],
+  "product": {
+    "description": "Online booking for Medvisit clinics: patients find a doctor by symptom or specialty, pick a slot and book a first or follow-up visit on the web or in the iOS/Android app, then get a confirmation and reminders. Bookings go straight into the clinic CRM.",
+    "platforms": [
+      "Responsive web",
+      "iOS app",
+      "Android app"
+    ],
+    "roles": [
+      {
+        "id": "R-01",
+        "name": "Guest patient",
+        "description": "Not signed in. Usually books a first visit.",
+        "can": [
+          "Search doctors and see free slots",
+          "Book with a phone number and an SMS code",
+          "Ask for a call back"
+        ],
+        "cannot": [
+          "See past visits",
+          "Book for someone else"
+        ],
+        "source": "call-04",
+        "by": "Olena K.",
+        "history": [
+          {
+            "date": "2026-11-12",
+            "source": "call-03",
+            "by": "Dmytro P.",
+            "text": "Had to register before booking (D-03)"
+          },
+          {
+            "date": "2026-11-26",
+            "source": "call-04",
+            "by": "Olena K.",
+            "text": "Can book without an account; the account is created after the visit (D-04)"
+          }
+        ]
+      },
+      {
+        "id": "R-02",
+        "name": "Registered patient",
+        "description": "Has an account, usually after the first visit.",
+        "can": [
+          "Everything a guest can",
+          "See and repeat past bookings",
+          "Book for family members, including children"
+        ],
+        "source": "res-01",
+        "by": "Taisiia S.",
+        "history": [
+          {
+            "date": "2026-10-14",
+            "source": "call-01",
+            "by": "Olena K.",
+            "text": "Role defined at kickoff"
+          },
+          {
+            "date": "2026-10-27",
+            "source": "res-01",
+            "by": "Taisiia S.",
+            "text": "Added booking for family members: parents often book for a child"
+          }
+        ]
+      },
+      {
+        "id": "R-03",
+        "name": "Front desk administrator",
+        "description": "Works in the clinic admin panel (out of scope); handles call-back requests from the booking flow.",
+        "can": [
+          "Receive 'Call me back' requests",
+          "Confirm or move a booking by phone"
+        ],
+        "source": "call-05",
+        "by": "Iryna S.",
+        "history": [
+          {
+            "date": "2026-12-17",
+            "source": "call-05",
+            "by": "Iryna S.",
+            "text": "Receives 'Call me back' requests from every booking step"
+          }
+        ]
+      },
+      {
+        "id": "R-04",
+        "name": "Doctor",
+        "description": "Does not use the booking flow; their schedule in the CRM is the source of free slots.",
+        "can": [],
+        "source": "call-03",
+        "by": "Andrii M."
+      }
+    ],
+    "features": [
+      {
+        "id": "F-01",
+        "name": "Search by symptom or specialty",
+        "area": "Search",
+        "status": "approved",
+        "where": "Home screen search field; app tab 'Book'",
+        "figma": "https://www.figma.com/",
+        "roles": [
+          "R-01",
+          "R-02"
+        ],
+        "summary": "One search field for a symptom (\"knee pain\") or a specialty. Suggestions map symptoms to specialties from the clinic's list.",
+        "how": [
+          "Patient types a symptom or a specialty",
+          "Suggestions show matching specialties and doctors",
+          "Results list doctors with their next free slot"
+        ],
+        "rules": [
+          "Symptom suggestions come only from the clinic's approved list (doc-01)",
+          "If nothing matches, offer 'General practitioner' and 'Call me back'"
+        ],
+        "refs": [
+          "D-02"
+        ],
+        "history": [
+          {
+            "date": "2026-10-27",
+            "source": "res-01",
+            "by": "Taisiia S.",
+            "text": "Idea from research: patients don't know specialist names"
+          },
+          {
+            "date": "2026-10-28",
+            "source": "call-02",
+            "by": "Olena K.",
+            "text": "Approved as a direction (D-02)"
+          },
+          {
+            "date": "2026-11-20",
+            "source": "doc-01",
+            "by": "Dmytro P.",
+            "text": "Suggestions use the clinic's symptom list"
+          },
+          {
+            "date": "2026-12-17",
+            "source": "call-05",
+            "by": "Olena K.",
+            "text": "UI approved; show 'next free date' on every doctor card"
+          }
+        ]
+      },
+      {
+        "id": "F-02",
+        "name": "Doctor filters",
+        "area": "Search",
+        "status": "approved",
+        "where": "Search results, filter bar",
+        "roles": [
+          "R-01",
+          "R-02"
+        ],
+        "summary": "Filter results by clinic, date, doctor's gender and language, and price.",
+        "how": [
+          "Filters sit above the results and apply at once",
+          "Active filters show as chips that can be removed"
+        ],
+        "history": [
+          {
+            "date": "2026-11-12",
+            "source": "call-03",
+            "by": "Dmytro P.",
+            "text": "Filter set agreed: clinic, date, gender, language, price"
+          },
+          {
+            "date": "2026-12-17",
+            "source": "call-05",
+            "by": "Olena K.",
+            "text": "UI approved"
+          }
+        ]
+      },
+      {
+        "id": "F-03",
+        "name": "Slot picker",
+        "area": "Booking",
+        "status": "approved",
+        "where": "Doctor page and booking step 1",
+        "roles": [
+          "R-01",
+          "R-02"
+        ],
+        "summary": "A 14-day calendar of 20-minute slots for the chosen doctor.",
+        "how": [
+          "Days with free slots are marked",
+          "Tapping a day shows its slots",
+          "If the doctor is full for 14 days, show the next free date"
+        ],
+        "rules": [
+          "The booking API returns only 14 days ahead",
+          "'Notify me' for full doctors waits for phase 2 (Q-05)"
+        ],
+        "refs": [
+          "Q-05"
+        ],
+        "history": [
+          {
+            "date": "2026-11-12",
+            "source": "call-03",
+            "by": "Andrii M.",
+            "text": "Limit: slots for 14 days only"
+          },
+          {
+            "date": "2026-12-17",
+            "source": "call-05",
+            "by": "Olena K.",
+            "text": "Full doctors show the next free date; 'Notify me' moved to phase 2"
+          }
+        ]
+      },
+      {
+        "id": "F-04",
+        "name": "Guest booking with SMS code",
+        "area": "Booking",
+        "status": "approved",
+        "where": "Booking step 2 'Your details'",
+        "roles": [
+          "R-01"
+        ],
+        "summary": "A guest books with a name and phone number confirmed by an SMS code; the CRM creates the patient record and the account is offered after the visit.",
+        "how": [
+          "Enter name and phone",
+          "Enter the SMS code",
+          "Tick the consent checkbox",
+          "Confirm the booking"
+        ],
+        "rules": [
+          "Consent is a separate, unticked checkbox with the legal team's wording (doc-02)",
+          "Three wrong codes lock booking for 10 minutes"
+        ],
+        "refs": [
+          "D-03",
+          "D-04",
+          "Q-01"
+        ],
+        "history": [
+          {
+            "date": "2026-11-12",
+            "source": "call-03",
+            "by": "Dmytro P.",
+            "text": "Registration required before booking (D-03)"
+          },
+          {
+            "date": "2026-11-26",
+            "source": "call-04",
+            "by": "Olena K.",
+            "text": "Replaced with guest booking by phone and SMS code (D-04)"
+          },
+          {
+            "date": "2026-12-09",
+            "source": "doc-02",
+            "by": "Olena K.",
+            "text": "Consent wording and checkbox rule added"
+          }
+        ]
+      },
+      {
+        "id": "F-05",
+        "name": "Pre-payment",
+        "area": "Booking",
+        "status": "designing",
+        "where": "Booking step 3 'Payment' (only for some services)",
+        "roles": [
+          "R-01",
+          "R-02"
+        ],
+        "summary": "Patients pay in advance for ultrasound and lab tests. Consultations are paid at the clinic.",
+        "how": [
+          "The step appears only for services that need pre-payment",
+          "Payment by card, Apple Pay or Google Pay (to confirm, Q-02)"
+        ],
+        "rules": [
+          "Refund rules are not settled yet (Q-03)"
+        ],
+        "refs": [
+          "D-05",
+          "Q-02",
+          "Q-03"
+        ],
+        "history": [
+          {
+            "date": "2026-11-26",
+            "source": "call-04",
+            "by": "Olena K.",
+            "text": "Pre-payment added to scope"
+          },
+          {
+            "date": "2026-12-17",
+            "source": "call-05",
+            "by": "Olena K.",
+            "text": "Only for ultrasound and lab tests (D-05)"
+          }
+        ]
+      },
+      {
+        "id": "F-06",
+        "name": "Call me back",
+        "area": "Booking",
+        "status": "designing",
+        "where": "Every booking step, under the main button",
+        "roles": [
+          "R-01",
+          "R-02",
+          "R-03"
+        ],
+        "summary": "The patient leaves a phone number and the front desk calls back to finish the booking.",
+        "how": [
+          "Tap 'Call me back'",
+          "Confirm the phone number",
+          "The request goes to the front desk queue"
+        ],
+        "refs": [
+          "D-06"
+        ],
+        "history": [
+          {
+            "date": "2026-12-17",
+            "source": "call-05",
+            "by": "Iryna S.",
+            "text": "New feature: a safety net for older patients (D-06)"
+          }
+        ]
+      },
+      {
+        "id": "F-07",
+        "name": "Confirmation and reminders",
+        "area": "After booking",
+        "status": "planned",
+        "where": "Confirmation screen, SMS, push",
+        "roles": [
+          "R-01",
+          "R-02"
+        ],
+        "summary": "A confirmation screen with 'Add to calendar', an SMS right away and a reminder 24 hours before the visit.",
+        "history": [
+          {
+            "date": "2026-10-27",
+            "source": "res-01",
+            "by": "Taisiia S.",
+            "text": "Research: patients forget visits booked weeks ahead"
+          }
+        ]
+      }
+    ]
+  }
 }

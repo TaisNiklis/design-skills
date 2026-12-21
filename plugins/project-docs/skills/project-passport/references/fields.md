@@ -3,6 +3,21 @@
 The passport is the one place where the current truth about a client project lives. It is not
 a task tracker, not a transcript archive and not a design file: it points to those.
 
+The page is one column throughout: sections follow one another, never side by side.
+
+## Provenance: every change says where, when and who
+
+Every item (decision, question, action, constraint, risk, fact, metric, role, feature and each
+entry in a `history`) carries:
+
+- `source`: the id of an entry in `sources[]`, which says **where** and **when**: a call, a
+  document, research, an email, a chat or a workshop, with its date and title;
+- `by`: **who** decided it or said it.
+
+Roles and features keep a `history[]` of `{ date, source, by, text }`, newest last, so a
+feature's whole story (idea from research → approved on a call → changed by a client document)
+stays on the feature itself. Never overwrite a field silently: add a history entry.
+
 Fields are grouped by the tab they appear in. **Tier** says how often the field turns up in
 charters, project posters, RAID logs, decision logs and client-call templates (see
 `research.md`):
@@ -23,7 +38,7 @@ charters, project posters, RAID logs, decision logs and client-call templates (s
 | Milestones | `milestones[]` | core | name, date, status (done / current / next) |
 | Next milestone | `project.nextMilestone` | common | The one date everyone is working towards |
 | Next call | `project.nextCall` | common | date, title, agenda: built from open questions and actions |
-| Since the last call | `calls[last].changes` | core | Rendered automatically from the latest call |
+| Since the last update | `sources[last].changes` | core | Rendered automatically from the latest source (`meta.updatedAfter`) |
 | Problem | `goals.problem` | core | The problem in the user's and business's terms |
 | Business goals | `goals.business[]` | core | What the client wants to achieve |
 | Success metrics | `goals.metrics[]` | common | name, baseline, target, source. Never invent a baseline |
@@ -36,6 +51,21 @@ charters, project posters, RAID logs, decision logs and client-call templates (s
 | Action items | `actions[]` | core | text, owner, side, due, status: only the ones agreed on calls, not the whole task list |
 | Glossary | `glossary[]` | situational | The client's own words and abbreviations |
 | Assumptions | `assumptions[]` | situational | What we take as true without proof; turn each into a question when it matters |
+
+## Project description
+
+| Field | JSON | Tier | Why it is there |
+|---|---|---|---|
+| What the product is | `product.description` | core | Two or three sentences: what it does, for whom, where it runs |
+| Platforms | `product.platforms[]` | core | Web, iOS, Android, admin panel… |
+| User roles | `product.roles[]` | core | id, name, description, `can[]`, `cannot[]`, source, by, `history[]` |
+| Features | `product.features[]` | core | id, name, area, status, where (screen or place in the product), Figma link, roles, summary, `how[]` (steps), `rules[]`, `refs[]` (decisions, questions), `history[]` |
+
+Feature `status`: idea, planned, designing, approved, in-dev, released. `area` groups features
+(Search, Booking, After booking…) and builds the index at the top of the tab.
+
+Update a feature after **any** source, not only calls: a client document that changes a rule,
+research that adds a step, an email that moves a feature out of scope.
 
 ## From the client
 
@@ -88,11 +118,13 @@ old one `superseded`, so "why did we do it this way?" has an answer months later
 `docs[]`: label, url, kind (design, research, client, tech, contract, meetings), from (us /
 client), date, note. One list, grouped by kind, so nobody searches chat history for a link.
 
-## Calls
+## History (sources)
 
-`calls[]`: id, date, title, participants, summary (2–3 sentences), changes, optional recording
-link. Each change is `{ kind: added | changed | closed | removed, type, ref, text }`; `ref`
-points at a decision, question, action or input id.
+`sources[]`: id, type (call, document, research, email, chat, workshop), date, title,
+participants (calls) or author (documents, research), summary (2–3 sentences), optional link,
+and `changes[]`. Each change is `{ kind: added | changed | closed | removed, type, ref, text }`;
+`ref` points at a decision, question, action, input, role or feature id. Older passports keep
+calls in `calls[]`; the renderer reads both.
 
 ## What stays out
 
