@@ -15,14 +15,48 @@
     "healthNote": "Payment provider API docs are two weeks late; the payment step can slip past the January handoff.",
     "start": "2026-10-14",
     "deadline": "2027-02-20",
-    "nextMilestone": "ms-4"
+    "nextMilestone": "ms-4",
+    "nextCall": {
+      "date": "2027-01-08",
+      "title": "UI review #2",
+      "agenda": [
+        "Pre-payment step and its errors",
+        "Refund rules (Q-03)",
+        "Usability test plan"
+      ]
+    }
   },
   "team": [
-    { "name": "Olena K.", "role": "Head of digital", "side": "client", "decides": true, "contact": "Slack #medvisit-design" },
-    { "name": "Dmytro P.", "role": "Product owner", "side": "client", "contact": "Slack #medvisit-design" },
-    { "name": "Iryna S.", "role": "Front desk lead", "side": "client", "contact": "via Dmytro" },
-    { "name": "Taisiia S.", "role": "Product designer", "side": "us" },
-    { "name": "Andrii M.", "role": "Frontend lead", "side": "client", "contact": "Slack #medvisit-dev" }
+    {
+      "name": "Olena K.",
+      "role": "Head of digital",
+      "side": "client",
+      "decides": true,
+      "contact": "Slack #medvisit-design"
+    },
+    {
+      "name": "Dmytro P.",
+      "role": "Product owner",
+      "side": "client",
+      "contact": "Slack #medvisit-design"
+    },
+    {
+      "name": "Iryna S.",
+      "role": "Front desk lead",
+      "side": "client",
+      "contact": "via Dmytro"
+    },
+    {
+      "name": "Taisiia S.",
+      "role": "Product designer",
+      "side": "us"
+    },
+    {
+      "name": "Andrii M.",
+      "role": "Frontend lead",
+      "side": "client",
+      "contact": "Slack #medvisit-dev"
+    }
   ],
   "goals": {
     "problem": "Half of first-visit patients give up on online booking and call instead: they can't tell which doctor they need and are forced to register before seeing free slots.",
@@ -31,9 +65,24 @@
       "Cut front-desk call load before the spring peak"
     ],
     "metrics": [
-      { "name": "First visits booked online", "baseline": "38%", "target": "60%", "source": "call-01" },
-      { "name": "Booking flow completion", "baseline": "41%", "target": "65%", "source": "call-02" },
-      { "name": "Calls to front desk per week", "baseline": "≈1,900", "target": "−25%", "source": "call-02" }
+      {
+        "name": "First visits booked online",
+        "baseline": "38%",
+        "target": "60%",
+        "source": "call-01"
+      },
+      {
+        "name": "Booking flow completion",
+        "baseline": "41%",
+        "target": "65%",
+        "source": "call-02"
+      },
+      {
+        "name": "Calls to front desk per week",
+        "baseline": "≈1,900",
+        "target": "−25%",
+        "source": "call-02"
+      }
     ],
     "users": [
       "First-time patients who don't know which specialist they need",
@@ -55,117 +104,638 @@
       "Clinic admin panel"
     ],
     "deliverables": [
-      { "name": "Research readout and CJM", "status": "done", "due": "2026-10-28" },
-      { "name": "User flows and wireframes", "status": "done", "due": "2026-11-26" },
-      { "name": "UI design, all states", "status": "in-progress", "due": "2027-01-16" },
-      { "name": "Clickable prototype and usability test", "status": "planned", "due": "2027-01-30" },
-      { "name": "Dev handoff and design QA", "status": "planned", "due": "2027-02-20" }
+      {
+        "name": "Research readout and CJM",
+        "status": "done",
+        "due": "2026-10-28"
+      },
+      {
+        "name": "User flows and wireframes",
+        "status": "done",
+        "due": "2026-11-26"
+      },
+      {
+        "name": "UI design, all states",
+        "status": "in-progress",
+        "due": "2027-01-16"
+      },
+      {
+        "name": "Clickable prototype and usability test",
+        "status": "planned",
+        "due": "2027-01-30"
+      },
+      {
+        "name": "Dev handoff and design QA",
+        "status": "planned",
+        "due": "2027-02-20"
+      }
     ]
   },
   "constraints": [
-    { "text": "Use the existing Medvisit UI kit; new components only where the kit has none", "type": "brand", "source": "call-01" },
-    { "text": "Booking API returns slots for 14 days ahead only", "type": "tech", "source": "call-03" },
-    { "text": "Personal data consent must be a separate, unticked checkbox", "type": "legal", "source": "call-04" },
-    { "text": "Release before the March peak; dev needs designs by 16 January", "type": "time", "source": "call-01" }
+    {
+      "text": "Use the existing Medvisit UI kit; new components only where the kit has none",
+      "type": "brand",
+      "source": "call-01"
+    },
+    {
+      "text": "Booking API returns slots for 14 days ahead only",
+      "type": "tech",
+      "source": "call-03"
+    },
+    {
+      "text": "Personal data consent must be a separate, unticked checkbox",
+      "type": "legal",
+      "source": "call-04"
+    },
+    {
+      "text": "Release before the March peak; dev needs designs by 16 January",
+      "type": "time",
+      "source": "call-01"
+    }
   ],
   "milestones": [
-    { "id": "ms-1", "name": "Kickoff", "date": "2026-10-14", "status": "done" },
-    { "id": "ms-2", "name": "Research readout", "date": "2026-10-28", "status": "done" },
-    { "id": "ms-3", "name": "Flows and wireframes approved", "date": "2026-11-26", "status": "done" },
-    { "id": "ms-4", "name": "UI design handed to dev", "date": "2027-01-16", "status": "current" },
-    { "id": "ms-5", "name": "Usability test", "date": "2027-01-30", "status": "next" },
-    { "id": "ms-6", "name": "Release", "date": "2027-03-02", "status": "next" }
+    {
+      "id": "ms-1",
+      "name": "Kickoff",
+      "date": "2026-10-14",
+      "status": "done"
+    },
+    {
+      "id": "ms-2",
+      "name": "Research readout",
+      "date": "2026-10-28",
+      "status": "done"
+    },
+    {
+      "id": "ms-3",
+      "name": "Flows and wireframes approved",
+      "date": "2026-11-26",
+      "status": "done"
+    },
+    {
+      "id": "ms-4",
+      "name": "UI design handed to dev",
+      "date": "2027-01-16",
+      "status": "current"
+    },
+    {
+      "id": "ms-5",
+      "name": "Usability test",
+      "date": "2027-01-30",
+      "status": "next"
+    },
+    {
+      "id": "ms-6",
+      "name": "Release",
+      "date": "2027-03-02",
+      "status": "next"
+    }
   ],
   "decisions": [
-    { "id": "D-01", "date": "2026-10-14", "text": "Mobile first: design the app screens first, web follows", "why": "72% of booking traffic is mobile", "by": "Olena K.", "source": "call-01" },
-    { "id": "D-02", "date": "2026-10-28", "text": "Search by symptom, not only by specialty", "why": "Research: patients don't know specialist names", "by": "Olena K.", "source": "call-02" },
-    { "id": "D-03", "date": "2026-11-12", "text": "Registration required before booking", "why": "CRM needs a patient record", "by": "Dmytro P.", "source": "call-03", "status": "superseded" },
-    { "id": "D-04", "date": "2026-11-26", "text": "Guest booking: phone number + SMS code, account created after the visit", "why": "Forced sign-up was the biggest drop-off; CRM can create the record from the phone number", "by": "Olena K.", "source": "call-04", "supersedes": "D-03" },
-    { "id": "D-05", "date": "2026-12-17", "text": "Pre-payment only for ultrasound and lab tests, not for consultations", "why": "Lowers no-shows where they cost most, without a new barrier for first visits", "by": "Olena K.", "source": "call-05" },
-    { "id": "D-06", "date": "2026-12-17", "text": "Keep a 'Call me back' option on every booking step", "why": "Front desk wants a safety net for older patients", "by": "Iryna S.", "source": "call-05" }
+    {
+      "id": "D-01",
+      "date": "2026-10-14",
+      "text": "Mobile first: design the app screens first, web follows",
+      "why": "72% of booking traffic is mobile",
+      "by": "Olena K.",
+      "source": "call-01",
+      "alternatives": [
+        "Web first, app later"
+      ]
+    },
+    {
+      "id": "D-02",
+      "date": "2026-10-28",
+      "text": "Search by symptom, not only by specialty",
+      "why": "Research: patients don't know specialist names",
+      "by": "Olena K.",
+      "source": "call-02",
+      "alternatives": [
+        "Specialty list only",
+        "Symptom-checker chat"
+      ]
+    },
+    {
+      "id": "D-03",
+      "date": "2026-11-12",
+      "text": "Registration required before booking",
+      "why": "CRM needs a patient record",
+      "by": "Dmytro P.",
+      "source": "call-03",
+      "status": "superseded"
+    },
+    {
+      "id": "D-04",
+      "date": "2026-11-26",
+      "text": "Guest booking: phone number + SMS code, account created after the visit",
+      "why": "Forced sign-up was the biggest drop-off; CRM can create the record from the phone number",
+      "by": "Olena K.",
+      "source": "call-04",
+      "supersedes": "D-03",
+      "alternatives": [
+        "Keep registration",
+        "Guest booking by email"
+      ]
+    },
+    {
+      "id": "D-05",
+      "date": "2026-12-17",
+      "text": "Pre-payment only for ultrasound and lab tests, not for consultations",
+      "why": "Lowers no-shows where they cost most, without a new barrier for first visits",
+      "by": "Olena K.",
+      "source": "call-05",
+      "alternatives": [
+        "Pre-pay every visit",
+        "No pre-payment"
+      ]
+    },
+    {
+      "id": "D-06",
+      "date": "2026-12-17",
+      "text": "Keep a 'Call me back' option on every booking step",
+      "why": "Front desk wants a safety net for older patients",
+      "by": "Iryna S.",
+      "source": "call-05"
+    }
   ],
   "questions": [
-    { "id": "Q-01", "text": "Can the CRM create a patient record from a phone number only?", "owner": "Andrii M.", "status": "answered", "answer": "Yes, since the November CRM update", "source": "call-03", "answeredIn": "call-04" },
-    { "id": "Q-02", "text": "Which payment provider and which methods (Apple Pay, Google Pay)?", "owner": "Dmytro P.", "due": "2026-12-23", "status": "open", "source": "call-04" },
-    { "id": "Q-03", "text": "Refund rules when a patient cancels a pre-paid test", "owner": "Olena K.", "due": "2027-01-08", "status": "open", "source": "call-05" },
-    { "id": "Q-04", "text": "Do we show doctor ratings, and from which source?", "owner": "Olena K.", "status": "open", "source": "call-03" },
-    { "id": "Q-05", "text": "Is 14 days of slots enough, or should we show 'Notify me' for full doctors?", "owner": "Taisiia S.", "status": "answered", "answer": "Add 'Notify me' in phase 2; show the next free date now", "source": "call-03", "answeredIn": "call-05" }
+    {
+      "id": "Q-01",
+      "text": "Can the CRM create a patient record from a phone number only?",
+      "owner": "Andrii M.",
+      "status": "answered",
+      "answer": "Yes, since the November CRM update",
+      "source": "call-03",
+      "answeredIn": "call-04",
+      "topic": "tech",
+      "askedBy": "us"
+    },
+    {
+      "id": "Q-02",
+      "text": "Which payment provider and which methods (Apple Pay, Google Pay)?",
+      "owner": "Dmytro P.",
+      "due": "2026-12-23",
+      "status": "open",
+      "source": "call-04",
+      "topic": "payments",
+      "askedBy": "us"
+    },
+    {
+      "id": "Q-03",
+      "text": "Refund rules when a patient cancels a pre-paid test",
+      "owner": "Olena K.",
+      "due": "2027-01-08",
+      "status": "open",
+      "source": "call-05",
+      "topic": "payments",
+      "askedBy": "client"
+    },
+    {
+      "id": "Q-04",
+      "text": "Do we show doctor ratings, and from which source?",
+      "owner": "Olena K.",
+      "status": "open",
+      "source": "call-03",
+      "topic": "content",
+      "askedBy": "us"
+    },
+    {
+      "id": "Q-05",
+      "text": "Is 14 days of slots enough, or should we show 'Notify me' for full doctors?",
+      "owner": "Taisiia S.",
+      "status": "answered",
+      "answer": "Add 'Notify me' in phase 2; show the next free date now",
+      "source": "call-03",
+      "answeredIn": "call-05",
+      "topic": "product",
+      "askedBy": "us"
+    }
   ],
   "actions": [
-    { "id": "A-07", "text": "Send payment provider API docs", "owner": "Dmytro P.", "side": "client", "due": "2026-12-23", "status": "open", "source": "call-05" },
-    { "id": "A-08", "text": "Design pre-payment step and its error states", "owner": "Taisiia S.", "side": "us", "due": "2027-01-09", "status": "open", "source": "call-05" },
-    { "id": "A-09", "text": "Add 'Call me back' to the booking flow and update the user flow", "owner": "Taisiia S.", "side": "us", "due": "2026-12-27", "status": "open", "source": "call-05" },
-    { "id": "A-10", "text": "Recruit 6 patients for the January usability test", "owner": "Iryna S.", "side": "client", "due": "2027-01-15", "status": "open", "source": "call-05" },
-    { "id": "A-05", "text": "Share consent wording from the legal team", "owner": "Olena K.", "side": "client", "due": "2026-12-10", "status": "done", "source": "call-04" },
-    { "id": "A-06", "text": "Guest booking screens with SMS code", "owner": "Taisiia S.", "side": "us", "due": "2026-12-15", "status": "done", "source": "call-04" }
+    {
+      "id": "A-07",
+      "text": "Send payment provider API docs",
+      "owner": "Dmytro P.",
+      "side": "client",
+      "due": "2026-12-23",
+      "status": "open",
+      "source": "call-05"
+    },
+    {
+      "id": "A-08",
+      "text": "Design pre-payment step and its error states",
+      "owner": "Taisiia S.",
+      "side": "us",
+      "due": "2027-01-09",
+      "status": "open",
+      "source": "call-05"
+    },
+    {
+      "id": "A-09",
+      "text": "Add 'Call me back' to the booking flow and update the user flow",
+      "owner": "Taisiia S.",
+      "side": "us",
+      "due": "2026-12-27",
+      "status": "open",
+      "source": "call-05"
+    },
+    {
+      "id": "A-10",
+      "text": "Recruit 6 patients for the January usability test",
+      "owner": "Iryna S.",
+      "side": "client",
+      "due": "2027-01-15",
+      "status": "open",
+      "source": "call-05"
+    },
+    {
+      "id": "A-05",
+      "text": "Share consent wording from the legal team",
+      "owner": "Olena K.",
+      "side": "client",
+      "due": "2026-12-10",
+      "status": "done",
+      "source": "call-04"
+    },
+    {
+      "id": "A-06",
+      "text": "Guest booking screens with SMS code",
+      "owner": "Taisiia S.",
+      "side": "us",
+      "due": "2026-12-15",
+      "status": "done",
+      "source": "call-04"
+    }
   ],
   "risks": [
-    { "text": "Payment step slips past the 16 January handoff", "impact": "high", "mitigation": "Hand off booking without payment first; payment as a second package", "source": "call-05" },
-    { "text": "UI kit has no date-picker for slots", "impact": "medium", "mitigation": "Design one component and add it to the kit", "source": "call-03" }
-  ],
-  "links": [
-    { "label": "Figma: booking redesign", "url": "https://www.figma.com/", "kind": "figma" },
-    { "label": "Research readout", "url": "https://example.com/readout", "kind": "doc" },
-    { "label": "User flow (FigJam)", "url": "https://www.figma.com/", "kind": "figma" },
-    { "label": "Booking API docs", "url": "https://example.com/api", "kind": "doc" }
+    {
+      "text": "Payment step slips past the 16 January handoff",
+      "impact": "high",
+      "mitigation": "Hand off booking without payment first; payment as a second package",
+      "source": "call-05"
+    },
+    {
+      "text": "UI kit has no date-picker for slots",
+      "impact": "medium",
+      "mitigation": "Design one component and add it to the kit",
+      "source": "call-03"
+    }
   ],
   "glossary": [
-    { "term": "First visit", "meaning": "A patient's first appointment at any Medvisit clinic; priced and scheduled differently" },
-    { "term": "Slot", "meaning": "A 20-minute appointment window in a doctor's schedule" },
-    { "term": "Front desk", "meaning": "Clinic reception that takes phone bookings" }
+    {
+      "term": "First visit",
+      "meaning": "A patient's first appointment at any Medvisit clinic; priced and scheduled differently"
+    },
+    {
+      "term": "Slot",
+      "meaning": "A 20-minute appointment window in a doctor's schedule"
+    },
+    {
+      "term": "Front desk",
+      "meaning": "Clinic reception that takes phone bookings"
+    }
   ],
   "calls": [
     {
-      "id": "call-01", "date": "2026-10-14", "title": "Kickoff",
-      "participants": ["Olena K.", "Dmytro P.", "Taisiia S."],
+      "id": "call-01",
+      "date": "2026-10-14",
+      "title": "Kickoff",
+      "participants": [
+        "Olena K.",
+        "Dmytro P.",
+        "Taisiia S."
+      ],
       "summary": "Agreed the goal (more first visits booked online), the deadline and mobile first.",
       "changes": [
-        { "kind": "added", "type": "decision", "ref": "D-01", "text": "Mobile first" },
-        { "kind": "added", "type": "metric", "text": "Target: 60% of first visits booked online" },
-        { "kind": "added", "type": "deadline", "text": "Designs to dev by 16 January" }
+        {
+          "kind": "added",
+          "type": "decision",
+          "ref": "D-01",
+          "text": "Mobile first"
+        },
+        {
+          "kind": "added",
+          "type": "metric",
+          "text": "Target: 60% of first visits booked online"
+        },
+        {
+          "kind": "added",
+          "type": "deadline",
+          "text": "Designs to dev by 16 January"
+        }
       ]
     },
     {
-      "id": "call-02", "date": "2026-10-28", "title": "Research readout",
-      "participants": ["Olena K.", "Dmytro P.", "Iryna S.", "Taisiia S."],
+      "id": "call-02",
+      "date": "2026-10-28",
+      "title": "Research readout",
+      "participants": [
+        "Olena K.",
+        "Dmytro P.",
+        "Iryna S.",
+        "Taisiia S."
+      ],
       "summary": "Presented 8 interviews and funnel data. Two main drop-offs: choosing a specialist and forced sign-up.",
       "changes": [
-        { "kind": "added", "type": "decision", "ref": "D-02", "text": "Search by symptom" },
-        { "kind": "added", "type": "metric", "text": "Baseline: 41% booking completion" }
+        {
+          "kind": "added",
+          "type": "decision",
+          "ref": "D-02",
+          "text": "Search by symptom"
+        },
+        {
+          "kind": "added",
+          "type": "metric",
+          "text": "Baseline: 41% booking completion"
+        }
       ]
     },
     {
-      "id": "call-03", "date": "2026-11-12", "title": "Concepts and flows",
-      "participants": ["Olena K.", "Dmytro P.", "Andrii M.", "Taisiia S."],
+      "id": "call-03",
+      "date": "2026-11-12",
+      "title": "Concepts and flows",
+      "participants": [
+        "Olena K.",
+        "Dmytro P.",
+        "Andrii M.",
+        "Taisiia S."
+      ],
       "summary": "Reviewed three flow concepts. Dev raised the 14-day slot limit. Registration kept for now, pending a CRM check.",
       "changes": [
-        { "kind": "added", "type": "decision", "ref": "D-03", "text": "Registration before booking" },
-        { "kind": "added", "type": "constraint", "text": "Slots for 14 days only" },
-        { "kind": "added", "type": "question", "ref": "Q-01", "text": "CRM record from phone number?" }
+        {
+          "kind": "added",
+          "type": "decision",
+          "ref": "D-03",
+          "text": "Registration before booking"
+        },
+        {
+          "kind": "added",
+          "type": "constraint",
+          "text": "Slots for 14 days only"
+        },
+        {
+          "kind": "added",
+          "type": "question",
+          "ref": "Q-01",
+          "text": "CRM record from phone number?"
+        }
       ]
     },
     {
-      "id": "call-04", "date": "2026-11-26", "title": "Wireframes sign-off",
-      "participants": ["Olena K.", "Dmytro P.", "Andrii M.", "Taisiia S."],
+      "id": "call-04",
+      "date": "2026-11-26",
+      "title": "Wireframes sign-off",
+      "participants": [
+        "Olena K.",
+        "Dmytro P.",
+        "Andrii M.",
+        "Taisiia S."
+      ],
       "summary": "Wireframes approved. CRM can work from a phone number, so registration moves after the visit.",
       "changes": [
-        { "kind": "changed", "type": "decision", "ref": "D-04", "text": "Guest booking replaces forced registration (D-03)" },
-        { "kind": "closed", "type": "question", "ref": "Q-01", "text": "CRM: yes" },
-        { "kind": "added", "type": "scope", "text": "Pre-payment for selected services is now in scope" },
-        { "kind": "added", "type": "question", "ref": "Q-02", "text": "Payment provider and methods" }
+        {
+          "kind": "changed",
+          "type": "decision",
+          "ref": "D-04",
+          "text": "Guest booking replaces forced registration (D-03)"
+        },
+        {
+          "kind": "closed",
+          "type": "question",
+          "ref": "Q-01",
+          "text": "CRM: yes"
+        },
+        {
+          "kind": "added",
+          "type": "scope",
+          "text": "Pre-payment for selected services is now in scope"
+        },
+        {
+          "kind": "added",
+          "type": "question",
+          "ref": "Q-02",
+          "text": "Payment provider and methods"
+        }
       ]
     },
     {
-      "id": "call-05", "date": "2026-12-17", "title": "UI review #1",
-      "participants": ["Olena K.", "Dmytro P.", "Iryna S.", "Taisiia S."],
+      "id": "call-05",
+      "date": "2026-12-17",
+      "title": "UI review #1",
+      "participants": [
+        "Olena K.",
+        "Dmytro P.",
+        "Iryna S.",
+        "Taisiia S."
+      ],
       "summary": "Search and slot screens approved with small fixes. Pre-payment limited to tests. Payment docs are late, so the payment step is at risk.",
       "changes": [
-        { "kind": "added", "type": "decision", "ref": "D-05", "text": "Pre-payment only for ultrasound and lab tests" },
-        { "kind": "added", "type": "decision", "ref": "D-06", "text": "'Call me back' on every step" },
-        { "kind": "closed", "type": "question", "ref": "Q-05", "text": "Show next free date; 'Notify me' in phase 2" },
-        { "kind": "added", "type": "question", "ref": "Q-03", "text": "Refund rules for pre-paid tests" },
-        { "kind": "changed", "type": "status", "text": "Health: on track → at risk (payment docs late)" }
+        {
+          "kind": "added",
+          "type": "decision",
+          "ref": "D-05",
+          "text": "Pre-payment only for ultrasound and lab tests"
+        },
+        {
+          "kind": "added",
+          "type": "decision",
+          "ref": "D-06",
+          "text": "'Call me back' on every step"
+        },
+        {
+          "kind": "closed",
+          "type": "question",
+          "ref": "Q-05",
+          "text": "Show next free date; 'Notify me' in phase 2"
+        },
+        {
+          "kind": "added",
+          "type": "question",
+          "ref": "Q-03",
+          "text": "Refund rules for pre-paid tests"
+        },
+        {
+          "kind": "changed",
+          "type": "status",
+          "text": "Health: on track → at risk (payment docs late)"
+        }
       ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "IN-01",
+      "what": "Brief and goals deck",
+      "kind": "brief",
+      "from": "Olena K.",
+      "status": "received",
+      "date": "2026-10-10",
+      "link": "https://example.com/brief",
+      "source": "call-01"
+    },
+    {
+      "id": "IN-02",
+      "what": "Medvisit UI kit (Figma library)",
+      "kind": "brand",
+      "from": "Dmytro P.",
+      "status": "received",
+      "date": "2026-10-15",
+      "link": "https://www.figma.com/",
+      "source": "call-01"
+    },
+    {
+      "id": "IN-03",
+      "what": "Google Analytics and Hotjar access",
+      "kind": "access",
+      "from": "Dmytro P.",
+      "status": "received",
+      "date": "2026-10-16",
+      "source": "call-01"
+    },
+    {
+      "id": "IN-04",
+      "what": "Booking funnel export, Jan–Sep 2026",
+      "kind": "data",
+      "from": "Dmytro P.",
+      "status": "received",
+      "date": "2026-10-21",
+      "source": "call-01"
+    },
+    {
+      "id": "IN-05",
+      "what": "Front desk call reasons, two weeks of logs",
+      "kind": "research",
+      "from": "Iryna S.",
+      "status": "received",
+      "date": "2026-10-24",
+      "source": "call-01"
+    },
+    {
+      "id": "IN-06",
+      "what": "Booking API docs",
+      "kind": "tech",
+      "from": "Andrii M.",
+      "status": "received",
+      "date": "2026-11-14",
+      "link": "https://example.com/api",
+      "source": "call-03"
+    },
+    {
+      "id": "IN-07",
+      "what": "Consent wording from the legal team",
+      "kind": "legal",
+      "from": "Olena K.",
+      "status": "received",
+      "date": "2026-12-09",
+      "source": "call-04"
+    },
+    {
+      "id": "IN-08",
+      "what": "Payment provider API docs",
+      "kind": "tech",
+      "from": "Dmytro P.",
+      "status": "requested",
+      "due": "2026-12-23",
+      "source": "call-04",
+      "note": "Late; blocks the payment step"
+    },
+    {
+      "id": "IN-09",
+      "what": "Services that need pre-payment, with prices",
+      "kind": "content",
+      "from": "Olena K.",
+      "status": "requested",
+      "due": "2027-01-08",
+      "source": "call-05"
+    }
+  ],
+  "facts": [
+    {
+      "text": "72% of booking traffic is mobile",
+      "by": "Dmytro P.",
+      "evidence": "Google Analytics, Jan–Sep 2026",
+      "source": "call-01"
+    },
+    {
+      "text": "38% of first visits are booked online; the rest by phone",
+      "by": "Olena K.",
+      "source": "call-01"
+    },
+    {
+      "text": "Front desk takes about 1,900 calls a week; roughly a third are about booking",
+      "by": "Iryna S.",
+      "evidence": "Call logs, IN-05",
+      "source": "call-02"
+    },
+    {
+      "text": "CRM can create a patient record from a phone number (since the November update)",
+      "by": "Andrii M.",
+      "source": "call-04"
+    },
+    {
+      "text": "No-shows: 14% for consultations, 22% for ultrasound",
+      "by": "Dmytro P.",
+      "evidence": "CRM report, 2026",
+      "source": "call-05"
+    }
+  ],
+  "docs": [
+    {
+      "label": "Figma: booking redesign",
+      "url": "https://www.figma.com/",
+      "kind": "design",
+      "from": "us",
+      "date": "2026-11-03"
+    },
+    {
+      "label": "User flow (FigJam)",
+      "url": "https://www.figma.com/",
+      "kind": "design",
+      "from": "us",
+      "date": "2026-11-10"
+    },
+    {
+      "label": "Research readout",
+      "url": "https://example.com/readout",
+      "kind": "research",
+      "from": "us",
+      "date": "2026-10-28"
+    },
+    {
+      "label": "Customer journey map",
+      "url": "https://example.com/cjm",
+      "kind": "research",
+      "from": "us",
+      "date": "2026-10-28"
+    },
+    {
+      "label": "Brief and goals deck",
+      "url": "https://example.com/brief",
+      "kind": "client",
+      "from": "client",
+      "date": "2026-10-10"
+    },
+    {
+      "label": "Booking API docs",
+      "url": "https://example.com/api",
+      "kind": "tech",
+      "from": "client",
+      "date": "2026-11-14"
+    },
+    {
+      "label": "Statement of work",
+      "url": "https://example.com/sow",
+      "kind": "contract",
+      "from": "us",
+      "date": "2026-10-07",
+      "note": "Scope and payment stages"
+    },
+    {
+      "label": "Call recordings",
+      "url": "https://example.com/calls",
+      "kind": "meetings",
+      "from": "us",
+      "date": "2026-12-17"
     }
   ]
 }
