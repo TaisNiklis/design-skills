@@ -88,8 +88,8 @@ scope, dates and risks. The user confirms them before they are written.
   [Contra](https://contra.com/p/EBNRlgce-the-ultimate-web-designer-onboarding-checklist-start-your-project-right),
   [Tuts+](https://webdesign.tutsplus.com/handle-design-projects-like-a-pro-with-a-client-onboarding-process--cms-107260a)
 
-**For the passport:** the "From the client" tab splits materials into "waiting for" (with due
-date and overdue mark) and "received", and keeps client-stated facts with who said them.
+**For the passport:** the Documents tab opens with "Waiting from the client" (with due date
+and overdue mark), then what was received, by category; client-stated facts keep who said them.
 
 ## 7. Organise by what you act on
 
@@ -98,6 +98,6 @@ date and overdue mark) and "received", and keeps client-stated facts with who sa
 - Tabs suit related content that people look at one part at a time; they are not a substitute
   for page navigation. [NN/g: Tabs, used right](https://www.nngroup.com/articles/tabs-used-right/)
 
-**For the passport:** the tabs go from most to least actionable: Overview (what needs doing),
-From the client, Questions, Decisions, Documents, Calls. Counts on tabs show open items. In
+**For the passport:** the tabs go from most to least actionable: Overview, Next steps,
+Project description, Documents, History. Counts on tabs show open items. In
 print, all tabs follow one another.

@@ -3,9 +3,10 @@
 The passport is the one place where the current truth about a client project lives. It is not
 a task tracker, not a transcript archive and not a design file: it points to those.
 
-The page is one column throughout: sections follow one another, never side by side. It has four
-tabs: **Overview**, **Project description** (with a page per role and per feature),
-**Documents** and **History**.
+The page is one column throughout: sections follow one another, never side by side. The one
+exception is the category list in Documents (see below). It has five tabs: **Overview**,
+**Next steps**, **Project description** (with a page per role and per feature), **Documents**
+and **History**.
 
 **Tier** says how often a field turns up in charters, project posters, RAID logs, decision logs
 and client-call templates (see `research.md`): **core** in almost every source, fill it from
@@ -34,13 +35,22 @@ in text (`Q-03`, `D-05`, `doc-01`) become links.
 | Deadline, next milestone | `project.deadline`, `.nextMilestone`, `milestones[]` | core | The dates everyone works towards |
 | Next call | `project.nextCall` | common | date, title, agenda (from open questions and actions) |
 | Where we are now | `project.stageNote`, `.stageSource` | core | 2–4 sentences on the current stage; rewrite after every update |
+| Risks | `risks[]` | common | text, impact, plan, source, by; right after "where we are now", because they say what can go wrong next |
 | Scope: in | `scope.in[]` | core | text, status (done / in-progress / planned), refs to features, source |
 | Scope: discussed, not in | `scope.out[]` | core | text, note (phase 2, separate project…), source, by: who ruled it out, and when |
 | Project team | `team[]` | core | name, role, side, who approves, how to reach them |
-| Risks | `risks[]` | common | text, impact, plan, source, by |
 | Constraints | `constraints[]` | core | type (tech, brand, legal, budget, time), text, source, by |
 | Assumptions | `assumptions[]` | situational | What we take as true without proof |
 | Glossary | `glossary[]` | situational | The client's own words |
+
+## Next steps
+
+A tab of its own, second, because it is what people open the passport for between calls.
+
+- The next call on top: `project.nextCall` (date, title, agenda).
+- **We do** and **Client does**: open `actions[]` (id, text, owner, side: us / client, due,
+  status, source), split by `side`. The tab count is the number of open actions.
+- Done actions folded below.
 
 ## Project description
 
@@ -82,6 +92,10 @@ contract, meetings), from (client / us), by, date, status (received / requested)
 `comment` (what is inside, in detail, and what matters in it), source (the call where it was
 asked for or handed over), optional `changes[]` when the document itself changed something.
 
+A category list sits on the left (on a phone, a row of chips on top): "Waiting from the client"
+first, then each `kind` in the order it first appears, with counts. Each item is an anchor
+(`#cat-waiting`, `#cat-<kind>`) and the current one is marked while scrolling.
+
 Requested documents show first, with their due date. Each document lists where it is used,
 computed from every `source` that points at it. There is no separate "from the client" list:
 materials, accesses and links are all documents.
@@ -93,8 +107,7 @@ materials, accesses and links are all documents.
   A change is `{ kind: added | changed | closed | removed, type, ref, text }`.
 - **Decisions**: `decisions[]` (id, date, text, why, alternatives[], by, source, supersedes,
   status). Never delete: supersede.
-- **Questions**: all of them.
-- **Next steps**: `actions[]` (id, text, owner, side, due, status, source).
+- **Questions**: all of them, open first, so nothing unclosed gets lost.
 
 ## What stays out
 

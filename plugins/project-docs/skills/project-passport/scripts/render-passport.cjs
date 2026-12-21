@@ -18,7 +18,7 @@ const lang = meta.lang === 'uk' ? 'uk' : 'en';
 
 const L = {
   en: {
-    tabs: { overview: 'Overview', product: 'Project description', docs: 'Documents', history: 'History' },
+    tabs: { overview: 'Overview', steps: 'Next steps', product: 'Project description', docs: 'Documents', history: 'History' },
     updated: 'Updated', after: 'after', phase: 'Phase', health: 'Health', deadline: 'Deadline', next: 'Next milestone', nextCall: 'Next call', agenda: 'Agenda',
     daysLeft: n => n >= 0 ? `${n} days left` : `${-n} days overdue`, 'on-track': 'On track', 'at-risk': 'At risk', 'off-track': 'Off track',
     now: 'Where we are now', lastChange: 'Latest update', scope: 'Scope', in: 'In scope', outScope: 'Discussed, not in scope',
@@ -30,7 +30,7 @@ const L = {
     questions: 'Questions', decisions: 'Decisions', changes: 'History of changes', usedDocs: 'Documents', defined: 'Defined', figma: 'Figma', nFeatures: n => `${n} feature${n === 1 ? '' : 's'}`, nOpen: n => `${n} open question${n === 1 ? '' : 's'}`,
     fstatus: { idea: 'Idea', planned: 'Planned', designing: 'Designing', approved: 'Approved', 'in-dev': 'In development', released: 'Released' },
     waiting: 'Waiting from the client', from: { client: 'from the client', us: 'ours' }, usedIn: 'Used in', requested: 'Requested', received: 'Received',
-    timeline: 'Timeline', allQ: 'Questions', steps: 'Next steps', open: 'Open', answered: 'Answered', all: 'All', aboutQ: 'About', projectWide: 'the whole project',
+    timeline: 'Timeline', allQ: 'Questions', steps: 'Next steps', weDo: 'We do', clientDoes: 'Client does', open: 'Open', answered: 'Answered', all: 'All', aboutQ: 'About', projectWide: 'the whole project',
     asked: { us: 'we asked', client: 'client asked' }, owner: 'answers', due: 'due', overdue: 'overdue', answer: 'Answer', done: 'Done',
     superseded: 'superseded', replacedBy: 'replaced by', replaces: 'replaces', why: 'Why', considered: 'Considered', inFeatures: 'Features',
     with: 'With', author: 'By', planned: 'Planned', search: 'Search the passport', nothing: 'Nothing found', isNew: 'New', isUpdated: 'Updated',
@@ -38,7 +38,7 @@ const L = {
     kind: { added: 'New', changed: 'Changed', closed: 'Closed', removed: 'Removed' }, impact: { high: 'High', medium: 'Medium', low: 'Low' },
   },
   uk: {
-    tabs: { overview: 'Огляд', product: 'Опис проєкту', docs: 'Документи', history: 'Історія' },
+    tabs: { overview: 'Огляд', steps: 'Наступні кроки', product: 'Опис проєкту', docs: 'Документи', history: 'Історія' },
     updated: 'Оновлено', after: 'після', phase: 'Етап', health: 'Стан', deadline: 'Дедлайн', next: 'Наступна віха', nextCall: 'Наступний дзвінок', agenda: 'Порядок денний',
     daysLeft: n => n >= 0 ? `ще ${n} дн.` : `прострочено на ${-n} дн.`, 'on-track': 'За планом', 'at-risk': 'Є ризик', 'off-track': 'Відставання',
     now: 'Де ми зараз', lastChange: 'Останнє оновлення', scope: 'Обсяг робіт', in: 'Входить', outScope: 'Обговорили, але не входить',
@@ -50,7 +50,7 @@ const L = {
     questions: 'Питання', decisions: 'Рішення', changes: 'Історія змін', usedDocs: 'Документи', defined: 'Визначено', figma: 'Figma', nFeatures: n => `фіч: ${n}`, nOpen: n => `відкритих питань: ${n}`,
     fstatus: { idea: 'Ідея', planned: 'Заплановано', designing: 'У дизайні', approved: 'Затверджено', 'in-dev': 'У розробці', released: 'Випущено' },
     waiting: 'Чекаємо від клієнта', from: { client: 'від клієнта', us: 'наш' }, usedIn: 'Використано в', requested: 'Запитали', received: 'Отримали',
-    timeline: 'Хронологія', allQ: 'Питання', steps: 'Наступні кроки', open: 'Відкриті', answered: 'Закриті', all: 'Усі', aboutQ: 'Про', projectWide: 'проєкт загалом',
+    timeline: 'Хронологія', allQ: 'Питання', steps: 'Наступні кроки', weDo: 'Робимо ми', clientDoes: 'Робить клієнт', open: 'Відкриті', answered: 'Закриті', all: 'Усі', aboutQ: 'Про', projectWide: 'проєкт загалом',
     asked: { us: 'питали ми', client: 'питав клієнт' }, owner: 'відповідає', due: 'до', overdue: 'прострочено', answer: 'Відповідь', done: 'Виконано',
     superseded: 'скасовано', replacedBy: 'замінено на', replaces: 'замість', why: 'Чому', considered: 'Розглядали', inFeatures: 'Фічі',
     with: 'Учасники', author: 'Автор', planned: 'Заплановано', search: 'Пошук по паспорту', nothing: 'Нічого не знайдено', isNew: 'Нове', isUpdated: 'Оновлено',
@@ -66,7 +66,7 @@ const day = s => { const [y, m, d] = String(s).split('-').map(Number); return ne
 const fmt = (s, year) => s ? day(s).toLocaleDateString(lang === 'uk' ? 'uk-UA' : 'en-GB', { day: 'numeric', month: 'short', ...(year ? { year: 'numeric' } : {}) }) : '';
 let rich = esc; // replaced below, once ids are known
 const ul = (items, cls = 'dots') => items.length ? `<ul class="${cls}">${items.map(x => `<li>${rich(x)}</li>`).join('')}</ul>` : '';
-const sec = (title, body, cls = '') => body ? `<section class="sec ${cls}"><h2>${title}</h2>${body}</section>` : '';
+const sec = (title, body, cls = '', id = '') => body ? `<section class="sec ${cls}"${id ? ` id="${esc(id)}"` : ''}><h2>${title}</h2>${body}</section>` : '';
 const sub = (title, body) => body ? `<h3>${title}</h3>${body}` : '';
 const kv = rows => { const r = rows.filter(Boolean); return r.length ? `<dl class="kv">${r.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''; };
 
@@ -134,11 +134,11 @@ const overview = `<p class="lead">${esc(P.summary)}</p>
     nextMs && [L.next, `${esc(nextMs.name)} <small>${esc(fmt(nextMs.date, true))} · ${L.daysLeft(daysTo(nextMs.date))}</small>`],
     nc && [L.nextCall, `${esc(fmt(nc.date, true))} · ${esc(nc.title || '')}${arr(nc.agenda).length ? `<span class="agenda">${L.agenda}: ${arr(nc.agenda).map(esc).join('; ')}</span>` : ''}`]])}
   ${sec(L.now, P.stageNote ? `<p class="now">${rich(P.stageNote)}</p>${chip(P.stageSource)}${last ? `<p class="lastc">${L.lastChange}: <a href="#${esc(last.ev)}">${esc(L.type[last.type] || last.type)} · ${esc(fmt(last.date, true))} · ${esc(last.title)}</a></p>` : ''}` : '')}
+  ${sec(L.risks, listOf(arr(D.risks), r => tagItem(L.impact[r.impact] || r.impact, `imp-${esc(r.impact)}`, r, r.mitigation ? `<p class="why">${L.plan}: ${esc(r.mitigation)}</p>` : '')))}
   ${sec(L.scope, `${S.note ? `<p>${esc(S.note)}</p>` : ''}
     ${sub(L.in, arr(S.in).length ? `<ul class="scope">${arr(S.in).map(x => `<li class="s sc-${esc(x.status)}"><span class="ic" aria-hidden="true">${scopeIcon[x.status] || '○'}</span><div><p>${esc(x.text)}</p><small>${esc(L.sstatus[x.status] || x.status || '')}${arr(x.refs).length ? ` · ${refs(x.refs)}` : ''}</small>${chip(x.source, x.by)}</div></li>`).join('')}</ul>` : '')}
     ${sub(L.outScope, listOf(arr(S.out), x => `<li class="item s${nw(x)}"><span class="ic no" aria-hidden="true">✕</span><div><p>${esc(x.text)}</p>${x.note ? `<p class="why">${esc(x.note)}</p>` : ''}${chip(x.source, x.by)}</div></li>`))}`)}
   ${sec(L.team, `<ul class="rows">${arr(D.team).map(p => `<li class="s"><span><b>${esc(p.name)}</b> · ${esc(p.role)}${p.decides ? ` · <em class="acc">${L.approves}</em>` : ''}</span><small>${esc(L[p.side] || p.side)}${p.contact ? ` · ${esc(p.contact)}` : ''}</small></li>`).join('')}</ul>`)}
-  ${sec(L.risks, listOf(arr(D.risks), r => tagItem(L.impact[r.impact] || r.impact, `imp-${esc(r.impact)}`, r, r.mitigation ? `<p class="why">${L.plan}: ${esc(r.mitigation)}</p>` : '')))}
   ${sec(L.constraints, listOf(arr(D.constraints), c => tagItem(c.type, '', c)))}
   ${sec(L.assumptions, listOf(arr(D.assumptions), x => tagItem('?', '', x)))}
   ${sec(L.glossary, arr(D.glossary).length ? `<dl class="gloss">${arr(D.glossary).map(g => `<div class="s"><dt>${esc(g.term)}</dt><dd>${esc(g.meaning)}</dd></div>`).join('')}</dl>` : '')}`;
@@ -192,8 +192,11 @@ const docCard = d => `<article class="card s${nw(d)}" id="${esc(d.id)}"><div cla
   ${usedIn[d.id] ? `<p class="meta">${L.usedIn}: ${[...usedIn[d.id]].map(ownerLink).join(', ')}</p>` : ''}</article>`;
 const waiting = docs.filter(d => d.status === 'requested'), have = docs.filter(d => d.status !== 'requested');
 const kinds = [...new Set(have.map(d => d.kind || 'other'))];
-const docsTab = `${sec(`${L.waiting} <em>${waiting.length}</em>`, waiting.map(docCard).join(''), 'wait')}
-  ${kinds.map(k => sec(esc(k[0].toUpperCase() + k.slice(1)), have.filter(d => (d.kind || 'other') === k).map(docCard).join(''))).join('')}`;
+const cap = k => k[0].toUpperCase() + k.slice(1);
+const cats = [waiting.length && ['cat-waiting', L.waiting, waiting.length, ' wait'], ...kinds.map(k => ['cat-' + k.replace(/[^a-z0-9]+/gi, '-').toLowerCase(), cap(k), have.filter(d => (d.kind || 'other') === k).length, ''])].filter(Boolean);
+const docsTab = `<div class="dlay"><nav class="cats" aria-label="${L.tabs.docs}"><ul>${cats.map(([id, t, n, c]) => `<li><a class="${c.trim()}" href="#${id}">${esc(t)} <em>${n}</em></a></li>`).join('')}</ul></nav>
+  <div class="dmain">${sec(`${L.waiting} <em>${waiting.length}</em>`, waiting.map(docCard).join(''), 'wait', 'cat-waiting')}
+  ${kinds.map(k => sec(`${esc(cap(k))} <em>${have.filter(d => (d.kind || 'other') === k).length}</em>`, have.filter(d => (d.kind || 'other') === k).map(docCard).join(''), '', 'cat-' + k.replace(/[^a-z0-9]+/gi, '-').toLowerCase())).join('')}</div></div>`;
 
 // ---------- history ----------
 const seg = (name, opts) => `<div class="seg" data-for="${name}">${opts.map(([v, t, n], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${t}${n !== '' ? ` <em>${n}</em>` : ''}</button>`).join('')}</div>`;
@@ -206,18 +209,20 @@ const decisionCard = d => { const fs_ = feats.filter(f => arr(f.refs).includes(d
   ${fs_.length ? `<p class="meta">${L.inFeatures}: ${refs(fs_)}</p>` : ''}${chip(d.source, d.by)}</article>`; };
 const action = x => `<li class="item s${nw(x)}" id="${esc(x.id)}"><span class="box${x.status === 'done' ? ' on' : ''}"></span><div><p>${esc(x.text)}</p><small>${esc(x.owner)} · ${due(x.due, x.status !== 'done')}</small>${chip(x.source)}</div></li>`;
 const openA = A.filter(x => x.status !== 'done'), doneA = A.filter(x => x.status === 'done');
-const historyTab = `${seg('h', [['timeline', L.timeline, events.length], ['decisions', L.decisions, DEC.filter(d => d.status !== 'superseded').length], ['questions', L.allQ, openQ.length], ['steps', L.steps, openA.length]])}
+const stepsTab = `${nc ? `<article class="card plan"><p class="meta"><span class="src t-call">${L.nextCall} · ${esc(fmt(nc.date, true))}</span> <b>${esc(nc.title || '')}</b></p>${arr(nc.agenda).length ? `<p class="why">${L.agenda}:</p>${ul(arr(nc.agenda))}` : ''}</article>` : ''}
+  ${[['us', L.weDo], ['client', L.clientDoes]].map(([s, t]) => { const l = openA.filter(x => x.side === s); return sec(`${t} <em>${l.length}</em>`, l.length ? `<ul class="list">${l.map(action).join('')}</ul>` : ''); }).join('')}
+  ${doneA.length ? `<details><summary>${L.done} · ${doneA.length}</summary><ul class="list">${doneA.map(action).join('')}</ul></details>` : ''}`;
+const historyTab = `${seg('h', [['timeline', L.timeline, events.length], ['decisions', L.decisions, DEC.filter(d => d.status !== 'superseded').length], ['questions', L.allQ, openQ.length]])}
   <div data-list="h">
   <div data-f="timeline">${nc ? `<article class="card plan"><p class="meta"><span class="src t-call">${L.type.call} · ${esc(fmt(nc.date, true))}</span> <b>${esc(nc.title || '')}</b> · ${L.planned}</p>${ul(arr(nc.agenda))}</article>` : ''}${events.slice().reverse().map(eventCard).join('')}</div>
   <div data-f="decisions">${DEC.slice().reverse().map(decisionCard).join('')}</div>
   <div data-f="questions">${seg('hq', [['open', L.open, openQ.length], ['answered', L.answered, Q.length - openQ.length], ['all', L.all, Q.length]])}
     <ul class="list big" data-list="hq">${Q.slice().sort((x, y) => (x.status === 'answered') - (y.status === 'answered')).map(q => question(q, true)).join('')}</ul></div>
-  <div data-f="steps">${['us', 'client'].map(s => { const l = openA.filter(x => x.side === s); return l.length ? `<h3>${L[s]}</h3><ul class="list">${l.map(action).join('')}</ul>` : ''; }).join('')}
-    ${doneA.length ? `<details><summary>${L.done} · ${doneA.length}</summary><ul class="list">${doneA.map(action).join('')}</ul></details>` : ''}</div>
   </div>`;
 
 const tabs = [
   ['overview', L.tabs.overview, '', overview],
+  ['steps', L.tabs.steps, openA.length ? `${openA.length}` : '', stepsTab],
   ['product', L.tabs.product, `${feats.length}`, product],
   ['docs', L.tabs.docs, waiting.length ? `${waiting.length}` : '', docsTab],
   ['history', L.tabs.history, openQ.length ? `${openQ.length}` : '', historyTab],
@@ -238,7 +243,7 @@ p{margin:0 0 6px}small{color:var(--mute);font-size:13px}
 .pad{padding-inline:max(5vw,16px)}.wrap{max-width:820px;margin:0 auto}
 header.top-h{background:var(--soft);padding-block:clamp(24px,4vw,44px) 0}.kicker{color:var(--mute);font-size:14px;margin:0}
 nav.tabs{position:sticky;top:0;z-index:3;background:var(--soft);border-bottom:1px solid var(--line)}
-nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:0 2px;align-items:center;padding-top:12px}
+nav.tabs .wrap{display:flex;flex-wrap:wrap;align-items:center;padding-top:12px}nav.tabs .tl{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%}
 nav.tabs a{flex:none;padding:8px 12px 10px;font-weight:700;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;font-size:15px}
 nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}nav.tabs a em{margin-left:5px}
 .search{order:-1;flex-basis:100%;padding-bottom:6px}.search input{font:inherit;font-size:16px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
@@ -296,26 +301,32 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .ph2{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}.ph2 h2{margin:0;font-size:clamp(24px,3.4vw,32px)}
 .card.latest{border-color:var(--ink)}.card.plan{border-style:dashed}
 .note{font-size:13px;color:var(--mute);margin-top:32px}.empty{color:var(--mute)}
-[id]{scroll-margin-top:130px}.flash{outline:2px solid var(--acc);outline-offset:3px}
+.dlay{position:relative}.cats ul{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cats a{display:flex;justify-content:space-between;gap:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}.cats a em{font-style:normal;color:var(--mute);font-weight:600;margin-left:4px}
+.cats a.wait{color:var(--warn)}.cats a.on{background:var(--soft);border-color:var(--ink)}
+@media(min-width:760px){.dlay{display:grid;grid-template-columns:170px minmax(0,1fr);gap:32px}.cats ul{position:sticky;top:130px;display:block;border-left:1px solid var(--line)}
+ .cats a{border:0;border-radius:0;padding:5px 12px;margin-left:-1px;border-left:2px solid transparent;color:var(--mute)}.cats a:hover{color:var(--ink)}.cats a.on{background:none;color:var(--ink);border-left-color:var(--ink)}.cats a.wait{color:var(--warn)}}
+@media(min-width:1300px){.dlay{display:block}.cats{position:absolute;top:0;bottom:0;right:calc(100% + 40px);width:190px}}
+.panel>.plan{margin-bottom:32px}[id]{scroll-margin-top:130px}.flash{outline:2px solid var(--acc);outline-offset:3px}
 .js .panel[hidden],.js .page[hidden],.js .pmain[hidden]{display:none}.js .page{border:0;margin:0;padding:0}
 .searching .panel,.searching .page,.searching .pmain{display:block!important}.searching .panel>h1.ph{display:block;font-size:24px;margin:24px 0 12px}.searching .page{border-top:1px solid var(--line)!important;padding-top:16px!important;margin-top:16px!important}
-.searching .s:not(.hit),.searching .nohit{display:none!important}.searching .seg,.searching .back{display:none}
-@media print{nav.tabs,.seg,.back{display:none}.panel,.page,.pmain,[data-f]{display:block!important}.panel>h1.ph{display:block;font-size:26px;margin-top:28px}details>*{display:block}.card{break-inside:avoid}}
+.searching .s:not(.hit),.searching .nohit{display:none!important}.searching .seg,.searching .back,.searching .cats{display:none}.searching .dlay{display:block}
+@media print{nav.tabs,.seg,.back,.cats{display:none}.dlay{display:block}.panel,.page,.pmain,[data-f]{display:block!important}.panel>h1.ph{display:block;font-size:26px;margin-top:28px}details>*{display:block}.card{break-inside:avoid}}
 `;
 
 const script = `{
 const tabs=[...document.querySelectorAll('nav.tabs a')],panels=[...document.querySelectorAll('.panel')],ids=panels.map(p=>p.id),pages=[...document.querySelectorAll('.page')],pmain=document.querySelector('.pmain');
-document.documentElement.classList.add('js');
+document.documentElement.classList.add('js');history.scrollRestoration='manual';
 const show=id=>{panels.forEach(p=>p.hidden=p.id!==id);tabs.forEach(t=>t.hash==='#'+id?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'))};
 const page=pg=>{pages.forEach(p=>p.hidden=p!==pg);if(pmain)pmain.hidden=!!pg};
 const pick=(name,v)=>{const s=document.querySelector('.seg[data-for="'+name+'"]');if(!s)return;const b=s.querySelector('[data-v="'+v+'"]')||s.querySelector('[data-v=all]');if(b)b.click()};
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1))||'${esc(start)}';
- if(ids.includes(h)){show(h);page(null);scrollTo(0,0);return}
+ if(ids.includes(h)){show(h);page(null);scrollTo(0,0);requestAnimationFrame(()=>scrollTo(0,0));return}
  const el=document.getElementById(h);if(!el){show('overview');page(null);return}
  const pn=el.closest('.panel');if(pn)show(pn.id);const pg=el.closest('.page');page(pg);
  for(let n=el;n&&n!==pn;n=n.parentElement)if(n.dataset&&n.dataset.f&&n.hidden){const l=n.parentElement.closest('[data-list]');if(l)pick(l.dataset.list,n.dataset.f)}
  const det=el.closest('details');if(det)det.open=true;
- requestAnimationFrame(()=>{if(el===pg){scrollTo(0,0);return}el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)})};
+ requestAnimationFrame(()=>{if(el===pg){scrollTo(0,0);return}el.scrollIntoView({block:'start'});if(el.matches('.sec'))return;el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)})};
 document.querySelectorAll('.seg').forEach(s=>{const list=document.querySelector('[data-list="'+s.dataset.for+'"]');
  const apply=v=>{s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));list.querySelectorAll(':scope>[data-f]').forEach(c=>c.hidden=v!=='all'&&c.dataset.f!==v)};
  s.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.v)});apply(s.querySelector('button').dataset.v)});
@@ -325,7 +336,10 @@ q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.bo
  document.querySelectorAll('.panel .sec,.panel,.page,.pmain').forEach(s=>s.classList.toggle('nohit',!!v&&!s.querySelector('.hit')&&!s.classList.contains('hit')));
  if(v)document.querySelectorAll('[data-f]').forEach(c=>c.hidden=false);else{document.querySelectorAll('.seg [aria-pressed=true]').forEach(b=>b.click());route()}
  none.hidden=!v||n>0});
-addEventListener('hashchange',route);route();
+const cl=[...document.querySelectorAll('.cats a')];if(cl.length&&'IntersectionObserver' in window){const vis=new Map();
+ const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.isIntersecting));const on=cl.find(a=>vis.get(a.hash.slice(1)));if(on)cl.forEach(a=>a.classList.toggle('on',a===on))},{rootMargin:'-140px 0px -55% 0px'});
+ cl.forEach(a=>{const t=document.getElementById(a.hash.slice(1));if(t)io.observe(t)})}
+addEventListener('hashchange',route);route();addEventListener('load',()=>setTimeout(()=>{if(ids.includes(location.hash.slice(1)))scrollTo(0,0)},0));
 }`;
 
 const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -334,7 +348,7 @@ const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><m
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>${css}</style></head><body>
 <header class="top-h pad"><div class="wrap"><p class="kicker">${esc(P.client)} · ${L.updated} ${esc(fmt(meta.updated, true))}${last ? ` ${L.after} <a href="#${esc(last.ev)}">${esc(last.title)}</a>` : ''}${meta.version ? ` · v${esc(meta.version)}` : ''}</p><h1>${esc(P.name)}</h1></div></header>
-<nav class="tabs pad" aria-label="Sections"><div class="wrap">${tabs.map(([id, t, n]) => `<a href="#${id}">${t}${n ? `<em>${n}</em>` : ''}</a>`).join('')}
+<nav class="tabs pad" aria-label="Sections"><div class="wrap"><div class="tl">${tabs.map(([id, t, n]) => `<a href="#${id}">${t}${n ? `<em>${n}</em>` : ''}</a>`).join('')}</div>
 <label class="search"><input id="q" type="search" placeholder="${L.search}" aria-label="${L.search}"></label></div></nav>
 <main class="pad"><div class="wrap"><p id="none" class="empty" hidden>${L.nothing}</p>
 ${tabs.map(([id, t, , body]) => `<div class="panel" id="${id}"><h1 class="ph">${t}</h1>${body}</div>`).join('\n')}
