@@ -1,0 +1,24 @@
+{
+  "$description": "Ref: Lada Kobyk 'Turning Buyer Insights Into Growth' (Scalign). A second page or section sits behind, up and left; the main page lies on top of it, lower right, with a soft long shadow, on off-white. Two parts of one site, the front one is the hero.",
+  "$example": "node compose.cjs --input main.png --input section.png --preset layered-site --out out/site.svg --preview",
+  "layout": "free",
+  "device": "card",
+  "radius": 0.012,
+  "background": "#F4F4F2",
+  "shadow": "float",
+  "shadowColor": "#1A1A22",
+  "positions": [
+    {
+      "x": 0.33,
+      "y": 0.31,
+      "w": 0.6,
+      "z": 2
+    },
+    {
+      "x": 0.06,
+      "y": 0.07,
+      "w": 0.48,
+      "z": 1
+    }
+  ]
+}

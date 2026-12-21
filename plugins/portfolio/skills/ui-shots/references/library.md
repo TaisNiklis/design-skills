@@ -1,6 +1,6 @@
 # Style library
 
-29 presets in six groups, plus one reference-only style. Each one comes from a real reference shot the user
+35 presets in seven groups, plus two reference-only styles. Each one comes from a real reference shot the user
 picked (the originals are in `examples/` where available). The **case family: lavender** group is
 the user's own work and is the default for portfolio case images. Previews on test content are in
 `presets/previews/<name>.png`: they show the composition, not how a real product will look.
@@ -50,6 +50,13 @@ When you need the precise feel, open the original in `examples/`.
 | | 2–4 fragments | compare | `fragment-collage` |
 | | 1 control | detail | `focus-closeup` (deliberate crop) |
 | | 1 hero, real-life | cover | photo mockup (Figma only) |
+| **Showcase: Lada Kobyk** (portfolio / Dribbble covers) | 2 phones | glow, hero | `glow-pair` (phone screens only) |
+| | 1 phone + 1 card fragment | "the detail pops out" | `phone-popout` |
+| | 1 phone | calm, dynamic | `tilted-phone` (phone screens only) |
+| | 2 pages | layered landing | `layered-site` |
+| | 1 screen + its modal | state / feedback | `modal-float` |
+| | 2 phones + product name | project card | `title-poster` (`--title`) |
+| | 1 laptop, real desk | cover | photo desk (Figma only) |
 
 ### Rules of thumb
 - **Inside one case, keep one family**: the same background rule, radius and shadow on every
@@ -304,6 +311,64 @@ off the right edge, flat lavender behind.
 photo template, blur logos under NDA, and use the export as is. Offer this to the user instead of
 faking it with a device frame.
 
+## Showcase: Lada Kobyk (references from ladakobyk-design.netlify.app)
+
+Shots from another designer's portfolio that the user picked as references. They share: light
+warm-grey backgrounds (`#EDEDEB`–`#F4F4F2`) or one loud colour, realistic graphite iPhones, whole
+screens, big soft shadows, and one extra element (a second phone, a card, a modal) laid over the
+main screen with a clear z-order. Use them for portfolio covers, project cards and Dribbble shots;
+inside a case stay with one family. Originals: `examples/<preset>-<n>.png`.
+
+### glow-pair
+**Ref:** hero phones of a fitness app and a job-match app (`glow-pair-1.png`, `glow-pair-2.png`).
+**Looks like:** two iPhones, the front one bigger on the left, the second behind it, higher, on the
+right; behind them a soft blurred glow made from the front screen's own colours.
+**Use for:** a cover of a mobile app with a colourful hero screen.
+**Tune:** `blurSource` = which input the glow is made from (default 0). A dull screen gives a dull
+glow; then use `background: "auto-aurora"` or a brand gradient.
+
+### phone-popout
+**Ref:** job-match app with a job card coming out of the phone (`phone-popout-1.png`).
+**Looks like:** one iPhone on the right; a card fragment (exported on its own) laid over its left
+edge, slightly rotated, on warm light grey with a floating shadow.
+**Use for:** one feature of an app: the card, the result, the filter the case is about.
+**Tune:** input 1 = phone screen, input 2 = the fragment. `positions[1].rotate` for the angle.
+
+### tilted-phone
+**Ref:** book app, one phone at an angle (`tilted-phone-1.png`).
+**Looks like:** one iPhone rotated about 16°, centred, on flat warm grey. In the original the phone
+is huge and runs off the edges; here it stays whole.
+**Use for:** a single strong mobile screen, a calm but not static cover.
+**Tune:** `positions[0].rotate` and `w`. A bigger crop only on request (`--allow-crop`).
+
+### layered-site
+**Ref:** Scalign landing (`layered-site-1.png`).
+**Looks like:** two web pages as cards with small corners: the second (a dark section) behind on
+the top left, the main hero in front on the bottom right, overlapping.
+**Use for:** a landing or marketing site with two contrasting sections.
+**Tune:** input 1 = front page, input 2 = back page.
+
+### modal-float
+**Ref:** Prostir admin with a feedback modal (`modal-float-1.png`).
+**Looks like:** a web-app screen as a card on cool light grey, and its modal or popover exported on
+its own, bigger and in front on the top right, with a deeper shadow.
+**Use for:** showing a state: success, error, confirm, a form in a modal.
+**Tune:** input 1 = the screen, input 2 = the modal. The original is in 3D perspective; the
+renderer keeps it flat (3D doesn't survive SVG export).
+
+### title-poster
+**Ref:** project cards Flightly, Skillify, Banking app (`title-poster-1.png`).
+**Looks like:** the product name set huge across the top (Inter 700, white), two phones fanned
+±7° below it, on the loud brand colour.
+**Use for:** a project-card thumbnail or a Dribbble cover where the name is part of the image.
+**Tune:** `--title "Name"`, `--accent "#hex"`. Keep names short (one word, up to ~10 letters);
+the script doesn't wrap the title. Ask the user for the name; never invent one.
+
+### photo desk (reference only)
+**Ref:** laptop on a real desk with a plant (`photo-desk-1.png`).
+**Looks like:** a photo of a laptop in a real room, the screen in perspective.
+**How:** like the photo mockup above: make it in Figma with a photo template, then use the export.
+
 ## Building blocks for new presets
 - **Frames** (`device`): `none`, `card`, `glass`, `browser`, `browser-dark`, `iphone`, `ipad`,
   `ipad-landscape`, `macbook`. Metal `frameColor`: silver, titanium, graphite, rose, gold,
@@ -313,6 +378,9 @@ faking it with a device frame.
 - **Effects:** `stack`, `depth`, `tilt`, `rotate`, `zoom` + `focus`, `callout`, `annotations`,
   `focusBlur`, `glow`, `grain`, `pattern`, `logo`.
 - **Colours:** `auto`, `auto-light`, `auto-soft`, `auto-muted`, `auto-accent`, `auto-dark`,
-  `auto-aurora`, plus `accent` to set the brand colour.
+  `auto-aurora`, `auto-blur`, plus `accent` to set the brand colour.
+- **Text:** `title` (a big headline on the background).
+- **Per-screen (free layout):** each `positions` entry can set its own `device`, `frameColor`,
+  `radius`, `shadow`, `border`, `rotate`, `z`, `opacity`.
 
 See `references/options.md` for every option.

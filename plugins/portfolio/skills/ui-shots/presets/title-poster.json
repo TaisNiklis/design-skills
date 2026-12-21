@@ -1,0 +1,32 @@
+{
+  "$description": "Ref: Lada Kobyk project cards (Flightly, Skillify, Banking app). The product name set huge across the top in white, two phones fanned below it, on the loud brand colour. A cover or a project-card thumbnail. Pass the name with --title.",
+  "$example": "node compose.cjs --input a.png --input b.png --preset title-poster --title \"Flightly\" --accent \"#1d1d1f\" --out out/card.svg --preview",
+  "layout": "free",
+  "device": "iphone",
+  "frameColor": "graphite",
+  "background": "auto-accent",
+  "shadow": "deep",
+  "shadowColor": "#0B0B14",
+  "title": {
+    "size": 0.17,
+    "y": 0.05,
+    "color": "#FFFFFF",
+    "weight": 700
+  },
+  "positions": [
+    {
+      "x": 0.27,
+      "y": 0.31,
+      "w": 0.22,
+      "rotate": -7,
+      "z": 1
+    },
+    {
+      "x": 0.51,
+      "y": 0.27,
+      "w": 0.22,
+      "rotate": 7,
+      "z": 2
+    }
+  ]
+}

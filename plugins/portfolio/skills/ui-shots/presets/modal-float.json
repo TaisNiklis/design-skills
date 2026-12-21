@@ -1,0 +1,26 @@
+{
+  "$description": "Ref: Lada Kobyk '3D Prostir' (event platform). A whole web-app screen as a flat card, and a modal or popup from it floating above its top-right part, larger and with a deep shadow, on cool off-white. Shows a key moment (confirmation, success, form) in context.",
+  "$example": "node compose.cjs --input screen.png --input modal.png --preset modal-float --out out/moment.svg --preview",
+  "layout": "free",
+  "device": "card",
+  "radius": 0.014,
+  "background": "#F1F2F5",
+  "shadow": "soft",
+  "shadowColor": "#1A1F33",
+  "positions": [
+    {
+      "x": 0.07,
+      "y": 0.17,
+      "w": 0.68,
+      "z": 1
+    },
+    {
+      "x": 0.52,
+      "y": 0.07,
+      "w": 0.4,
+      "radius": 0.04,
+      "shadow": "deep",
+      "z": 2
+    }
+  ]
+}
