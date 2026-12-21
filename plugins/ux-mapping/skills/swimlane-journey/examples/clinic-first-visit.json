@@ -1,0 +1,83 @@
+{
+  "title": "First visit to a clinic: swimlane journey map",
+  "scenario": "A new patient books, attends a first visit and gets test results",
+  "scope": "as is",
+  "source": "Illustrative example, not research data",
+  "lanes": [
+    { "id": "patient", "name": "Patient", "kind": "customer", "description": "new, on a phone" },
+    { "id": "reception", "name": "Receptionist", "kind": "staff" },
+    { "id": "doctor", "name": "Doctor", "kind": "staff" },
+    { "id": "platform", "name": "Clinic platform", "kind": "platform", "description": "booking + patient records" },
+    { "id": "lab", "name": "Lab", "kind": "external" }
+  ],
+  "steps": [
+    {
+      "name": "Book a slot", "time": "Day 0",
+      "cells": {
+        "patient": ["Picks a doctor and a slot", "Enters name and phone"],
+        "platform": ["Shows free slots", "Sends SMS confirmation"],
+        "reception": ["Sees the booking in the schedule"]
+      },
+      "handoffs": [
+        { "from": "patient", "to": "platform", "what": "booking request" },
+        { "from": "platform", "to": "reception", "what": "new booking" }
+      ],
+      "pains": ["Phone bookings can take the same slot"],
+      "opportunities": ["One schedule for web and phone"]
+    },
+    {
+      "name": "Get ready", "time": "Day 2",
+      "cells": {
+        "platform": ["Sends a reminder 24 h before"],
+        "patient": ["Replies to confirm"],
+        "reception": [{ "text": "Calls everyone who didn't reply", "mark": "manual" }]
+      },
+      "handoffs": [
+        { "from": "platform", "to": "patient", "what": "reminder" },
+        { "from": "platform", "to": "reception", "what": "unconfirmed list" }
+      ]
+    },
+    {
+      "name": "Check in", "time": "Day 3",
+      "cells": {
+        "patient": [{ "text": "Fills a paper form again", "mark": "pain" }, { "text": "Waits in the queue", "mark": "wait" }],
+        "reception": [{ "text": "Retypes the form into the system", "mark": "manual" }],
+        "platform": ["Marks the visit as started"]
+      },
+      "handoffs": [
+        { "from": "patient", "to": "reception", "what": "paper form" },
+        { "from": "reception", "to": "platform", "what": "patient data" }
+      ],
+      "pains": ["Same data entered twice, by two people"],
+      "opportunities": ["Pre-fill the form from the booking"]
+    },
+    {
+      "name": "Consultation", "time": "Day 3, 20 min",
+      "cells": {
+        "patient": ["Describes symptoms", "Gets a plan"],
+        "doctor": ["Reads the record", "Examines", "Orders tests"],
+        "platform": ["Shows the patient record", "Sends the order to the lab"],
+        "lab": ["Receives the order"]
+      },
+      "handoffs": [
+        { "from": "doctor", "to": "platform", "what": "test order" },
+        { "from": "platform", "to": "lab", "what": "lab order" }
+      ]
+    },
+    {
+      "name": "Results", "time": "Day 7",
+      "cells": {
+        "lab": ["Uploads results"],
+        "platform": [{ "text": "Stores results, notifies no one", "mark": "pain" }],
+        "reception": [{ "text": "Calls the patient with results", "mark": "manual" }],
+        "patient": [{ "text": "Waits for a call", "mark": "wait" }, "Books a follow-up by phone"]
+      },
+      "handoffs": [
+        { "from": "lab", "to": "platform", "what": "results" },
+        { "from": "reception", "to": "patient", "what": "phone call" }
+      ],
+      "pains": ["No one owns telling the patient"],
+      "opportunities": ["Notify the patient with a re-book link"]
+    }
+  ]
+}

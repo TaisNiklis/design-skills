@@ -1,0 +1,32 @@
+{
+  "title": "<Scenario in a few words>: swimlane journey map",
+  "scenario": "<what gets done, from trigger to outcome, e.g. 'A patient books and attends a first visit'>",
+  "scope": "<as is | to be>",
+  "source": "<what this map is based on: 6 interviews with staff + analytics / process docs / team assumptions (to validate)>",
+  "lanes": [
+    { "id": "customer", "name": "<Customer role, e.g. Patient>", "kind": "customer", "description": "<optional one line: device, context>" },
+    { "id": "staff", "name": "<Internal role, e.g. Receptionist>", "kind": "staff" },
+    { "id": "platform", "name": "<Our product, e.g. Booking platform>", "kind": "platform" },
+    { "id": "external", "name": "<Third party, e.g. Payment provider>", "kind": "external" }
+  ],
+  "steps": [
+    {
+      "name": "<Step of the interaction, e.g. Book a slot>",
+      "time": "<optional: Day 0 / 2 min>",
+      "cells": {
+        "customer": ["<what this role does at this step: a verb first>"],
+        "staff": [],
+        "platform": [
+          "<what the platform does: shows, checks, sends, stores>",
+          { "text": "<an item with a mark>", "mark": "<pain | wait | manual>" }
+        ],
+        "external": []
+      },
+      "handoffs": [
+        { "from": "customer", "to": "platform", "what": "<what passes: booking request / payment / a call>" }
+      ],
+      "pains": ["<optional: a problem between roles, not inside one lane: no owner, lost data, double entry>"],
+      "opportunities": ["<optional: what to change at this step>"]
+    }
+  ]
+}

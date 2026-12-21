@@ -1,0 +1,102 @@
+# Swimlane journey map: method
+
+## When this map, when another
+| Question | Map |
+|---|---|
+| How does the journey feel to one person? Where do they struggle? | `customer-journey-map` |
+| Which screens and decisions does a flow go through? | `user-flow` |
+| Who does what at each step, and where does work pass between people and the platform? | **swimlane journey** |
+| The same, with the classic frontstage / backstage / support layers | Swimlane journey with lanes grouped that way (see "Service blueprint layout") |
+
+## Which map
+| Kind | Shows | Use when |
+|---|---|---|
+| Current state ("as is") | How work is split today, with real handoffs and workarounds | Research synthesis, process audit, a case's "problem" section. **Default** |
+| Future state ("to be") | Who does what after the redesign | A case's "solution" section; pair it with the as-is map so the removed handoffs and manual work are visible |
+
+## Lanes
+A lane is anyone or anything that acts in the scenario. 3–6 lanes; more than that, split the
+map by sub-scenario or merge roles that always act together.
+
+| `kind` | Who | Examples |
+|---|---|---|
+| `customer` | The person the service is for | Patient, buyer, tenant, new employee |
+| `staff` | People on the provider's side | Receptionist, courier, support agent, manager, admin |
+| `platform` | The product being designed: app, web, back office, automation | Booking platform, CRM, mobile app |
+| `external` | Systems or organisations outside the team's control | Payment provider, lab, bank, government registry |
+
+Order, top to bottom: customer → frontline staff → platform → back office → external.
+That keeps what the customer sees at the top. If the platform has a customer-facing app and an
+internal admin, they can be two `platform` lanes.
+
+Name lanes by **role**, not by person ("Support agent", not "Olena").
+
+## Steps
+Steps are moments of the interaction, named from the scenario's point of view, in time order.
+Typical sets, adapt them:
+- Service visit: Book → Get ready → Arrive / check in → Receive the service → Pay → Follow up
+- Marketplace order: Order → Confirm → Prepare → Deliver → Receive → Return / review
+- B2B onboarding: Sign → Set up account → Import data → Train the team → First use → Review
+- Internal request: Submit → Triage → Approve → Fulfil → Close
+4–7 steps. A step where every lane is busy and arrows cross is two steps.
+
+## Cells
+- What **this lane** does at **this step**. Verb first, 3–8 words, at most 3 items.
+- For the platform: what it **shows, checks, sends, stores, calculates**. Not technology
+  ("Sends SMS confirmation", not "Twilio webhook").
+- Empty cell = the role does nothing at this step. Leave it empty on purpose; it shows who is
+  idle and where no one owns the step.
+
+## Marks
+| `mark` | Means | Look for |
+|---|---|---|
+| `pain` | Goes wrong inside this lane | Errors, rework, a customer giving up |
+| `manual` | A person does by hand what the platform could do | Retyping, calling to confirm, copying between systems, spreadsheets on the side |
+| `wait` | This lane waits for another one | "Waits for a call", "waits for approval" |
+
+Marks are the raw material for the insight: manual work and waits are what a redesign usually
+removes. Keep marks for real problems; a map with every item marked says nothing.
+
+## Handoffs
+A handoff is anything that passes from one lane to another at a step: data, a request, a
+document, a call, a notification, a physical thing.
+- `from`, `to` (lane ids) and `what` (2–4 words: "booking request", "paper form").
+- At most 3 per step. Each is drawn as an arrow from the source cell to the target cell.
+- Look for: handoffs that go through a person when they could go through the platform,
+  handoffs that go back and forth, handoffs with no clear receiver.
+
+## Step-level pains and opportunities
+- `pains`: problems **between** lanes, which no single cell holds: no owner, data lost in a
+  handoff, the same data entered twice, two lanes with different versions of the truth.
+- `opportunities`: what to change at this step. Ideas, not promises. One per pain where
+  possible.
+
+## Service blueprint layout
+If the user wants a classic service blueprint, keep the same JSON and order the lanes by
+layer: customer actions (`customer`) → frontstage (`staff` the customer sees, the
+customer-facing `platform`) → backstage (`staff` the customer doesn't see) → support
+processes (internal `platform`, `external`). Name the layer in the lane `description`
+("frontstage", "backstage"). The renderer draws no line of visibility; mention it to the user
+if they need one, and add it in Figma.
+
+## Evidence rules
+- State the source in `source`: "6 staff interviews + shadowing, Mar 2026", "process docs +
+  support tickets", or "team assumptions (to validate)".
+- Never present assumptions as findings. An assumption-based map is a hypothesis to test;
+  say so in the case too.
+- Numbers (time per step, % of manual cases) only from the user's material. Unknown → `[TODO]`.
+- NDA: no client names, real people's names or internal system names unless the user
+  confirms they can be shown.
+
+## Review checklist
+- [ ] Scenario, scope (as is / to be) and source stated
+- [ ] 3–6 lanes, named by role, each with a `kind`; customer on top
+- [ ] The platform has its own lane and does something at most steps
+- [ ] 4–7 steps, named as moments of the interaction, in time order
+- [ ] Every lane acts in at least one step; empty cells are deliberate
+- [ ] Every handoff has `from`, `to` and `what`; ≤ 3 per step
+- [ ] Manual work, waits and pains are marked where they happen, not everywhere
+- [ ] Every step-level pain has an opportunity or a `[TODO]`
+- [ ] No invented facts or numbers; assumptions are labelled
+- [ ] Cells are short (≤ 3 items, 3–8 words each); readable at the target size
+- [ ] The 2–3 key moments are named in the report

@@ -12,6 +12,7 @@
 | `portfolio` | `ui-shots` | Робить презентаційні шоти інтерфейсу (SVG) для кейсів, Behance, Dribbble |
 | `ux-mapping` | `user-flow` | User flow як Mermaid → SVG для кейсу та/або дошка FigJam |
 | `ux-mapping` | `customer-journey-map` | CJM як JSON → SVG для кейсу та/або дошка FigJam |
+| `ux-mapping` | `swimlane-journey` | Swimlane journey map: кроки × ролі (разом із платформою), передачі між ролями; JSON → SVG / FigJam |
 
 ## Як підключити
 
