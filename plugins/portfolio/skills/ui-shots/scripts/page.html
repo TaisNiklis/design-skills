@@ -81,6 +81,7 @@ function resolveColor(v, pal, kind) {
       const glow = hslToRgb([ah, Math.max(as, .5), .45]), base = hslToRgb([ah, Math.min(as, .4) * .5, .07]);
       return 'radial-gradient(ellipse 75% 55% at 50% 110%, rgba(' + glow.map(Math.round).join(',') + ',.75), rgba(' + glow.map(Math.round).join(',') + ',.18) 55%, transparent 80%), ' + rgbStr(base);
     }
+    case 'auto-blur':   return rgbStr(pal.avg);                                            // fallback colour under the blurred screenshot (see blurBackdrop)
     case 'auto':        return kind === 'shadow' ? rgbStr(mix(pal.accent, [0, 0, 0], .45)) : rgbStr(hslToRgb([ah, Math.min(as, .25) * .6, .93]));
     default: return v;
   }
@@ -460,6 +461,33 @@ window.render = async function (cfg) {
   const bg = document.getElementById('bg');
   bg.style.background = bgColor;
   if (cfg.bgImageData) { bg.style.backgroundImage = 'url(' + cfg.bgImageData + ')'; bg.style.backgroundSize = 'cover'; bg.style.backgroundPosition = 'center'; }
+  if (cfg.background === 'auto-blur' && !cfg.bgImageData) {
+    // Ref: Lada Kobyk hero shots. The screens' own colours, blurred into a soft glow behind them.
+    // Drawn into a bitmap so the SVG keeps it (CSS filters don't survive the SVG export).
+    const src = imgs[cfg.blurSource || 0] || imgs[0];
+    const c = document.createElement('canvas'); c.width = Math.round(W / 2); c.height = Math.round(H / 2);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = bgColor; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.filter = 'blur(' + Math.round(Math.max(c.width, c.height) * 0.06) + 'px) saturate(1.35) brightness(1.04)';
+    const k = Math.max(c.width / src.naturalWidth, c.height / src.naturalHeight) * 1.35;
+    const dw = src.naturalWidth * k, dh = src.naturalHeight * k;
+    ctx.drawImage(src, (c.width - dw) / 2, (c.height - dh) / 2, dw, dh);
+    ctx.filter = 'none';
+    bg.style.backgroundImage = 'url(' + c.toDataURL('image/jpeg', 0.88) + ')';
+    bg.style.backgroundSize = 'cover'; bg.style.backgroundPosition = 'center';
+  }
+  if (cfg.title) {
+    // Ref: Lada Kobyk project cards. A big product title behind the screens, part of the poster.
+    // title = "Text" or {text, color, size (fraction of H), y (fraction of H, top of the text), weight, opacity, letterSpacing}
+    const tt = typeof cfg.title === 'string' ? { text: cfg.title } : cfg.title;
+    const el = document.createElement('div');
+    const size = (tt.size || 0.16) * H;
+    el.textContent = tt.text;
+    el.style.cssText = 'position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1;font-family:Inter,sans-serif;' +
+      'top:' + (tt.y != null ? tt.y : 0.06) * H + 'px;font-size:' + size + 'px;font-weight:' + (tt.weight || 600) + ';letter-spacing:' + (tt.letterSpacing != null ? tt.letterSpacing : -0.03) + 'em;' +
+      'color:' + (tt.color || (cfg._isDarkBg ? '#ffffff' : '#111111')) + ';opacity:' + (tt.opacity != null ? tt.opacity : 1);
+    bg.appendChild(el);
+  }
   if (cfg.pattern) {
     const pt = typeof cfg.pattern === 'string' ? { type: cfg.pattern } : cfg.pattern;
     const size = (pt.size || 0.07) * Math.max(W, H), col = pt.color || (cfg._isDarkBg ? '#ffffff' : '#ffffff'), op = pt.opacity != null ? pt.opacity : 0.35;
@@ -558,10 +586,17 @@ window.render = async function (cfg) {
     const pos = cfg.positions || [];
     imgs.forEach((im, i) => {
       const p = pos[i] || { x: 0.1 + i * 0.08, y: 0.1 + i * 0.08, w: 0.4 };
-      const el = buildDevice(cfg, im, p.w * W, null, null);
+      // Per-input overrides: device, frameColor, radius, shadow (mix a phone and a bare card, ref: Lada Kobyk).
+      const own = {};
+      ['device', 'frameColor', 'radius', 'shadow', 'border'].forEach(k => { if (p[k] != null) own[k] = p[k]; });
+      const c2 = Object.keys(own).length ? Object.assign({}, cfg, own) : cfg;
+      const el = buildDevice(c2, im, p.w * W, null, null);
       el.style.position = 'absolute';
       el.style.left = p.x * W + 'px';
       el.style.top = p.y * H + 'px';
+      if (p.rotate) { el.style.transform = 'rotate(' + p.rotate + 'deg)'; el.style.transformOrigin = 'center'; }
+      if (p.z != null) el.style.zIndex = p.z;
+      if (p.opacity != null) el.style.opacity = p.opacity;
       group.appendChild(el);
     });
   } else if (cfg.layout === 'overlap') {

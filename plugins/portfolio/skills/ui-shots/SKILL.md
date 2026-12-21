@@ -32,7 +32,7 @@ code stay in English.
 
 | Path | What it is | When to read |
 |---|---|---|
-| `references/library.md` | The style library: 25 presets in five groups (sections, web, mobile, dashboards, tables), every preset, what it looks like, which reference it came from, when to use it, and how to pick one | Step 3, every time |
+| `references/library.md` | The style library: 35 presets in seven groups (sections, web, mobile, dashboards, tables, the lavender case family, showcase covers), every preset, what it looks like, which reference it came from, when to use it, and how to pick one | Step 3, every time |
 | `references/sources.md` | Getting the screen and the target size from a URL, a Figma link, a site template or a file | Steps 1–2 |
 | `references/options.md` | Every compose option with examples | When a preset needs tuning |
 | `scripts/compose.cjs` | The renderer (Playwright + HTML/CSS), writes SVG | Step 4 |
@@ -79,7 +79,8 @@ source. The user reads a cut-off screen as a mistake, not a style.
   close-ups, desktop screens in phones) need that permission. Default to the whole-screen
   presets: `tablet-float`, `annotated-fragment`, `fragment-collage`, `dash-float`, `muted-card`, `browser-clean`, `glass-glow`, `brand-solid`,
   `charcoal-card`, `dark-stack`, `dark-aurora`, `kit-flat`, `responsive-pair`, `accent-grid`,
-  `table-callout`, or `layout: row`/`grid` with `fit: contain`.
+  `table-callout`, `glow-pair`, `phone-popout`, `tilted-phone`, `layered-site`, `modal-float`,
+  `title-poster`, or `layout: row`/`grid` with `fit: contain`.
 - Need a detail to be readable? Keep the whole screen and lift the detail out with
   `callout`. Too many screens for one image? Use fewer, or split into two images.
 - `focus-closeup` (the user's own reference) zooms into one control, so its top-left is cut:

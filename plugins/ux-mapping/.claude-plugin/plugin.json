@@ -1,6 +1,6 @@
 {
   "name": "ux-mapping",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "UX artefacts: user flows and customer journey maps, as data first, then FigJam boards and SVG for cases.",
   "author": {
     "name": "Taisiia Silkina"

@@ -25,7 +25,7 @@ the device width (radius), unless noted.
 | Option | Default | Meaning |
 |---|---|---|
 | `layout` | `row` | `row`: side by side. `grid`: columns of tiles. `masonry`: rotated columns that overflow. `overlap`: pages behind each other. `free`: each input placed by `positions` |
-| `positions` | — | Free layout: `[{"x":0.2,"y":0.05,"w":0.25}, …]` top-left and width of each input, fractions of the canvas; later inputs on top |
+| `positions` | — | Free layout: `[{"x":0.2,"y":0.05,"w":0.25}, …]` top-left and width of each input, fractions of the canvas; later inputs on top. Each entry may also set `rotate` (degrees), `z` (stacking order), `opacity`, and its own `device`, `frameColor`, `radius`, `shadow`, `border` |
 | `fit` | `contain` | Row only. `contain`: whole screenshot visible. `crop`: fills the area, cuts the bottom. `bleed`: anchored at the top and runs off the bottom edge |
 | `crop` | `top` | Which part of a tall screenshot shows: `top`, `center`, `bottom` or 0..1. A list sets one value per screenshot |
 | `padding` | 0.08 | Space around the content |
@@ -63,7 +63,8 @@ the device width (radius), unless noted.
 ## Colour and light
 | Option | Default | Meaning |
 |---|---|---|
-| `background` | `#F2F2F0` | Any CSS background (colour, gradient), or `auto`, `auto-light`, `auto-soft`, `auto-muted`, `auto-accent`, `auto-dark`, `auto-aurora` |
+| `background` | `#F2F2F0` | Any CSS background (colour, gradient), or `auto`, `auto-light`, `auto-soft`, `auto-muted`, `auto-accent`, `auto-dark`, `auto-aurora`, `auto-blur` |
+| `blurSource` | 0 | `auto-blur`: which input the blurred glow is made from |
 | `bgImage` | — | Image file behind everything |
 | `pattern` | — | Background pattern: `hex`, `dots`, `grid`, or `{"type":"hex","size":0.08,"opacity":0.4,"color":"#fff"}` |
 | `grain` | 0 | Film grain 0–0.15 |
@@ -71,6 +72,7 @@ the device width (radius), unless noted.
 | `shadowColor` | `#0B0B14` | Shadow tint, or `auto` (from the accent; with `glow` it is the accent itself) |
 | `accent` | detected | Brand colour (hex) that all `auto-*` colours are built from |
 | `darkBg` | auto | Force dark styling for glass, stack and labels |
+| `title` | — | A big headline on the background: `{"text":"Repcount","size":0.16,"y":0.06,"weight":600,"color":"#fff","letterSpacing":"-0.03em","opacity":1}`. `size` and `y` are fractions of canvas height; colour defaults to white on a dark background, `#111` otherwise. One line, centred, no wrapping. `--title "Name"` sets only the text and keeps the preset's style |
 
 The `auto-*` colours come from the screenshots: the **average** colour and the dominant
 saturated **accent**.
@@ -80,6 +82,7 @@ saturated **accent**.
 - `auto-accent`: the accent itself, loud.
 - `auto-dark`: tinted near-black.
 - `auto-aurora`: near-black with a glow of the accent rising from the bottom.
+- `auto-blur`: a blurred, saturated copy of one screenshot (`blurSource`) filling the canvas.
 
 The accent is detected from saturated pixels. If the brand colour only appears in tiny
 details (checkboxes, chips), or charts dominate, detection picks the wrong colour or none.

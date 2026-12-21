@@ -70,6 +70,8 @@ const DEFAULTS = {
   annotations: null,      // cards with dashed connectors: [{title, text, icon, x, y, w, to: [fx, fy], screen}]
   annotationColor: null,  // connector + icon colour (default: the accent)
   focusBlur: null,        // keep {x, y, w, h} of a screenshot sharp and blur the rest: {x,y,w,h, blur, screen}
+  title: null,            // big text behind the screens: "Name" or {text, color, size, y, weight, opacity, letterSpacing}
+  blurSource: 0,          // background auto-blur: which input the glow is made from
   allowCrop: false,       // false = refuse to save a shot where any screen is cut (runs off the canvas,
                           // is cut inside its frame, or is clipped). Set true (--allow-crop) ONLY when
                           // the user explicitly asked for a crop, close-up or wall.
@@ -118,6 +120,9 @@ function dataUrl(file) {
 function resolveJob(job) {
   const preset = loadPreset(job.preset);
   const cfg = { ...DEFAULTS, ...preset, ...job };
+  // --title "Name" keeps the preset's title style (size, colour, position) and only sets the text.
+  if (typeof job.title === 'string' && preset.title && typeof preset.title === 'object') cfg.title = { ...preset.title, text: job.title };
+  if (cfg.title && typeof cfg.title === 'object' && !cfg.title.text) delete cfg.title;
   if (job['allow-crop'] != null) cfg.allowCrop = job['allow-crop'];
   const inputs = [].concat(cfg.input || []);
   if (!inputs.length) throw new Error('No --input given');

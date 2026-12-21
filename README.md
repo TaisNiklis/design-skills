@@ -10,7 +10,7 @@
 |---|---|---|
 | `portfolio` | `case-study-writer` | Пише кейс для портфоліо (MDX, англійською) із сирих матеріалів |
 | `portfolio` | `ui-shots` | Робить презентаційні шоти інтерфейсу (SVG) для кейсів, Behance, Dribbble |
-| `ux-mapping` | `user-flow` | User flow як Mermaid → SVG для кейсу та/або дошка FigJam |
+| `ux-mapping` | `user-flow` | User flow: JSON → схема у FigJam за вашою легендою (окрема сторінка на дошці) |
 | `ux-mapping` | `customer-journey-map` | CJM як JSON → SVG для кейсу та/або дошка FigJam |
 
 ## Як підключити

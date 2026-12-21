@@ -253,7 +253,8 @@
       }
       const cs = getComputedStyle(img);
       if (cs.objectFit === 'cover' && img.naturalWidth) {
-        const ea = r.width / r.height, na = img.naturalWidth / img.naturalHeight;
+        // Layout size, not the bounding box: a rotated image's box has another aspect.
+        const ea = (img.offsetWidth || r.width) / (img.offsetHeight || r.height), na = img.naturalWidth / img.naturalHeight;
         if (Math.abs(ea - na) / na > 0.02) issues.push(tag + ' is cut inside its frame (object-fit: cover)');
       }
     });

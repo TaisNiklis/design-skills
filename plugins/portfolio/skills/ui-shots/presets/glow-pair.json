@@ -1,0 +1,24 @@
+{
+  "$description": "Ref: Lada Kobyk portfolio hero (fitness app, job-match app). Two realistic iPhones, the first larger and in front on the left, the second behind it on the right and higher, on a soft blurred glow made from the first screen's own colours. Both phones whole.",
+  "$example": "node compose.cjs --input hero.png --input second.png --preset glow-pair --out out/cover.svg --preview",
+  "layout": "free",
+  "device": "iphone",
+  "frameColor": "graphite",
+  "background": "auto-blur",
+  "shadow": "deep",
+  "shadowColor": "#0B0B14",
+  "positions": [
+    {
+      "x": 0.25,
+      "y": 0.1,
+      "w": 0.3,
+      "z": 2
+    },
+    {
+      "x": 0.5,
+      "y": 0.05,
+      "w": 0.26,
+      "z": 1
+    }
+  ]
+}

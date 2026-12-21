@@ -1,0 +1,72 @@
+{
+  "title": "Ad analytics dashboard",
+  "source": "Rebuilt from the owner's own test-task board ('For test task' in FigJam). Product facts are from that brief.",
+  "goal": "See how ad campaigns perform for a period, region and channel",
+  "persona": "Marketer of an ad SaaS platform, desktop",
+  "lanes": [
+    { "id": "main", "title": "Dashboard", "steps": ["start", "dash", "period", "region", "channel", "custom", "tooltip"] },
+    { "id": "period-flow", "title": "Choose period", "steps": ["p-start", "p-drop", "p-load", "p-back"] },
+    { "id": "region-flow", "title": "Choose region", "steps": ["r-start", "r-drop", "r-load", "r-back"] },
+    { "id": "channel-flow", "title": "Choose ad channel", "steps": ["c-start", "c-drop", "c-load", "c-back"] }
+  ],
+  "nodes": {
+    "start":   { "type": "entry", "text": "Dashboard" },
+    "dash":    { "type": "screen", "text": "Dashboard" },
+    "export":  { "type": "info", "text": "The ability to export the entire dashboard or copy each chart", "under": "dash" },
+    "copied":  { "type": "notification", "text": "Successful notification that the chart has been copied as an image / PDF uploaded", "beside": "export" },
+    "week":    { "type": "info", "text": "Week period\n• Number metrics: Revenue, Ad Spend, Profit, ROI\n• Profit (combo graph Revenue + spends + profit)\n• CR (Funnel chart)\n• Traffic Source (Donut chart % or horizontal bar with numbers)", "under": "export" },
+    "month":   { "type": "info", "text": "Month period\n• Number metrics: Revenue, Ad Spend, Profit, ROI\n• Profit (combo graph Revenue + spends + profit)\n• ROI (Line chart)\n• CR (Funnel chart)\n• Traffic Source (Donut chart % or horizontal bar with numbers)", "under": "week" },
+    "year":    { "type": "info", "text": "Year and more period\n• Number metrics: Revenue, Ad Spend, Profit, ROI\n• Revenue (Bar chart)\n• Profit (Area chart)\n• ROI (Line chart)\n• CR (Funnel chart)\n• Traffic Source (Donut chart % or horizontal bar with numbers)", "under": "month" },
+    "nodata":  { "type": "alert", "text": "Empty screen if no data", "under": "year" },
+    "period":  { "type": "link", "text": "Choose period" },
+    "p-empty": { "type": "alert", "text": "Empty screen if no data for this period, with a proposal to choose another period", "under": "period" },
+    "region":  { "type": "link", "text": "Choose region" },
+    "r-empty": { "type": "alert", "text": "Empty screen if no data for this region (in the chosen period), with a proposal to choose another region or clear the filter", "under": "region" },
+    "channel": { "type": "link", "text": "Choose ad channel" },
+    "custom":  { "type": "view", "text": "Dashboard customisation" },
+    "custom-i":{ "type": "info", "text": "1. Choose which metrics to display\n2. Set the chart type for a metric\n3. Custom metrics (on request)", "under": "custom" },
+    "tooltip": { "type": "view", "text": "Tooltip with detailed info about the metric" },
+
+    "p-start": { "type": "entry", "text": "Choose period" },
+    "p-drop":  { "type": "view", "text": "Choose period dropdown" },
+    "p-info":  { "type": "info", "text": "1. On the left, quick options: day, week, last 30 days, month, quarter, year\n2. On the right, a two-month calendar to click the period\n3. At the top, an input for quick date entry", "under": "p-drop" },
+    "p-load":  { "type": "view", "text": "Loader" },
+    "p-back":  { "type": "link", "text": "Dashboard" },
+    "p-note":  { "type": "note", "text": "The selected period is visible in the period field", "under": "p-back" },
+
+    "r-start": { "type": "entry", "text": "Choose region" },
+    "r-drop":  { "type": "view", "text": "Choose region dropdown" },
+    "r-info":  { "type": "info", "text": "Only the regions available to the user (present in the database). More than 10 regions: a search input appears at the top", "under": "r-drop" },
+    "r-undef": { "type": "note", "text": "If the region cannot be determined, it is shown as \"undefined\"", "under": "r-info" },
+    "r-load":  { "type": "view", "text": "Loader" },
+    "r-back":  { "type": "link", "text": "Dashboard" },
+    "r-note":  { "type": "note", "text": "The number of regions is visible in the filter, and the filter looks active", "under": "r-back" },
+
+    "c-start": { "type": "entry", "text": "Choose ad channel" },
+    "c-drop":  { "type": "view", "text": "Choose ad channel dropdown" },
+    "c-info":  { "type": "info", "text": "Only the channels available to the user (present in the database)", "under": "c-drop" },
+    "c-undef": { "type": "note", "text": "If the channel cannot be determined, it is shown as \"undefined\"", "under": "c-info" },
+    "c-load":  { "type": "view", "text": "Loader" },
+    "c-back":  { "type": "link", "text": "Dashboard" },
+    "c-note":  { "type": "note", "text": "The number of channels is visible in the filter, and the filter looks active", "under": "c-back" }
+  },
+  "edges": [
+    { "from": "start", "to": "dash" },
+    { "from": "dash", "to": "period", "label": "Choose period (optional)" },
+    { "from": "period", "to": "region", "label": "Choose region" },
+    { "from": "region", "to": "channel", "label": "Choose ad channel" },
+    { "from": "channel", "to": "custom" },
+    { "from": "custom", "to": "tooltip", "label": "Hover on metric" },
+    { "from": "p-start", "to": "p-drop" }, { "from": "p-drop", "to": "p-load" }, { "from": "p-load", "to": "p-back" },
+    { "from": "r-start", "to": "r-drop" }, { "from": "r-drop", "to": "r-load" }, { "from": "r-load", "to": "r-back" },
+    { "from": "c-start", "to": "c-drop" }, { "from": "c-drop", "to": "c-load" }, { "from": "c-load", "to": "c-back" }
+  ],
+  "ends": ["tooltip"],
+  "notes": [
+    { "near": "start", "side": "left", "text": "Separate flow: onboarding on the first visit" },
+    { "near": "week", "side": "left", "text": "Improvement: detailed view of a metric on its own screen" },
+    { "near": "channel", "text": "Not in the brief, but ad SaaS platforms usually have it" },
+    { "near": "custom-i", "side": "right", "text": "Not in the brief, but improves usability" },
+    { "near": "p-start", "side": "left", "text": "Drawn as separate flows: the filters repeat on other pages, so they are drawn once" }
+  ]
+}

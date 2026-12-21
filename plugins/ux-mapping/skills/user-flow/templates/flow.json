@@ -1,0 +1,36 @@
+{
+  "title": "<Short flow name: also the FigJam section name>",
+  "goal": "<What the user wants done, one line>",
+  "persona": "<Who, on which device>",
+  "lanes": [
+    { "id": "main", "title": "<Main flow name>", "steps": ["start", "s1", "other", "s2"] },
+    { "id": "sub", "title": "<A repeated sub-flow drawn once, e.g. a filter>", "steps": ["sub-start", "sub-view", "sub-back"] }
+  ],
+  "nodes": {
+    "start":     { "type": "entry",  "text": "<Where the user comes from>" },
+    "s1":        { "type": "screen", "text": "<Key screen>" },
+    "s1-info":   { "type": "info",   "text": "<What the screen shows or lets the user do>", "under": "s1" },
+    "s1-toast":  { "type": "notification", "text": "<Success message>", "beside": "s1-info" },
+    "s1-empty":  { "type": "alert",  "text": "<Empty state, error or blocked state>", "under": "s1-info" },
+    "other":     { "type": "link",   "text": "<Step that has its own flow (lane 'sub')>" },
+    "s2":        { "type": "view",   "text": "<Overlay, modal, dropdown, loader or tooltip>" },
+    "s2-tab":    { "type": "tab",    "text": "<Main tab of s2>", "under": "s2" },
+    "s2-sub":    { "type": "subtab", "text": "<Sub tab>", "under": "s2-tab" },
+
+    "sub-start": { "type": "entry",  "text": "<Sub-flow name>" },
+    "sub-view":  { "type": "view",   "text": "<Dropdown or modal>" },
+    "sub-back":  { "type": "link",   "text": "<Screen the user returns to>" },
+    "sub-note":  { "type": "note",   "text": "<System behaviour or rule>", "under": "sub-back" }
+  },
+  "edges": [
+    { "from": "start", "to": "s1" },
+    { "from": "s1", "to": "other", "label": "<User action, 2–4 words>" },
+    { "from": "other", "to": "s2", "label": "<User action>" },
+    { "from": "sub-start", "to": "sub-view" },
+    { "from": "sub-view", "to": "sub-back" }
+  ],
+  "ends": ["s2"],
+  "notes": [
+    { "near": "s2", "text": "<Assumption, idea or why it was decided this way>" }
+  ]
+}

@@ -19,3 +19,13 @@ preset names from `references/library.md` if you want them kept.
 - `focus-closeup-1.png`: a dropdown kept sharp, the rest blurred.
 - `photo-mockup-1.png`: hands holding a tablet (made in Figma; reference only).
 Logos are blurred for NDA.
+
+## Showcase: Lada Kobyk (from ladakobyk-design.netlify.app)
+Another designer's portfolio, picked by the user as references; used for looking only.
+- `glow-pair-1.png`, `glow-pair-2.png`: two phones on a glow made from the screen's colours.
+- `phone-popout-1.png`: a job card coming out of the phone.
+- `tilted-phone-1.png`: one rotated phone on warm grey.
+- `layered-site-1.png`: two landing sections as overlapping cards.
+- `modal-float-1.png`: an admin screen with its modal in front.
+- `title-poster-1.png`: project cards with a huge product name over two phones.
+- `photo-desk-1.png`: a laptop on a real desk (reference only, made in Figma).

@@ -1,0 +1,27 @@
+{
+  "$description": "Ref: Lada Kobyk 'Smart Career Discovery' card. One iPhone on the right, and a UI fragment from that screen (a card, a sheet) lifted out of it: bigger, slightly turned, overlapping the phone's left edge, on a calm off-white. Says 'this is the part that matters'.",
+  "$example": "node compose.cjs --input screen.png --input fragment.png --preset phone-popout --out out/feature.svg --preview",
+  "layout": "free",
+  "device": "iphone",
+  "frameColor": "graphite",
+  "background": "#F4F4F2",
+  "shadow": "float",
+  "shadowColor": "#1A1A22",
+  "positions": [
+    {
+      "x": 0.47,
+      "y": 0.07,
+      "w": 0.29,
+      "z": 1
+    },
+    {
+      "x": 0.17,
+      "y": 0.27,
+      "w": 0.33,
+      "device": "card",
+      "radius": 0.05,
+      "rotate": -4,
+      "z": 2
+    }
+  ]
+}
