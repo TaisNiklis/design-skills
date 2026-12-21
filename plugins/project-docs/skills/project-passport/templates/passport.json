@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "lang": "en",
+    "version": 1,
+    "updated": "2026-01-15",
+    "updatedAfter": "call-01",
+    "accent": "#1f4fd8"
+  },
+  "project": {
+    "name": "<Client>: <what we are doing>",
+    "client": "<Client company>",
+    "summary": "<One sentence: what we change, for whom, and why it matters to the business>",
+    "phase": "Discovery",
+    "health": "on-track",
+    "healthNote": "<Why this health: the one thing that could move the deadline, or 'Nothing blocks us'>",
+    "start": "2026-01-15",
+    "deadline": "2026-04-01",
+    "nextMilestone": "ms-2",
+    "nextCall": { "date": "2026-01-22", "title": "<Call name>", "agenda": ["<From open questions and actions; mention ids like Q-01>"] },
+    "stageNote": "<2–4 sentences: what is done, what is in work now, what comes next, what blocks us. Rewrite after every update>",
+    "stageSource": "call-01"
+  },
+  "team": [
+    { "name": "<Name S.>", "role": "<Role>", "side": "client", "decides": true, "contact": "<Slack channel, email: work contacts only>" },
+    { "name": "<Name S.>", "role": "Product designer", "side": "us" }
+  ],
+  "milestones": [
+    { "id": "ms-1", "name": "Kickoff", "date": "2026-01-15", "status": "done" },
+    { "id": "ms-2", "name": "<Next milestone>", "date": "2026-02-10", "status": "planned" }
+  ],
+  "scope": {
+    "note": "<One line: platforms, markets, what the design covers>",
+    "in": [
+      { "text": "<Deliverable or part of the product>", "status": "planned", "refs": ["F-01"], "source": "doc-sow" }
+    ],
+    "out": [
+      { "text": "<Discussed but not in scope>", "note": "<Phase 2 | separate project | client does it>", "source": "call-01", "by": "<Who ruled it out>" }
+    ]
+  },
+  "risks": [
+    { "text": "<What can go wrong>", "impact": "high", "mitigation": "<What we do about it>", "source": "call-01", "by": "<Who raised it>" }
+  ],
+  "constraints": [
+    { "text": "<A limit we must design within>", "type": "tech", "source": "call-01", "by": "<Who set it>" }
+  ],
+  "assumptions": [],
+  "glossary": [
+    { "term": "<The client's word>", "meaning": "<What they mean by it>" }
+  ],
+  "product": {
+    "description": "<What the product is, who uses it, where it runs, what the project changes in it>",
+    "platforms": ["Web", "iOS", "Android"],
+    "users": ["<Segment: who, in what situation, how many if known>"],
+    "brief": {
+      "source": "doc-brief",
+      "problem": "<The problem in the client's words>",
+      "business": ["<Business goal>"],
+      "metrics": [ { "name": "<Metric>", "baseline": "<Now>", "target": "<Goal>", "source": "doc-brief", "by": "<Who set the target>" } ]
+    },
+    "facts": [
+      { "text": "<A fact or number we rely on>", "evidence": "<How we know: data, research, the client said so>", "source": "doc-brief", "by": "<Who said it>" }
+    ],
+    "roles": [
+      {
+        "id": "R-01", "name": "<Role>", "description": "<Who they are and what they come for>",
+        "can": ["<What this role can do>"], "cannot": ["<What it cannot do, and why if known>"],
+        "source": "call-01", "by": "<Who described the role>",
+        "history": [ { "date": "2026-01-15", "source": "call-01", "by": "<Who>", "text": "<What was said or changed about the role>" } ]
+      }
+    ],
+    "features": [
+      {
+        "id": "F-01", "name": "<Feature>", "area": "<Part of the product: Search, Booking, Account…>",
+        "status": "planned",
+        "where": "<Where it lives: screen, step, entry points>", "figma": "",
+        "roles": ["R-01"],
+        "summary": "<One sentence: what it does for the user>",
+        "how": ["<Step-by-step: how it works now>"],
+        "rules": ["<Business rule, limit, edge case>"],
+        "notes": [ { "text": "<What we know about it, with ids like Q-01 or doc-brief>", "source": "call-01", "by": "<Who said it>" } ],
+        "refs": [],
+        "history": [ { "date": "2026-01-15", "source": "call-01", "by": "<Who>", "text": "<Where the feature first came up>" } ]
+      }
+    ]
+  },
+  "questions": [
+    { "id": "Q-01", "text": "<Question>", "about": "F-01", "topic": "tech", "askedBy": "us", "owner": "<Who must answer>", "due": "2026-01-22", "status": "open", "source": "call-01" }
+  ],
+  "decisions": [],
+  "actions": [
+    { "id": "A-01", "text": "<Next step>", "owner": "<Name S.>", "side": "us", "due": "2026-01-22", "status": "open", "source": "call-01" }
+  ],
+  "sources": [
+    {
+      "id": "call-01", "type": "call", "date": "2026-01-15", "title": "Kickoff",
+      "participants": ["<Name S.>"], "summary": "<2–3 sentences: what changed after this call>", "link": "",
+      "changes": [ { "kind": "added", "type": "feature", "ref": "F-01", "text": "<What changed, in a few words>" } ]
+    }
+  ],
+  "docs": [
+    { "id": "doc-brief", "label": "<Brief>", "url": "", "kind": "brief", "from": "client", "by": "<Who sent it>", "date": "2026-01-10", "status": "received", "source": "call-01", "comment": "<What is inside, in detail, and what matters in it>" },
+    { "id": "doc-sow", "label": "Statement of work", "url": "", "kind": "contract", "from": "us", "by": "<Name S.>", "date": "2026-01-08", "status": "received", "comment": "<Scope, deliverables, stages>" }
+  ]
+}

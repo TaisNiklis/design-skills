@@ -26,6 +26,13 @@ Roles and features keep a `history[]` of `{ date, source, by, text }`, oldest fi
 whole story stays on them. Never overwrite a field silently: add a history entry. Ids written
 in text (`Q-03`, `D-05`, `doc-01`) become links.
 
+## Meta
+
+`meta`: `lang` (`en` or `uk`: page labels), `version` (+1 on every update), `updated` (date),
+`updatedAfter` (the source of the latest update; its items get a New / Updated badge),
+`accent` (optional colour), `artifact` (optional id of the published page, so updates replace
+it), `illustrative` (only in examples: a note that the content is made up).
+
 ## Overview
 
 | Field | JSON | Tier | Why |
@@ -35,7 +42,7 @@ in text (`Q-03`, `D-05`, `doc-01`) become links.
 | Deadline, next milestone | `project.deadline`, `.nextMilestone`, `milestones[]` | core | The dates everyone works towards |
 | Next call | `project.nextCall` | common | date, title, agenda (from open questions and actions) |
 | Where we are now | `project.stageNote`, `.stageSource` | core | 2–4 sentences on the current stage; rewrite after every update |
-| Risks | `risks[]` | common | text, impact, plan, source, by; right after "where we are now", because they say what can go wrong next |
+| Risks | `risks[]` | common | text, impact (high / medium / low), mitigation, source, by; right after "where we are now", because they say what can go wrong next |
 | Scope: in | `scope.in[]` | core | text, status (done / in-progress / planned), refs to features, source |
 | Scope: discussed, not in | `scope.out[]` | core | text, note (phase 2, separate project…), source, by: who ruled it out, and when |
 | Project team | `team[]` | core | name, role, side, who approves, how to reach them |

@@ -103,29 +103,36 @@
         "status": "in-progress",
         "refs": [
           "F-05"
-        ]
+        ],
+        "source": "call-04",
+        "by": "Olena K."
       },
       {
         "text": "UI: 'Call me back'",
         "status": "in-progress",
         "refs": [
           "F-06"
-        ]
+        ],
+        "source": "call-05",
+        "by": "Iryna S."
       },
       {
         "text": "UI: confirmation and reminders",
         "status": "planned",
         "refs": [
           "F-07"
-        ]
+        ],
+        "source": "doc-sow"
       },
       {
         "text": "Clickable prototype and usability test",
-        "status": "planned"
+        "status": "planned",
+        "source": "doc-sow"
       },
       {
         "text": "Dev handoff and design QA",
-        "status": "planned"
+        "status": "planned",
+        "source": "doc-sow"
       }
     ],
     "out": [

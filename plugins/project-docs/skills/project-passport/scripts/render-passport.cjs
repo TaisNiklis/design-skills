@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Render a project passport (JSON, see examples/medvisit.json) to one self-contained HTML page.
 //   node render-passport.cjs --input passport.json --out passport.html [--preview out.png] [--tab product|F-04|…] [--width 1100]
-// Tabs: Overview · Project description (with a page per role and per feature) · Documents · History.
+// Tabs: Overview · Next steps · Project description (with a page per role and per feature) · Documents · History.
 // One column throughout. Every item links to where it came from (a call, document, research, email…),
 // when, and who decided or said it. Items touched by the latest source are marked. Without script,
 // and in print, everything follows one another. Playwright is needed only for --preview.
@@ -10,7 +10,7 @@ const path = require('path');
 
 const args = {}; const a = process.argv.slice(2);
 for (let i = 0; i < a.length; i++) if (a[i].startsWith('--')) { const k = a[i].slice(2); const v = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true; args[k] = v; }
-if (!args.input || !args.out) { console.error('usage: render-passport.cjs --input passport.json --out passport.html [--preview out.png] [--tab overview|product|docs|history|<item id>]'); process.exit(1); }
+if (!args.input || !args.out) { console.error('usage: render-passport.cjs --input passport.json --out passport.html [--preview out.png] [--tab overview|steps|product|docs|history|<item id>]'); process.exit(1); }
 
 const D = JSON.parse(fs.readFileSync(args.input, 'utf8'));
 const meta = D.meta || {}, P = D.project || {}, PR = D.product || {};

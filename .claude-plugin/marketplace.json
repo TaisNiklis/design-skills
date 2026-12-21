@@ -4,7 +4,7 @@
     "name": "Taisiia Silkina"
   },
   "metadata": {
-    "description": "Claude skills for product design work: portfolio cases, presentation shots and UX artefacts (user flows, customer journey maps)."
+    "description": "Claude skills for product design work: portfolio cases, presentation shots, UX artefacts (user flows, customer journey maps) and project documentation (project passport)."
   },
   "plugins": [
     {
@@ -17,6 +17,12 @@
       "name": "ux-mapping",
       "source": "./plugins/ux-mapping",
       "description": "UX artefacts: user flows and customer journey maps, as data first, then FigJam boards and SVG for cases.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "project-docs",
+      "source": "./plugins/project-docs",
+      "description": "Project documentation: a living project passport (JSON → HTML) updated after every call, document, email or research, with the source of every fact.",
       "version": "0.1.0"
     }
   ]

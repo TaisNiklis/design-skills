@@ -12,6 +12,7 @@
 | `portfolio` | `ui-shots` | Робить презентаційні шоти інтерфейсу (SVG) для кейсів, Behance, Dribbble |
 | `ux-mapping` | `user-flow` | User flow як Mermaid → SVG для кейсу та/або дошка FigJam |
 | `ux-mapping` | `customer-journey-map` | CJM як JSON → SVG для кейсу та/або дошка FigJam |
+| `project-docs` | `project-passport` | Паспорт проєкту: JSON → HTML, оновлюється після кожного дзвінка, документа, листа; у кожного факту є джерело |
 
 ## Як підключити
 
@@ -20,6 +21,7 @@
 /plugin marketplace add TaisNiklis/design-skills
 /plugin install portfolio@design-skills
 /plugin install ux-mapping@design-skills
+/plugin install project-docs@design-skills
 ```
 Оновити після змін: `/plugin marketplace update design-skills`.
 
@@ -32,7 +34,8 @@
   },
   "enabledPlugins": {
     "portfolio@design-skills": true,
-    "ux-mapping@design-skills": true
+    "ux-mapping@design-skills": true,
+    "project-docs@design-skills": true
   }
 }
 ```
