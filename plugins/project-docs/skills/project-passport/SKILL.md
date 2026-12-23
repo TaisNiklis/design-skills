@@ -123,6 +123,24 @@ there. Store the page's id in `meta.artifact`, and on each update republish the 
 rather than making a new one. Before sharing a passport with the client, check it against
 `fields.md` → What stays out.
 
+**NDA and private names.** Keep real names that must not be public (client, product, people)
+in `passport.private.json` next to `passport.json`, and add it to the folder's `.gitignore`.
+It holds only what differs, e.g. `{ "project": { "name": "<real name>" } }`: its objects
+merge into the passport, its arrays and values replace the passport's. Render with
+`--private passport.private.json`.
+
+**Password.** For a page that may be opened by a link, render with `--password-env VAR`: the
+page is encrypted (AES-256-GCM, key from PBKDF2) and shows only a password form, with
+nothing about the project readable in the file, not even the title. Put the password in that
+environment variable, never on the command line, in a file in the repository or in the JSON.
+Generate a strong one if the user has none, tell it to them once, and keep it out of commits.
+After unlocking, the page remembers the password for that browser tab only.
+
+```bash
+PASSPORT_PW='<password>' node <skill-dir>/scripts/render-passport.cjs --input passport.json \
+  --private passport.private.json --password-env PASSPORT_PW --out passport.html
+```
+
 ## Review checklist
 
 - [ ] Every decision, question, action, fact, note and history entry has `source`, and

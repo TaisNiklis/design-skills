@@ -10,9 +10,17 @@ const path = require('path');
 
 const args = {}; const a = process.argv.slice(2);
 for (let i = 0; i < a.length; i++) if (a[i].startsWith('--')) { const k = a[i].slice(2); const v = a[i + 1] && !a[i + 1].startsWith('--') ? a[++i] : true; args[k] = v; }
-if (!args.input || !args.out) { console.error('usage: render-passport.cjs --input passport.json --out passport.html [--preview out.png] [--tab overview|steps|product|docs|history|<item id>]'); process.exit(1); }
+if (!args.input || !args.out) { console.error('usage: render-passport.cjs --input passport.json --out passport.html [--preview out.png] [--tab overview|steps|product|docs|history|<item id>] [--private private.json] [--password-env VAR]'); process.exit(1); }
 
 const D = JSON.parse(fs.readFileSync(args.input, 'utf8'));
+// --private: a file kept out of the repository (real names under NDA, internal notes). Its objects
+// merge into the passport; its arrays and values replace the passport's.
+const merge = (t, s) => { for (const [k, v] of Object.entries(s)) t[k] = v && typeof v === 'object' && !Array.isArray(v) && t[k] && typeof t[k] === 'object' && !Array.isArray(t[k]) ? merge(t[k], v) : v; return t; };
+if (args.private) merge(D, JSON.parse(fs.readFileSync(args.private, 'utf8')));
+// --password-env: the name of an environment variable with the password (never the password itself,
+// so it stays out of shell history). The page is then encrypted and opens only with that password.
+const password = args['password-env'] ? process.env[args['password-env']] : '';
+if (args['password-env'] && !password) { console.error(`environment variable ${args['password-env']} is empty`); process.exit(1); }
 const meta = D.meta || {}, P = D.project || {}, PR = D.product || {};
 const lang = meta.lang === 'uk' ? 'uk' : 'en';
 
@@ -33,7 +41,7 @@ const L = {
     timeline: 'Timeline', allQ: 'Questions', steps: 'Next steps', weDo: 'We do', clientDoes: 'Client does', open: 'Open', answered: 'Answered', all: 'All', aboutQ: 'About', projectWide: 'the whole project',
     asked: { us: 'we asked', client: 'client asked' }, owner: 'answers', due: 'due', overdue: 'overdue', answer: 'Answer', done: 'Done',
     superseded: 'superseded', replacedBy: 'replaced by', replaces: 'replaces', why: 'Why', considered: 'Considered', inFeatures: 'Features',
-    with: 'With', author: 'By', planned: 'Planned', search: 'Search the passport', toDark: 'Dark theme', toLight: 'Light theme', nothing: 'Nothing found', isNew: 'New', isUpdated: 'Updated',
+    with: 'With', author: 'By', planned: 'Planned', search: 'Search the passport', locked: 'This project passport is protected', pass: 'Password', open: 'Open', wrong: 'Wrong password', toDark: 'Dark theme', toLight: 'Light theme', nothing: 'Nothing found', isNew: 'New', isUpdated: 'Updated',
     type: { call: 'Call', document: 'Document', research: 'Research', email: 'Email', chat: 'Chat', workshop: 'Workshop' },
     kind: { added: 'New', changed: 'Changed', closed: 'Closed', removed: 'Removed' }, impact: { high: 'High', medium: 'Medium', low: 'Low' },
   },
@@ -53,7 +61,7 @@ const L = {
     timeline: 'Хронологія', allQ: 'Питання', steps: 'Наступні кроки', weDo: 'Робимо ми', clientDoes: 'Робить клієнт', open: 'Відкриті', answered: 'Закриті', all: 'Усі', aboutQ: 'Про', projectWide: 'проєкт загалом',
     asked: { us: 'питали ми', client: 'питав клієнт' }, owner: 'відповідає', due: 'до', overdue: 'прострочено', answer: 'Відповідь', done: 'Виконано',
     superseded: 'скасовано', replacedBy: 'замінено на', replaces: 'замість', why: 'Чому', considered: 'Розглядали', inFeatures: 'Фічі',
-    with: 'Учасники', author: 'Автор', planned: 'Заплановано', search: 'Пошук по паспорту', toDark: 'Темна тема', toLight: 'Світла тема', nothing: 'Нічого не знайдено', isNew: 'Нове', isUpdated: 'Оновлено',
+    with: 'Учасники', author: 'Автор', planned: 'Заплановано', search: 'Пошук по паспорту', locked: 'Цей паспорт проєкту захищено', pass: 'Пароль', open: 'Відкрити', wrong: 'Неправильний пароль', toDark: 'Темна тема', toLight: 'Світла тема', nothing: 'Нічого не знайдено', isNew: 'Нове', isUpdated: 'Оновлено',
     type: { call: 'Дзвінок', document: 'Документ', research: 'Дослідження', email: 'Лист', chat: 'Чат', workshop: 'Воркшоп' },
     kind: { added: 'Нове', changed: 'Змінено', closed: 'Закрито', removed: 'Прибрано' }, impact: { high: 'Високий', medium: 'Середній', low: 'Низький' },
   },
@@ -364,9 +372,33 @@ ${tabs.map(([id, t, , body]) => `<div class="panel" id="${id}"><h1 class="ph">${
 ${meta.illustrative ? `<p class="note">${esc(meta.illustrative)}</p>` : ''}</div></main>
 <script>${script}</script></body></html>`;
 
+// Encrypted page: AES-256-GCM with a key from PBKDF2-SHA256 (600k rounds). Nothing readable is left in
+// the file, not even the title; the browser decrypts with the Web Crypto API and then writes the page.
+function lockPage(page) {
+  const crypto = require('crypto');
+  const salt = crypto.randomBytes(16), iv = crypto.randomBytes(12), rounds = 600000;
+  const key = crypto.pbkdf2Sync(password, salt, rounds, 32, 'sha256');
+  const c = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const data = Buffer.concat([c.update(page, 'utf8'), c.final(), c.getAuthTag()]);
+  const b = x => x.toString('base64');
+  return `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${L.locked}</title>
+<meta name="claude:search" content="A password-protected project passport. A short form asks for the password; the passport opens after it is entered. Nothing about the project is readable before that."><meta name="robots" content="noindex">
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-items:center;background:light-dark(#f3f3f1,#1b1e21);color:light-dark(#101418,#eef0f2);font:16px/1.5 Manrope,"Segoe UI",system-ui,sans-serif}
+form{width:min(360px,90vw);display:grid;gap:12px}h1{font-size:22px;margin:0 0 4px}input,button{font:inherit;padding:11px 14px;border-radius:10px;border:1px solid light-dark(#d5d5d0,#3a3f44)}
+input{background:light-dark(#fff,#121416);color:inherit}button{background:light-dark(#101418,#eef0f2);color:light-dark(#fff,#101418);font-weight:700;cursor:pointer;border:0}p{margin:0;min-height:1.5em;color:light-dark(#b3261e,#ff7a70);font-size:14px}</style></head>
+<body><form id="f"><h1>${L.locked}</h1><input id="p" type="password" autocomplete="current-password" placeholder="${L.pass}" aria-label="${L.pass}" autofocus required><button>${L.open}</button><p id="e" role="alert"></p></form>
+<script>{const S='${b(salt)}',I='${b(iv)}',D='${b(data)}',R=${rounds},u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const open=async pw=>{const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u(S),iterations:R,hash:'SHA-256'},await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+ const h=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u(I)},k,u(D)));try{sessionStorage.setItem('passport-pw',pw)}catch(e){}document.open();document.write(h);document.close()};
+const f=document.getElementById('f'),e=document.getElementById('e');
+f.addEventListener('submit',ev=>{ev.preventDefault();e.textContent='';open(document.getElementById('p').value).catch(()=>{e.textContent='${L.wrong}'})});
+let s='';try{s=sessionStorage.getItem('passport-pw')||''}catch(e){}if(s)open(s).catch(()=>{})}</script></body></html>`;
+}
+
 const out = String(args.out);
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-fs.writeFileSync(out, html);
+fs.writeFileSync(out, password ? lockPage(html) : html);
 console.log(`saved ${out} (${events.length} sources, ${roles.length} roles, ${feats.length} features, ${docs.length} documents, ${openQ.length} open questions)`);
 
 if (args.preview) {
@@ -375,6 +407,7 @@ if (args.preview) {
     const b = await chromium.launch();
     const p = await b.newPage({ viewport: { width: Number(args.width || 1100), height: 900 } });
     await p.goto('file://' + path.resolve(out) + (args.tab ? '#' + args.tab : ''));
+    if (password) { await p.fill('#p', password); await p.click('button'); await p.waitForSelector('nav.tabs'); }
     await p.waitForTimeout(300);
     await p.screenshot({ path: args.preview, fullPage: true });
     await b.close();
