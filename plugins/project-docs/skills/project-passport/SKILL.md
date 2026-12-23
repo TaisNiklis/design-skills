@@ -116,6 +116,9 @@ node <skill-dir>/scripts/render-passport.cjs --input passports/<project>/passpor
   theme; a button next to the search switches light / dark and remembers the choice.
   `meta.theme: light | dark` sets the default for a passport.
   Any id in the address (`passport.html#Q-03`) opens that item.
+- Type is one scale: four sizes (title, section, body, meta) and two weights (400, 600),
+  set as `--f1`…`--f4` and `--w` in the renderer's CSS. Change the scale there, not per
+  element. `/` jumps to search, Esc clears it; an id in the text shows what it names on hover.
 
 **Sharing.** The HTML is one file; it can be sent or put on any static host. If this session
 has a tool for publishing pages (for example, Claude artifacts), offer to keep the page

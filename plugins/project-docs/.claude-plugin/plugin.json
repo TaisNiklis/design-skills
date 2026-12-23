@@ -1,6 +1,6 @@
 {
   "name": "project-docs",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Project documentation: a living project passport (JSON → HTML) updated after every call, document, email or research, with the source of every fact.",
   "author": {
     "name": "Taisiia Silkina"

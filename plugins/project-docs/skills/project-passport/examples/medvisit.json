@@ -498,7 +498,7 @@
       "title": "Patient interviews and funnel analysis",
       "author": "Taisiia S.",
       "summary": "8 interviews with first-time patients and the booking funnel for Jan–Sep. Two big drop-offs: choosing a specialist and forced sign-up. Parents often book for a child.",
-      "link": "https://example.com/readout",
+      "link": "",
       "changes": [
         {
           "kind": "added",
@@ -1151,7 +1151,7 @@
     {
       "id": "doc-brief",
       "label": "Brief and goals deck",
-      "url": "https://example.com/brief",
+      "url": "",
       "kind": "brief",
       "from": "client",
       "by": "Olena K.",
@@ -1187,7 +1187,7 @@
     {
       "id": "doc-funnel",
       "label": "Booking funnel export, Jan–Sep 2026",
-      "url": "https://example.com/funnel",
+      "url": "",
       "kind": "data",
       "from": "client",
       "by": "Dmytro P.",
@@ -1199,7 +1199,7 @@
     {
       "id": "doc-calllogs",
       "label": "Front desk call reasons, two weeks",
-      "url": "https://example.com/calls-log",
+      "url": "",
       "kind": "data",
       "from": "client",
       "by": "Iryna S.",
@@ -1211,7 +1211,7 @@
     {
       "id": "doc-api",
       "label": "Booking API docs",
-      "url": "https://example.com/api",
+      "url": "",
       "kind": "tech",
       "from": "client",
       "by": "Andrii M.",
@@ -1223,7 +1223,7 @@
     {
       "id": "doc-01",
       "label": "Symptom-to-specialty list",
-      "url": "https://example.com/symptoms",
+      "url": "",
       "kind": "content",
       "from": "client",
       "by": "Dmytro P.",
@@ -1243,7 +1243,7 @@
     {
       "id": "doc-02",
       "label": "Consent wording from legal",
-      "url": "https://example.com/consent",
+      "url": "",
       "kind": "legal",
       "from": "client",
       "by": "Olena K.",
@@ -1305,7 +1305,7 @@
     {
       "id": "doc-readout",
       "label": "Research readout",
-      "url": "https://example.com/readout",
+      "url": "",
       "kind": "research",
       "from": "us",
       "by": "Taisiia S.",
@@ -1316,7 +1316,7 @@
     {
       "id": "doc-cjm",
       "label": "Customer journey map",
-      "url": "https://example.com/cjm",
+      "url": "",
       "kind": "research",
       "from": "us",
       "by": "Taisiia S.",
@@ -1327,7 +1327,7 @@
     {
       "id": "doc-sow",
       "label": "Statement of work",
-      "url": "https://example.com/sow",
+      "url": "",
       "kind": "contract",
       "from": "us",
       "by": "Taisiia S.",
@@ -1337,7 +1337,7 @@
     {
       "id": "doc-rec",
       "label": "Call recordings",
-      "url": "https://example.com/calls",
+      "url": "",
       "kind": "meetings",
       "from": "us",
       "by": "Taisiia S.",

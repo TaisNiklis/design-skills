@@ -1,6 +1,13 @@
 # Changelog
 
 ## 2026-12-23
+- **project-docs 0.4.0**: `project-passport` page reviewed against app-screen rules and
+  usability heuristics. Type cut from 10 sizes and 4 weights (46 text styles) to 4 sizes and
+  2 weights (24 styles); the title drops from 44/800 to 28/600 with the client line under it;
+  source chips go neutral instead of a colour per type; scope and theme icons are drawn SVG,
+  not text symbols; no gradient or resting shadow; search says how many matched, `/` focuses
+  it and Esc clears it; id links show what they point to on hover; the fictional example no
+  longer links to example.com.
 - **project-docs 0.3.0**: `project-passport` renders with `--private` (a git-ignored file with
   real names under NDA, merged on render) and `--password-env` (the page is encrypted and
   opens only with the password).
