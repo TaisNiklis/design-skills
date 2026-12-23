@@ -2,7 +2,9 @@
 //   const M = <normalised map>; const RAW = <the map JSON as written>; const OPT = { page, rootId };
 // Reads a board built by figjam-build.js back into map JSON, with what the team changed:
 // edited, moved, added or deleted cards and stickies, deleted handoff arrows, connectors they
-// drew between cards (new handoffs), stamps (dot votes) per item and other stickies (comments).
+// drew between cards (new handoffs; ones that join two different steps are returned apart),
+// stamps (dot votes) per item and other stickies (comments). Kept handoffs are re-pointed at
+// the card they targeted, by its layer name, even if the team inserted cards above it.
 const L = M.L;
 const page = figma.root.children.find(p => p.name === OPT.page);
 if (!page) return { error: `no page named "${OPT.page}"` };
@@ -43,9 +45,13 @@ function parse(str) {
 
 const steps = heads.map(hd => { const [first, ...rest] = hd.text.characters.split('\n'); return { name: first.replace(/^\d+\.\s*/, ''), time: rest.join(' '), cells: {}, handoffs: [], pains: [], opportunities: [] }; });
 const comments = [], unplaced = [];
-const nodes = [...root.findAll(n => n.type === 'SHAPE_WITH_TEXT' || n.type === 'STICKY')]
+// Cards and stickies in the section, plus stickies lying over it that FigJam left on the page.
+const onTop = page.children.filter(n => (n.type === 'STICKY' || n.type === 'SHAPE_WITH_TEXT') && n.id !== root.id).filter(n => { const b = box(n); return b.cx >= 0 && b.cx <= R0.width && b.cy >= 0 && b.cy <= R0.height; });
+const nodes = [...root.findAll(n => n.type === 'SHAPE_WITH_TEXT' || n.type === 'STICKY'), ...onTop]
   .filter(n => !/^step \d+$/.test(n.name) && !/^legend /.test(n.name));
 const ITEM = new Map(); // node id → { step, lane, index } for connectors
+const ORIG = new Map(); // built layer name "item <step> <lane> <n>" → where that card is now
+const rawItem = (i, lane, t) => (((RAW.steps || [])[i] || {}).cells || {})[lane] && RAW.steps[i].cells[lane].find(x => typeof x === 'object' && x && x.text === t);
 const placed = nodes.map(n => ({ n, b: box(n) })).sort((a, b) => a.b.y - b.b.y);
 for (const { n, b } of placed) {
   const sec = rowOf(b.cy), i = colOf(b.cx), str = n.text.characters.trim();
@@ -63,38 +69,54 @@ for (const { n, b } of placed) {
   if (marks.length) it.mark = marks.length === 1 ? marks[0] : marks;
   if (p.assumption) it.assumption = true;
   if (votes) it.votes = votes;
-  if (n.type === 'STICKY') it.added = true;
+  const before = rawItem(i, lane, p.text);
+  if (n.type === 'STICKY' || (before && before.added)) it.added = true;
   const cell = steps[i].cells[lane] = steps[i].cells[lane] || [];
   if (str.startsWith(`${L.receives}:`) && /^item /.test(n.name)) continue; // implicit item, rebuilt from the handoff
   ITEM.set(n.id, { step: i, lane, index: cell.length });
+  if (/^item \d+ \S+ \d+$/.test(n.name)) ORIG.set(n.name, { step: i, lane, index: cell.length });
   cell.push(Object.keys(it).length === 1 ? it.text : it);
 }
 
 // Handoffs: arrows drawn by the build that still exist, plus connectors the team drew.
 const groups = root.findAll(n => /^handoff \d+ \d+ /.test(n.name));
 const kept = new Set(groups.map(g => g.name.split(' ').slice(1, 3).join(' ')));
-(RAW.steps || []).forEach((s, i) => (s.handoffs || []).forEach((hd, k) => { if (kept.has(`${i} ${k}`) && steps[i]) steps[i].handoffs.push(hd); }));
+(RAW.steps || []).forEach((s, i) => (s.handoffs || []).forEach((hd, k) => {
+  if (!kept.has(`${i} ${k}`) || !steps[i]) return;
+  const h2 = { ...hd }, now = ORIG.get(`item ${i} ${hd.to} ${hd.toItem || 0}`);
+  if (now && now.step === i && now.lane === hd.to) { if (now.index) h2.toItem = now.index; else delete h2.toItem; }
+  steps[i].handoffs.push(h2);
+}));
 const deletedHandoffs = (RAW.steps || []).flatMap((s, i) => (s.handoffs || []).filter((hd, k) => !kept.has(`${i} ${k}`)).map(hd => ({ step: i + 1, ...hd })));
-const newHandoffs = [];
+const newHandoffs = [], crossStepHandoffs = [];
 for (const c of page.findAllWithCriteria({ types: ['CONNECTOR'] })) {
   const a = ITEM.get(c.connectorStart.endpointNodeId), z = ITEM.get(c.connectorEnd.endpointNodeId);
   if (!a || !z || a.lane === z.lane) continue;
   const hd = { from: a.lane, to: z.lane, what: c.text.characters || '' };
   if (z.index) hd.toItem = z.index;
   if (c.dashPattern && c.dashPattern.length) hd.missing = true;
+  // A handoff lives in one step. A connector from one step's card to another step's card is
+  // left out of the map: the user decides which step it belongs to (figjam.cjs apply --cross).
+  if (a.step !== z.step) { crossStepHandoffs.push({ fromStep: a.step + 1, toStep: z.step + 1, ...hd }); continue; }
   steps[a.step].handoffs.push(hd); newHandoffs.push({ step: a.step + 1, ...hd });
 }
 
-// What changed, cell by cell (texts only; marks and order are in the map itself).
+// What changed, cell by cell: added and removed texts, and marks or assumptions changed on a
+// card that kept its text (a recoloured card is a team decision too).
 const txt = v => (typeof v === 'string' ? v : v.text);
+const marksOf = v => (typeof v === 'string' ? [] : [...new Set([].concat(v.mark || [], v.marks || []))]);
+const fmt = v => (marksOf(v).join(' + ') || '—') + (typeof v === 'object' && v.assumption ? ' (?)' : '');
+const laneLabel = id => (M.lanes.find(l => l.id === id) || {}).name || id;
 const changes = [];
 steps.forEach((s, i) => {
   const before = (RAW.steps || [])[i] || { cells: {} };
-  const lanes = new Set([...Object.keys(before.cells || {}), ...Object.keys(s.cells)]);
+  before.cells = before.cells || {};
+  const lanes = new Set([...Object.keys(before.cells), ...Object.keys(s.cells)]);
   lanes.forEach(l => {
-    const a = (before.cells[l] || []).map(txt), b = (s.cells[l] || []).map(txt);
-    b.filter(x => !a.includes(x)).forEach(x => changes.push(`step ${i + 1}, ${l}: + ${x}`));
-    a.filter(x => !b.includes(x)).forEach(x => changes.push(`step ${i + 1}, ${l}: − ${x}`));
+    const A = before.cells[l] || [], B = s.cells[l] || [], a = A.map(txt), b = B.map(txt), at = `step ${i + 1}, ${laneLabel(l)}`;
+    b.filter(x => !a.includes(x)).forEach(x => changes.push(`${at}: + ${x}`));
+    a.filter(x => !b.includes(x)).forEach(x => changes.push(`${at}: − ${x}`));
+    B.forEach(v => { const u = A.find(w => txt(w) === txt(v)); if (u && fmt(u) !== fmt(v)) changes.push(`${at}: "${txt(v)}" ${fmt(u)} → ${fmt(v)}`); });
   });
   ['pains', 'opportunities'].forEach(k => {
     const a = before[k] || [], b = s[k];
@@ -106,4 +128,4 @@ steps.forEach((s, i) => {
 steps.forEach(s => { if (!s.time) delete s.time; ['pains', 'opportunities', 'handoffs'].forEach(k => { if (!s[k].length) delete s[k]; }); });
 
 const map = { ...RAW, steps };
-return { rootId: root.id, map, changes, deletedHandoffs, newHandoffs, comments, unplaced };
+return { rootId: root.id, map, changes, deletedHandoffs, newHandoffs, crossStepHandoffs, comments, unplaced };

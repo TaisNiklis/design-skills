@@ -31,7 +31,9 @@ A lane is anyone or anything that acts in the scenario. 3–6 lanes read well.
 | `external` | Systems or organisations outside the team's control | Payment provider, lab, bank, government registry |
 
 Order, top to bottom: customer → frontline staff → platform → back office → external.
-That keeps what the customer sees at the top. If the platform has a customer-facing app and an
+That keeps what the customer sees at the top. A role that does both (an operator who answers
+customers and also plans the couriers) goes where most of its work is; if it talks to the
+customer at all, put it above the platform. If the platform has a customer-facing app and an
 internal admin, they can be two `platform` lanes.
 
 Name lanes by **role**, not by person ("Support agent", not "Olena").
@@ -95,7 +97,10 @@ A handoff is anything that passes from one lane to another at a step: data, a re
 document, a call, a notification, a physical thing.
 - `from`, `to` (lane ids) and `what` (2–4 words: "booking request", "paper form").
 - At most 3 per step. Each is drawn as an arrow from the source cell's "→ Lane · what" line
-  to the target card, entering it from the side.
+  to the target card, entering it from the side. A handoff lives in one step: something sent
+  at one step and used at the next is two moments (sent; received), not one arrow across
+  steps. If a session adds a fourth handoff and the team wants it, keep it; the script only
+  warns.
 - `toItem`: the index (from 0) of the card in the target cell that the handoff triggers.
   Default: the first card.
 - `missing: true`: a handoff that should happen and doesn't (the carrier agrees a date with

@@ -1,9 +1,11 @@
 // Runs INSIDE Figma through the use_figma tool, not in Node. figjam.cjs prepends
-//   const M = <normalised map>; const OPT = { page, replaceId };
+//   const M = <normalised map>; const OPT = { page, replaceId, dropNotes };
 // Builds the map as one section on the page: title, legend, step headers, one section per
 // lane with a card per item, pains and opportunities, and handoff arrows drawn as vectors
 // that leave the source cell's "→ Lane · what" line and enter the target card from the side.
-// Rebuilding replaces the section with the same title (or OPT.replaceId) in place.
+// Rebuilding replaces the section with the same title (or OPT.replaceId) in place. The team's
+// comment stickies (yellow, blue, violet) and stamps are carried over to the new section
+// unless OPT.dropNotes; a stamp goes back onto the card with the same text.
 const L = M.L;
 const h = (r, g, b) => ({ r: r / 255, g: g / 255, b: b / 255 });
 const DARK = h(0x1e, 0x1e, 0x1e), WHITE = h(0xff, 0xff, 0xff), MUTED = h(0x75, 0x75, 0x75);
@@ -34,9 +36,33 @@ let old = OPT.replaceId ? await figma.getNodeByIdAsync(OPT.replaceId) : null;
 if (old && (old.type !== 'SECTION' || old.removed)) old = null;
 if (!old) old = page.children.find(n => n.type === 'SECTION' && n.name === M.title) || null;
 let ox = 0, oy = 0;
+const hex = n => { const f = (n.fills || [])[0]; if (!f || f.type !== 'SOLID') return ''; const c = v => Math.round(v * 255).toString(16).padStart(2, '0'); return (c(f.color.r) + c(f.color.g) + c(f.color.b)).toUpperCase(); };
+const NOTE_FILLS = ['FFE299', 'A8DAFF', 'D3BDFF']; // FigJam yellow, blue, violet stickies = comments
+const centre = n => { const b = n.absoluteBoundingBox; return [b.x + b.width / 2, b.y + b.height / 2]; };
+const within = (n, q) => { const [cx, cy] = centre(n), b = q.absoluteBoundingBox; return cx >= b.x && cx <= b.x + b.width && cy >= b.y && cy <= b.y + b.height; };
+const carry = []; // team notes and stamps to put back: { n, ax, ay, card, dx, dy }
 if (old) {
   ox = old.x; oy = old.y;
-  for (const n of old.findAll(() => true)) if ('attachedConnectors' in n) for (const c of n.attachedConnectors) if (!c.removed) c.remove();
+  // Collect every connector attached to the old cards first, then remove each once: a connector
+  // between two cards is listed on both, and reading a card's list after removing it throws.
+  const conns = new Map();
+  for (const n of old.findAll(() => true)) { let cs = []; try { cs = n.attachedConnectors || []; } catch (e) { /* not a connectable node */ } cs.forEach(c => conns.set(c.id, c)); }
+  conns.forEach(c => { try { if (!c.removed) c.remove(); } catch (e) { /* already gone */ } });
+  // Stickies lying over the map but left on the page belong to the map too (read reads them).
+  const onTop = page.children.filter(n => n.type === 'STICKY' && within(n, old));
+  if (!OPT.dropNotes) {
+    const cards = [...old.findAll(n => n.type === 'SHAPE_WITH_TEXT' || n.type === 'STICKY'), ...onTop];
+    const notes = [...old.findAll(n => n.type === 'STICKY'), ...onTop].filter(n => NOTE_FILLS.includes(hex(n)));
+    const stamps = page.findAllWithCriteria({ types: ['STAMP'] }).filter(st => within(st, old));
+    for (const n of [...notes, ...stamps]) {
+      const b = n.absoluteBoundingBox, card = n.type === 'STAMP' ? cards.find(c => within(n, c)) : null;
+      const cb = card && card.absoluteBoundingBox;
+      carry.push({ n, ax: b.x, ay: b.y, card: card ? card.text.characters.trim() : null, dx: cb ? b.x - cb.x : 0, dy: cb ? b.y - cb.y : 0 });
+      page.appendChild(n); n.x = b.x; n.y = b.y;
+    }
+  }
+  // The others were read into the JSON as cards: they go with the old section.
+  onTop.filter(n => !carry.some(c => c.n === n)).forEach(n => n.remove());
   old.remove();
 } else if (page.children.length) {
   ox = Math.max(...page.children.map(n => n.x + n.width)) + 400;
@@ -108,23 +134,35 @@ const meta = [M.scenario && `${L.scenario}: ${M.scenario}`, M.scope && `${L.scop
 if (meta) y += text(root, meta, F.r, 20, MUTED, PAD, y, W - PAD * 2).height + 24;
 const items = M.steps.flatMap(s => Object.values(s.cells).flat());
 const usedMarks = ['gap', 'pain', 'manual', 'wait'].filter(m => items.some(it => it.marks.includes(m)));
+// Legend: a small swatch of each card colour the map uses, then the arrow kinds.
 let lx = PAD;
-const legendY = y;
-let legendH = 54;
-for (const m of usedMarks) { const c = card(root, L.legend[m], P[m], lx, legendY, `legend ${m}`, 300, 15); legendH = Math.max(legendH, c.height); lx += 320; }
+const legendY = y, SW = 36, legendH = SW, ay = legendY + SW / 2;
+const kindsUsed = lane => M.steps.some(s => (s.cells[lane.id] || []).some(it => !it.marks.length && !it.implicit));
+const swatches = [
+  ...(M.lanes.some(l => l.kind !== 'platform' && kindsUsed(l)) ? [['action', P.action, L.legend.action]] : []),
+  ...(M.lanes.some(l => l.kind === 'platform' && kindsUsed(l)) ? [['platform', P.platform, L.legend.platform]] : []),
+  ...usedMarks.map(m => [m, P[m], L.legend[m]]),
+];
+for (const [key, preset, label] of swatches) {
+  const sw = figma.createShapeWithText(); root.appendChild(sw);
+  sw.shapeType = 'ROUNDED_RECTANGLE'; sw.resize(SW, SW); sw.x = lx; sw.y = legendY; sw.name = `legend ${key}`;
+  sw.fills = [{ type: 'SOLID', color: preset[0] }]; sw.strokes = [{ type: 'SOLID', color: preset[1] }];
+  const t = text(root, label, F.m, 16, DARK, lx + SW + 12, ay - 11);
+  lx += SW + 12 + t.width + 36;
+}
 const hand = M.steps.flatMap(s => s.handoffs);
 const legendArrows = [[hand.some(x => !x.missing), ARROW, false, L.legend.handoff], [hand.some(x => x.missing), MISS, true, L.legend.missing]];
 for (const [on, color, dash, label] of legendArrows) {
   if (!on) continue;
-  const ay = legendY + Math.round(legendH / 2);
   vec(`M ${lx} ${ay} L ${lx + 50} ${ay}`, { stroke: color, dash });
   vec(`M ${lx + 64} ${ay} L ${lx + 48} ${ay - 8} L ${lx + 48} ${ay + 8} Z`, { fill: color });
   const t = text(root, label, F.m, 16, DARK, lx + 76, ay - 11);
-  lx += 76 + t.width + 40;
+  lx += 76 + t.width + 36;
 }
-if (items.some(it => it.assumption)) { const t = text(root, `(?)  ${L.legend.assumption}`, F.m, 16, DARK, lx, legendY + Math.round(legendH / 2) - 11); lx += t.width + 40; }
-y = legendY + legendH + 20;
-y += text(root, L.session, F.r, 18, MUTED, PAD, y, W - PAD * 2).height + 40;
+const anyAssumption = items.some(it => it.assumption);
+if (anyAssumption) { const t = text(root, `(?)  ${L.legend.assumption}`, F.m, 16, DARK, lx, ay - 11); lx += t.width + 36; }
+y = legendY + legendH + 24;
+y += text(root, anyAssumption ? `${L.session} ${L.sessionAssume}` : L.session, F.r, 18, MUTED, PAD, y, W - PAD * 2).height + 40;
 
 // ---- step headers ----
 const colX = i => PAD + LABW + i * (COL + GUT);
@@ -163,7 +201,7 @@ for (const lane of M.lanes) {
     s.handoffs.forEach((hd, k) => {
       if (hd.from !== lane.id) return;
       const to = (M.lanes.find(l => l.id === hd.to) || {}).name || hd.to;
-      const t = text(b.sec, `→ ${to}${hd.what ? ` · ${hd.what}` : ''}${hd.missing ? ` · ${L.missingWord}` : ''}`, F.sb, 15, hd.missing ? MISS : ARROW, LABW + i * (COL + GUT), cy + 2, COL);
+      const t = text(b.sec, `→ ${to}${hd.what ? ` · ${hd.what}` : ''}${hd.missing ? ` · ${L.missingWord}` : ''}`, F.sb, 15, hd.missing ? MISS : ARROW, LABW + i * (COL + GUT), cy + 2, COL - 24); // clear of the arrow's start dot
       t.name = `out ${i} ${k}`;
       abs[`out ${i}-${k}`] = { y: y + cy + 2, h: t.height }; cy += t.height + GAP;
     });
@@ -187,11 +225,15 @@ measurer.remove();
 // ---- handoff arrows: own gutter track per overlapping span ----
 let arrowsN = 0;
 M.steps.forEach((s, i) => {
-  const x0 = colX(i) + COL, taken = [];
+  const x0 = colX(i) + COL, taken = [], into = {}, seen = {};
+  s.handoffs.forEach(hd => { const t = `${hd.to}|${hd.toItem}`; into[t] = (into[t] || 0) + 1; });
   s.handoffs.forEach((hd, k) => {
     const O = abs[`out ${i}-${k}`], B = abs[`${i}|${hd.to}|${hd.toItem}`];
     if (!O || !B) return;
-    const y0 = Math.round(O.y + O.h / 2), y1 = Math.round(B.y + Math.min(B.h / 2, 36));
+    // Several arrows into one card enter it at different heights, so each head stays visible.
+    const tk = `${hd.to}|${hd.toItem}`, nth = seen[tk] = (seen[tk] === undefined ? 0 : seen[tk] + 1);
+    const mid = B.y + Math.min(B.h / 2, 36) + (nth - (into[tk] - 1) / 2) * 20;
+    const y0 = Math.round(O.y + O.h / 2), y1 = Math.round(Math.max(B.y + 14, Math.min(B.y + B.h - 14, mid)));
     const a = Math.min(y0, y1), z = Math.max(y0, y1);
     let t = 0; while ((taken[t] || []).some(([c, d]) => a < d + 20 && c < z + 20)) t++;
     (taken[t] = taken[t] || []).push([a, z]);
@@ -201,4 +243,15 @@ M.steps.forEach((s, i) => {
 });
 
 root.resize(W, y - LGAP + PAD);
-return { rootId: root.id, pageId: page.id, replaced: !!old, size: [Math.round(root.width), Math.round(root.height)], cards, arrows: arrowsN, lanes: M.lanes.length, steps: M.steps.length };
+
+// Put the team's comment stickies back where they were, and each stamp back on its card.
+let stampsOnCards = 0;
+const newCards = root.findAll(n => n.type === 'SHAPE_WITH_TEXT' && /^item /.test(n.name));
+for (const c of carry) {
+  let ax = c.ax, ay2 = c.ay;
+  const target = c.card && newCards.find(n => n.text.characters.trim() === c.card);
+  if (target) { const b = target.absoluteBoundingBox; ax = b.x + Math.min(c.dx, b.width - 20); ay2 = b.y + Math.min(c.dy, b.height - 20); stampsOnCards++; }
+  try { root.appendChild(c.n); c.n.x = ax - root.x; c.n.y = ay2 - root.y; } catch (e) { c.n.x = ax; c.n.y = ay2; }
+}
+return { rootId: root.id, pageId: page.id, replaced: !!old, size: [Math.round(root.width), Math.round(root.height)], cards, arrows: arrowsN, lanes: M.lanes.length, steps: M.steps.length,
+  carriedOver: { notes: carry.filter(c => c.n.type === 'STICKY').length, stamps: carry.filter(c => c.n.type === 'STAMP').length, stampsOnCards } };

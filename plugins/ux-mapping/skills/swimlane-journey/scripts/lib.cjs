@@ -2,7 +2,8 @@
 // normalises it, validates it and holds the UI labels in each supported language.
 const fs = require('fs');
 
-// Marks in priority order: the first mark of an item decides its colour.
+// Known marks (legend order). An item keeps its marks in the order written: the first one sets
+// its colour, the others are named on the card.
 const MARKS = ['gap', 'pain', 'manual', 'wait'];
 const KINDS = ['customer', 'staff', 'platform', 'external'];
 
@@ -13,9 +14,11 @@ const LABELS = {
     scenario: 'Scenario', scope: 'Scope', source: 'Based on',
     marks: { gap: 'Missing', pain: 'Pain', manual: 'Manual work', wait: 'Waiting' },
     legend: { gap: 'Missing: should happen, doesn\u2019t', pain: 'Pain', manual: 'Manual work', wait: 'Waiting',
-      assumption: 'Assumption, to validate', handoff: 'Handoff between roles', missing: 'Missing handoff' },
+      assumption: 'Assumption, to validate', handoff: 'Handoff between roles', missing: 'Missing handoff',
+      action: 'What a role does', platform: 'What the platform does' },
     receives: 'Receives', missingWord: 'missing',
-    session: 'In the session: dot-vote the 3 places that hurt most, add stickies where the map is wrong, confirm or strike the (?) assumptions.',
+    session: 'In the session: dot-vote the 3 places that hurt most and add stickies where the map is wrong.',
+    sessionAssume: 'Confirm or strike the (?) assumptions.',
   },
   uk: {
     step: 'Крок', kinds: { customer: 'Клієнт', staff: 'Команда', platform: 'Платформа', external: 'Зовнішні' },
@@ -23,9 +26,11 @@ const LABELS = {
     scenario: 'Сценарій', scope: 'Стан', source: 'На основі',
     marks: { gap: 'Бракує', pain: 'Біль', manual: 'Ручна робота', wait: 'Очікування' },
     legend: { gap: 'Бракує: мало б статися, але ні', pain: 'Біль', manual: 'Ручна робота', wait: 'Очікування',
-      assumption: 'Припущення, перевірити', handoff: 'Передача між ролями', missing: 'Передачі бракує' },
+      assumption: 'Припущення, перевірити', handoff: 'Передача між ролями', missing: 'Передачі бракує',
+      action: 'Що робить роль', platform: 'Що робить платформа' },
     receives: 'Отримує', missingWord: 'бракує',
-    session: 'На сесії: проголосуйте крапками за 3 найболючіші місця, додайте стікери там, де карта помиляється, підтвердьте або закресліть припущення (?).',
+    session: 'На сесії: проголосуйте крапками за 3 найболючіші місця й додайте стікери там, де карта помиляється.',
+    sessionAssume: 'Підтвердьте або закресліть припущення (?).',
   },
 };
 
@@ -35,7 +40,11 @@ const words = s => String(s || '').trim().split(/\s+/).filter(Boolean).length;
 function normItem(x) {
   const o = typeof x === 'string' ? { text: x } : { ...(x || {}) };
   const marks = [...list(o.mark), ...list(o.marks)];
-  return { text: String(o.text || ''), marks: MARKS.filter(m => marks.includes(m)), badMarks: marks.filter(m => !MARKS.includes(m)), assumption: !!o.assumption };
+  const it = { text: String(o.text || ''), marks: [...new Set(marks.filter(m => MARKS.includes(m)))], badMarks: marks.filter(m => !MARKS.includes(m)), assumption: !!o.assumption };
+  // Kept from a board read-back: dot votes and cards the team added as stickies.
+  if (Number.isInteger(o.votes) && o.votes > 0) it.votes = o.votes;
+  if (o.added) it.added = true;
+  return it;
 }
 
 // Returns { map, errors, warnings }. map: { title, scenario, scope, source, lang, L, lanes, steps }
@@ -73,7 +82,7 @@ function normalise(raw) {
       if (!ids.has(h.from) || !ids.has(h.to)) errors.push(`${at}: handoff ${h.from} → ${h.to} uses an unknown lane`);
       else if (h.from === h.to) errors.push(`${at}: handoff from a lane to itself`);
     });
-    if (handoffs.length > 3) warnings.push(`${at}: ${handoffs.length} handoffs; more than 3 get crowded, split the step`);
+    if (handoffs.length > 3) warnings.push(`${at}: ${handoffs.length} handoffs; more than 3 get crowded: split the step, or keep it if the team agreed to it in the session`);
     const pains = list(s.pains).map(String), opportunities = list(s.opportunities).map(String);
     if (pains.length > opportunities.length) warnings.push(`${at}: ${pains.length} pain(s) but ${opportunities.length} opportunit(ies); add one or a [TODO]`);
     return { name: s.name || `Step ${i + 1}`, time: s.time || '', cells, handoffs, pains, opportunities };

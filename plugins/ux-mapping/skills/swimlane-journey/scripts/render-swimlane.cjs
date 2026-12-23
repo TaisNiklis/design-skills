@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Render a swimlane journey map (JSON, see templates/swimlane.json) to a self-contained HTML
 // page at an exact size, ready for ui-shots' html2svg.cjs (→ editable SVG). Optional PNG preview.
-//   node render-swimlane.cjs --input map.json --out map.html [--preview map.png] [--scale 2] [--col 230] [--theme light|dark]
+//   node render-swimlane.cjs --input map.json --out map.html [--preview map.png] [--pdf map.pdf] [--scale 2] [--col 230] [--theme light|dark]
+// --pdf: one vector page at the map's exact size, for printing a wall map.
 // Steps are columns, lanes (roles, the platform, third parties) are rows. A handoff is drawn
 // from the "→ Lane · what" line of the source cell, out to the gutter right of its step, and
 // back into the target item. Prints the size for html2svg (--size WxH) and a review summary.
@@ -11,7 +12,7 @@ const { chromium } = require('playwright');
 const { load, summary, args: parseArgs, MARKS } = require('./lib.cjs');
 
 const args = parseArgs(process.argv);
-if (!args.input || !args.out) { console.error('usage: render-swimlane.cjs --input map.json --out map.html [--preview map.png] [--scale 2] [--col 230] [--theme light|dark]'); process.exit(1); }
+if (!args.input || !args.out) { console.error('usage: render-swimlane.cjs --input map.json --out map.html [--preview map.png] [--pdf map.pdf] [--scale 2] [--col 230] [--theme light|dark]'); process.exit(1); }
 
 const { map, errors, warnings } = load(args.input);
 if (errors.length) { console.error('NOT SAVED: ' + errors.join('; ') + '.'); process.exit(1); }
@@ -126,10 +127,15 @@ function tracks(spans) {
 function arrows(geo, w, h) {
   const r = 6, out = [];
   steps.forEach((s, i) => {
+    const into = {}, seen = {};
+    s.handoffs.forEach(hd => { const t = `${hd.to}|${hd.toItem}`; into[t] = (into[t] || 0) + 1; });
     const runs = s.handoffs.map((hd, k) => {
       const O = geo.outs[`${i}-${k}`], B = geo.items[`${i}|${hd.to}|${hd.toItem}`], C = geo.cells[`${i}|${hd.from}`];
       if (!O || !B || !C) return null;
-      return { hd, x0: C.right, y0: O.cy, y1: B.cy };
+      // Several arrows into one item enter it at different heights, so each head stays visible.
+      const t = `${hd.to}|${hd.toItem}`, nth = seen[t] = (seen[t] === undefined ? 0 : seen[t] + 1);
+      const y1 = Math.round(Math.max(B.top + 4, Math.min(B.bottom - 4, B.cy + (nth - (into[t] - 1) / 2) * 9)));
+      return { hd, x0: C.right, y0: O.cy, y1 };
     });
     const t = tracks(runs.map(v => (v ? [Math.min(v.y0, v.y1), Math.max(v.y0, v.y1)] : [0, 0])));
     runs.forEach((v, k) => {
@@ -163,8 +169,14 @@ function arrows(geo, w, h) {
     await p.setContent(final);
     await p.screenshot({ path: args.preview, clip: { x: 0, y: 0, width: W, height: H } });
   }
+  if (args.pdf) {
+    if (!args.preview) await p.setContent(final);
+    await p.pdf({ path: args.pdf, width: `${W}px`, height: `${H}px`, printBackground: true, pageRanges: '1' });
+  }
   await b.close();
   console.log(`saved ${out} (${W}x${H}); next: html2svg.cjs --input ${out} --size ${W}x${H} --out <name>.svg`);
+  if (args.preview) console.log(`saved ${args.preview} (preview)`);
+  if (args.pdf) console.log(`saved ${args.pdf} (print, ${W}x${H} px page)`);
   console.log(summary(map));
   warnings.forEach(w => console.warn('warning: ' + w));
 })().catch(e => { console.error(e.message || e); process.exit(1); });

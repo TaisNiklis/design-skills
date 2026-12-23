@@ -17,7 +17,7 @@
       "name": "ux-mapping",
       "source": "./plugins/ux-mapping",
       "description": "UX artefacts: user flows, customer journey maps and swimlane journey maps, as data first, then FigJam boards and SVG for cases.",
-      "version": "0.3.0"
+      "version": "0.4.0"
     }
   ]
 }

@@ -30,8 +30,8 @@ Talk to the user in their language (usually Ukrainian). Skill files stay in Engl
 | `references/figjam.md` | How the board is laid out, rebuilding, reading it back, Figma tool rules and pitfalls | Steps 5 and 7 |
 | `templates/swimlane.json` | Data schema with every field explained by its placeholder | Step 3 |
 | `examples/clinic-first-visit.json` | An illustrative finished map (not real research) | To see the expected level of detail |
-| `scripts/figjam.cjs` | JSON → code for the Figma tool `use_figma`: `build` (the board) and `read` (board → JSON) | Steps 5 and 7 |
-| `scripts/render-swimlane.cjs` | JSON → HTML at an exact size + PNG preview, with a review summary | Steps 4 and 6 |
+| `scripts/figjam.cjs` | JSON → code for the Figma tool `use_figma`: `build` (the board), `read` (board → JSON); `apply` merges what `read` returned into a new JSON | Steps 5 and 7 |
+| `scripts/render-swimlane.cjs` | JSON → HTML at an exact size + PNG preview (+ PDF for print), with a review summary | Steps 4 and 6 |
 | `scripts/preview-svg.cjs` | Renders the delivered SVG itself to PNG, to check it | Step 6 |
 | `scripts/lib.cjs` | Shared parsing, validation and UI labels (`en`, `uk`) | When adding a language |
 
@@ -88,27 +88,35 @@ Read `references/figjam.md` first. In short:
 3. Run `use_figma` with the file's content as `code`. It builds the map as one section on the
    page (default page `swimlane-journey`, created if missing; other pages are not touched) and
    returns `rootId`. Keep `rootId`: rebuild with `--replace <rootId>`, read with `--root <rootId>`.
+   Pass the generated file's content unchanged; don't retype or trim it.
 4. `get_screenshot` of `rootId` and look: text cut, overlaps, arrows. Fix the JSON, rebuild.
+   A rebuild keeps the team's comment stickies and stamps (`--drop-notes` removes them).
 
-### 6. SVG for a case (when asked)
+### 6. SVG for a case, PDF for a wall (when asked)
 ```bash
 node <ui-shots-dir>/scripts/html2svg.cjs --input out/swimlane.html --size <WxH from step 4> --out out/swimlane.svg
 node <skill-dir>/scripts/preview-svg.cjs --input out/swimlane.svg --out out/swimlane.svg.png
 ```
 Find ui-shots with `find / -path '*ui-shots/scripts/html2svg.cjs' -not -path '*/node_modules/*' 2>/dev/null | head -1`.
-Look at the SVG preview (html2svg's own `--preview` shows the HTML, not the SVG). Use
+Look at the SVG preview (html2svg's own `--preview` shows the HTML, not the SVG). To print a
+wall map, add `--pdf out/swimlane.pdf` to `render-swimlane.cjs`: one vector page at the map's
+size, which a print shop scales to A1/A0 (or export the FigJam section as PDF). Use
 `render-swimlane.cjs --scale 2` for a sharper PNG, `--theme dark` for a dark case, `--col 260`
 for wider columns. Into a portfolio case: save `swimlane.json` and `swimlane.svg` as
 `images/<slug>/swimlane-journey.*` and add `<Figure src="./images/<slug>/swimlane-journey.svg" caption="…" />`;
 the caption names the insight ("Reception retyped every form: the platform had the data").
 
 ### 7. After the team session: read the board back
-`node <skill-dir>/scripts/figjam.cjs read --input swimlane.json --out out/figjam-read.js --root <rootId>`,
-run it with `use_figma`. It returns the map with the team's edits (cards edited, moved, added
-as stickies, deleted), deleted arrows, connectors they drew between cards (new handoffs), dot
-votes per card, comment stickies and anything it couldn't place. Show the user `changes`,
-`comments` and the most-voted cards; with their OK, save `map` as the new JSON and rebuild
-(step 5) and re-render (step 6).
+1. `node <skill-dir>/scripts/figjam.cjs read --input swimlane.json --out out/figjam-read.js --root <rootId>`,
+   run it with `use_figma`, and save the object it returns, as it is, to `out/read.json`.
+2. `node <skill-dir>/scripts/figjam.cjs apply --read out/read.json --out swimlane.v2.json`
+   prints what the team changed (cards edited, recoloured, added as stickies, deleted; arrows
+   deleted; connectors drawn; dot votes; comments; anything it couldn't place), checks the map
+   and saves it. Connectors drawn from one step to another are left out and listed: ask the
+   user, then rerun with `--cross target` or edit the JSON.
+3. Show the user that list. With their OK, rebuild from `swimlane.v2.json` (step 5,
+   `--replace <rootId>`) and re-render (step 6). Comment stickies and stamps stay on the board;
+   once the comments are dealt with, rebuild with `--drop-notes`.
 
 ### Report
 In 3–5 lines: the board link (page and node), files, lanes × steps, the **2–3 key moments**

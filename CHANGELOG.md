@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-23
+- **ux-mapping 0.4.0**: `swimlane-journey`, fixes from an independent end-to-end test:
+  rebuilding no longer fails when the team drew connectors; comment stickies and stamps
+  survive a rebuild (`--drop-notes` clears them); a connector between two steps is listed
+  apart instead of landing in the wrong step; kept arrows follow their card when cards are
+  inserted above it; marks keep the order written (the first sets the colour); recoloured
+  cards show up in the changes; new `figjam.cjs apply` merges a read into a new JSON;
+  arrows into one card enter at different heights; compact legend with action and platform
+  colours; `render-swimlane.cjs --pdf` for a wall print.
+
 ## 2026-12-21
 - **ux-mapping 0.3.0**: `swimlane-journey` builds the map straight in FigJam (`figjam.cjs build`):
   lanes as sections, items as cards sized to their text, handoffs as bent vector arrows that
