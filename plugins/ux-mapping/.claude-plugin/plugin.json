@@ -1,9 +1,9 @@
 {
   "name": "ux-mapping",
-  "version": "0.1.0",
-  "description": "UX artefacts: user flows and customer journey maps, as data first, then FigJam boards and SVG for cases.",
+  "version": "0.4.0",
+  "description": "UX artefacts: user flows, customer journey maps and swimlane journey maps, as data first, then FigJam boards and SVG for cases.",
   "author": {
     "name": "Taisiia Silkina"
   },
-  "keywords": ["user flow", "customer journey map", "cjm", "ux", "figjam"]
+  "keywords": ["user flow", "customer journey map", "cjm", "swimlane", "service blueprint", "ux", "figjam"]
 }

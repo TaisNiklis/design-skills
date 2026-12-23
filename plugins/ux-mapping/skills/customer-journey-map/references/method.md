@@ -6,7 +6,7 @@
 | Current state ("as is") | How it works today, with real pains | Research synthesis, audit, a case's "problem" section. **Default** |
 | Future state ("to be") | The journey after the redesign | A case's "solution" section; pair it with the as-is map |
 | Day in the life | Everything around the product, not only the product | Discovery, when the product's place in the day is unclear |
-| Service blueprint | Adds front-stage / back-stage / systems rows under the journey | Many teams or systems behind the service. Add rows `frontstage`, `backstage`, `systems` to each stage; the renderer shows only the standard rows, so mention this to the user |
+| Several roles / service blueprint | Who does what at each step: staff, the platform, partners | Many teams or systems behind the service. Use the `swimlane-journey` skill (same plugin) instead |
 
 ## Stages
 Name them as the user would. Typical sets, adapt them:

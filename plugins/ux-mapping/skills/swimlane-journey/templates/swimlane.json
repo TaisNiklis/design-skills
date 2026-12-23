@@ -1,0 +1,41 @@
+{
+  "title": "<Scenario in a few words>: swimlane journey map",
+  "lang": "<en | uk: the language of the people who will read the map; sets the labels on the board and the SVG>",
+  "scenario": "<what gets done, from trigger to outcome, e.g. 'A patient books and attends a first visit'>",
+  "scope": "<as is | to be, in the map's language: \"як є\">",
+  "source": "<what this map is based on: 6 interviews with staff + analytics / process docs / team assumptions (to validate)>",
+  "lanes": [
+    { "id": "customer", "name": "<Customer role, e.g. Patient>", "kind": "customer", "description": "<optional one line: device, context>" },
+    { "id": "staff", "name": "<Internal role, e.g. Receptionist>", "kind": "staff" },
+    { "id": "platform", "name": "<Our product, e.g. Booking platform>", "kind": "platform" },
+    { "id": "external", "name": "<Third party, e.g. Payment provider>", "kind": "external" }
+  ],
+  "steps": [
+    {
+      "name": "<Step of the interaction, e.g. Book a slot>",
+      "time": "<optional, leave the field out if unknown: Day 0 / 2 min / Weeks 2–5>",
+      "cells": {
+        "customer": [
+          "<what this role does at this step: a verb first, 3–8 words>",
+          "<the next thing they do; toItem 1 below points an arrow here>"
+        ],
+        "staff": [
+          { "text": "<an item with marks, most important first>", "mark": ["manual", "pain"] },
+          { "text": "<an item the material doesn't back>", "assumption": true }
+        ],
+        "platform": [
+          "<what the platform does: shows, checks, sends, stores>",
+          { "text": "<what it should do here and doesn't: shown as 'Missing: …'>", "mark": "gap" }
+        ],
+        "external": []
+      },
+      "handoffs": [
+        { "from": "customer", "to": "platform", "what": "<what passes: booking request / payment / a call>" },
+        { "from": "platform", "to": "customer", "what": "<a handoff that should happen and doesn't>", "missing": true },
+        { "from": "staff", "to": "customer", "what": "<…>", "toItem": 1 }
+      ],
+      "pains": ["<optional: a problem between roles, not inside one lane: no owner, lost data, double entry>"],
+      "opportunities": ["<optional: what to change at this step; one per pain, or [TODO]>"]
+    }
+  ]
+}
