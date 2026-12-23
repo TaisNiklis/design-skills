@@ -1,9 +1,16 @@
 {
   "name": "project-docs",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Project documentation: a living project passport (JSON → HTML) updated after every call, document, email or research, with the source of every fact.",
   "author": {
     "name": "Taisiia Silkina"
   },
-  "keywords": ["project passport", "project documentation", "client project", "call notes", "decision log", "questions"]
+  "keywords": [
+    "project passport",
+    "project documentation",
+    "client project",
+    "call notes",
+    "decision log",
+    "questions"
+  ]
 }

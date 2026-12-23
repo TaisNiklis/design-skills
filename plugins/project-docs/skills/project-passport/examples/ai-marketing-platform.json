@@ -1,0 +1,323 @@
+{
+  "meta": {
+    "illustrative": "Example built from the published case study 'From scattered tools to one campaign workflow' (NDA: the client, its people and data are hidden; people appear by role). Facts, decisions and numbers come from the case. The dates of calls, their order, and the wording of questions and next steps are reconstructed for the example.",
+    "lang": "en",
+    "version": 9,
+    "updated": "2026-07-30",
+    "updatedAfter": "call-05"
+  },
+  "project": {
+    "name": "AI marketing platform: one campaign workflow",
+    "client": "Client under NDA",
+    "summary": "Turn an AI advertising platform that users see as separate tools into one product: one Project entity, one guided campaign flow and an AI assistant inside the work.",
+    "phase": "UI design and dev handoff",
+    "health": "on-track",
+    "healthNote": "Phase 2 is planned for about a month instead of two; it holds as long as each handoff batch is approved within a few days.",
+    "start": "2026-06-01",
+    "deadline": "2026-08-31",
+    "nextMilestone": "ms-4",
+    "nextCall": {
+      "date": "2026-08-05",
+      "title": "Home handoff walkthrough",
+      "agenda": [
+        "Home prototype, acceptance criteria and edge cases for the developers",
+        "Success metrics after launch (Q-04)",
+        "Access to the client's Figma workspace (Q-05)"
+      ]
+    },
+    "stageNote": "The structure is approved: one Project entity, two modes (Projects and Tools) and a guided campaign flow. The AI assistant and the visual direction were reviewed on 29 July, and their revisions are in work. Home goes to the developers first in early August, then Campaigns; after that, UI module by module until the files move to the client.",
+    "stageSource": "call-05"
+  },
+  "team": [
+    { "name": "VP of Product", "role": "Owns the product", "side": "client", "decides": true },
+    { "name": "Commercial lead", "role": "Sales and upsell; reviews navigation and the homepage", "side": "client" },
+    { "name": "Project coordinator", "role": "Calls, feedback collection, access", "side": "client" },
+    { "name": "In-house developers", "role": "Build the redesign in parallel with design", "side": "client" },
+    { "name": "Taisiia S.", "role": "Product design lead: research, IA, flows, client presentations", "side": "us" },
+    { "name": "Design manager", "role": "Planning and estimate review", "side": "us" },
+    { "name": "UI designers (2)", "role": "UI design; the second joined mid-project", "side": "us" }
+  ],
+  "milestones": [
+    { "id": "ms-1", "name": "Phase 1: audit and first interviews", "date": "2026-06-19", "status": "done" },
+    { "id": "ms-2", "name": "Phase 2 kickoff", "date": "2026-07-01", "status": "done" },
+    { "id": "ms-3", "name": "Structure approved", "date": "2026-07-15", "status": "done" },
+    { "id": "ms-4", "name": "Batch 1 to dev: Home", "date": "2026-08-05", "status": "current" },
+    { "id": "ms-5", "name": "Batch 2 to dev: Campaigns", "date": "2026-08-14", "status": "next" },
+    { "id": "ms-6", "name": "Final handoff: files move to the client", "date": "2026-08-31", "status": "next" }
+  ],
+  "scope": {
+    "note": "Web platform, client role first. Phase 1 was the audit and the first interviews; phase 2 covers extra interviews, the new visual style, a design-system audit, new flows and a clickable prototype.",
+    "in": [
+      { "text": "UX audit: heuristics, consistency, analytics, flows, loading", "status": "done", "source": "res-02" },
+      { "text": "Two rounds of interviews: 5 users, then 4 department leads", "status": "done", "source": "res-03" },
+      { "text": "Lifecycle map, roles and access, entity tree, status map", "status": "done", "refs": ["F-01", "F-07"], "source": "call-04" },
+      { "text": "IA and navigation", "status": "done", "refs": ["F-02"], "source": "call-04" },
+      { "text": "Guided campaign creation flow", "status": "in-progress", "refs": ["F-03"], "source": "call-04" },
+      { "text": "AI assistant: flow, UI and revisions after review", "status": "in-progress", "refs": ["F-04"], "source": "call-05" },
+      { "text": "Homepage", "status": "in-progress", "refs": ["F-05"], "source": "call-03" },
+      { "text": "Onboarding with a data timeline", "status": "planned", "refs": ["F-06"], "source": "call-03" },
+      { "text": "Audience Personas and two Pro reports", "status": "planned", "refs": ["F-08"], "source": "call-03" },
+      { "text": "Design system: palette, type scale, components in use", "status": "in-progress", "source": "call-05" },
+      { "text": "Dev handoff in batches and final handoff to the client's workspace", "status": "planned", "source": "email-01" }
+    ],
+    "out": [
+      { "text": "Manager and admin flows", "note": "Deferred: client role first", "source": "call-03", "by": "VP of Product" },
+      { "text": "Interviews with the client's customers", "note": "Interviews stay internal: most customers are agencies, and Client Service leads speak for them", "source": "call-02", "by": "VP of Product" },
+      { "text": "Deeper analysis of lower-priority report metrics", "note": "Cut to keep the shorter timeline", "source": "email-01", "by": "VP of Product" },
+      { "text": "Flat menu with Campaigns, Research, Plan and AI on one level", "note": "Proposed by the client's team; replaced by two modes (D-02)", "source": "call-04", "by": "VP of Product" }
+    ]
+  },
+  "risks": [
+    { "text": "A full redesign close to the client's deadline, while developers build in parallel", "impact": "high", "mitigation": "Critical pages go to dev as soon as they are ready; a task-level scope plan shows the dependencies (D-05)", "source": "email-01", "by": "Taisiia S." }
+  ],
+  "constraints": [
+    { "text": "Two phases with a pause of about a month between them", "type": "time", "source": "call-01", "by": "VP of Product" },
+    { "text": "Design system inherited from a previous agency", "type": "tech", "source": "call-01", "by": "VP of Product" },
+    { "text": "A brand refresh runs at the same time", "type": "brand", "source": "call-03", "by": "Commercial lead" },
+    { "text": "Upsell always goes through sales reps: no self-serve purchase in the product", "type": "business", "source": "call-04", "by": "Commercial lead" },
+    { "text": "NDA: client name, people and data stay out of any public material", "type": "legal", "source": "call-01", "by": "VP of Product" }
+  ],
+  "glossary": [
+    { "term": "Project", "meaning": "The new name for a campaign: exists from the brief onward and holds the media plan, research, reports, activity log and files" },
+    { "term": "Projects / Tools", "meaning": "The two modes of navigation: where clients do the work vs. stand-alone research tools" },
+    { "term": "Brand Hub", "meaning": "Client-level place for saved research that is not tied to one project" },
+    { "term": "MPO", "meaning": "Media planning team" },
+    { "term": "MMM", "meaning": "Marketing Mix Modelling report" },
+    { "term": "P2C", "meaning": "Path to Conversion report" },
+    { "term": "Pro reports", "meaning": "Report modules marked Pro; two of them are redesigned in this project" }
+  ],
+  "product": {
+    "description": "An AI-powered B2B advertising platform that covers the full campaign cycle: audience and competitor research, media planning, campaign launch and reporting. Brand clients use it with internal managers; most of the client's customers are agencies. The project rebuilds it around one Project entity, one guided campaign flow and an AI assistant that sits inside the work.",
+    "platforms": ["Web"],
+    "users": [
+      "Brand clients and agencies: plan and launch campaigns, check results",
+      "Internal managers: Client Service, media planning (MPO), growth",
+      "Admins: users, clients and access"
+    ],
+    "brief": {
+      "source": "call-01",
+      "problem": "The product looks like a tool for submitting campaigns, with research 'on the side'. Users understand each tool but not the lifecycle: navigation changes with the selected company or report, terms are inconsistent, and many users don't know what the AI chat can do.",
+      "business": [
+        "A full-cycle platform 'for researching, planning and creating campaigns' (VP of Product)",
+        "A homepage that is both a daily dashboard and a showcase of the full cycle",
+        "A consistent design system, so the product stops being built page by page"
+      ],
+      "metrics": [
+        { "name": "New clients who check the platform daily by the end of month one", "baseline": "Not measured; clients wait for an email report", "target": "Daily use instead of email reports", "source": "call-01", "by": "VP of Product" }
+      ]
+    },
+    "facts": [
+      { "text": "Users explain each tool but not the lifecycle", "evidence": "Interviews, round 1", "source": "res-01", "by": "Taisiia S." },
+      { "text": "Reports live in two places: the main menu and inside a campaign", "evidence": "UX audit, navigation", "source": "res-02", "by": "Taisiia S." },
+      { "text": "The audit logged 64 issues in 6 areas: navigation, naming, loading, usability heuristics, visual hierarchy and consistency", "evidence": "Each issue has a screenshot, a priority and its user impact", "source": "doc-audit", "by": "Taisiia S." },
+      { "text": "Campaign data arrives on day 3 and is complete by day 7", "evidence": "Interviews, round 2", "source": "res-03", "by": "Client Service leads" },
+      { "text": "Many users don't know what the AI chat can do", "evidence": "Interviews, both rounds", "source": "res-03", "by": "Taisiia S." }
+    ],
+    "roles": [
+      {
+        "id": "R-01", "name": "Client",
+        "description": "A brand or agency user. The first role we design for.",
+        "can": ["Create a campaign project and choose how to plan it", "Use research tools and save results to a project or the Brand Hub", "See reports nested under each project", "Ask the AI assistant from any task"],
+        "cannot": ["See internal drafts of a project", "See 'Rejected': sees 'Needs Revision' instead (F-07)", "Buy premium modules in the product: they are locked with 'Contact Us'"],
+        "source": "call-04", "by": "VP of Product",
+        "history": [
+          { "date": "2026-07-01", "source": "call-03", "by": "VP of Product", "text": "Client role first; manager and admin flows deferred" },
+          { "date": "2026-07-15", "source": "call-04", "by": "VP of Product", "text": "Status labels per role approved (D-01)" }
+        ]
+      },
+      {
+        "id": "R-02", "name": "Manager",
+        "description": "An internal user from Client Service, media planning or growth who runs projects for clients.",
+        "can": ["Work on drafts before the client sees them", "Move a project through its statuses"],
+        "cannot": [],
+        "source": "res-03", "by": "Client Service leads",
+        "history": [
+          { "date": "2026-07-01", "source": "call-03", "by": "VP of Product", "text": "Flows deferred until after the client role" },
+          { "date": "2026-07-08", "source": "res-03", "by": "Client Service leads", "text": "Mapped departments to modules and lifecycle stages" }
+        ]
+      },
+      {
+        "id": "R-03", "name": "Admin",
+        "description": "Manages users, clients and access.",
+        "can": ["Manage staff, clients and their projects"],
+        "cannot": [],
+        "source": "call-04", "by": "VP of Product",
+        "history": [
+          { "date": "2026-07-01", "source": "call-03", "by": "VP of Product", "text": "Flows deferred until after the client role" }
+        ]
+      }
+    ],
+    "features": [
+      {
+        "id": "F-01", "name": "Project entity", "area": "Structure", "status": "approved",
+        "where": "Projects mode; every report, plan and file lives under a project", "figma": "",
+        "roles": ["R-01", "R-02", "R-03"],
+        "summary": "A Project (formerly Campaign) exists from the brief onward and holds the media plan, research, reporting, activity log and files.",
+        "how": ["Staff → clients → projects", "Each project holds its plan, research, reports, activity log and files", "Reports (MMM, P2C, Brand Study) are nested under their project, not in the main menu"],
+        "rules": ["'Project', not 'Campaign': the entity exists before a campaign goes live"],
+        "notes": [ { "text": "Reports sat both in the sidebar and as tabs inside a campaign", "source": "res-02", "by": "Taisiia S." } ],
+        "refs": ["D-01"],
+        "history": [
+          { "date": "2026-06-19", "source": "call-02", "by": "Taisiia S.", "text": "Audit finding: users see tools, not a process; build the product around a campaign entity" },
+          { "date": "2026-07-15", "source": "call-04", "by": "VP of Product", "text": "Approved as the base structure (D-01)" }
+        ]
+      },
+      {
+        "id": "F-02", "name": "Two-mode navigation", "area": "Structure", "status": "approved",
+        "where": "Light collapsible sidebar; search and profile in the header", "figma": "",
+        "roles": ["R-01", "R-02", "R-03"],
+        "summary": "Two modes, Projects and Tools, so clients tell where they do things from where they only see results.",
+        "how": ["Projects: the client's campaigns and everything inside them", "Tools: stand-alone research tools", "Tool results can be saved into a project or the client-level Brand Hub"],
+        "rules": ["Navigation does not change with the selected company or report"],
+        "notes": [
+          { "text": "The client's team proposed a flat menu with Campaigns, Research, Plan and AI on one level", "source": "call-04", "by": "Commercial lead" },
+          { "text": "The dark icon rail felt too heavy; the merged option kept its hierarchy in a light sidebar", "source": "call-04", "by": "Commercial lead" }
+        ],
+        "refs": ["D-02", "D-03"],
+        "history": [
+          { "date": "2026-06-12", "source": "res-02", "by": "Taisiia S.", "text": "Audit: sidebar overflows on 13\" laptops; campaign navigation changes with the data" },
+          { "date": "2026-07-15", "source": "call-04", "by": "VP of Product", "text": "Two modes instead of a flat menu (D-02); light sidebar (D-03)" }
+        ]
+      },
+      {
+        "id": "F-03", "name": "Guided campaign creation", "area": "Campaigns", "status": "designing",
+        "where": "'Create New Campaign' on the homepage and the Campaigns page", "figma": "",
+        "roles": ["R-01"],
+        "summary": "One button and one flow: planning is a step inside creation, not a separate tool.",
+        "how": ["Name the campaign", "Choose a path: AI Planner, Submit Brief or Advanced Planning", "Attach saved research, or 'Continue without research'", "Unfinished plans save as drafts"],
+        "rules": ["Research is optional"],
+        "notes": [ { "text": "'Create campaign' redirected to Advanced Planning; a client reviewer reported the same confusion", "source": "res-02", "by": "Taisiia S." } ],
+        "refs": ["D-04"],
+        "history": [
+          { "date": "2026-06-19", "source": "call-02", "by": "Taisiia S.", "text": "Make planning a step inside creation" },
+          { "date": "2026-07-15", "source": "call-04", "by": "VP of Product", "text": "Flow approved (D-04); goes to dev in batch 2 (D-05)" }
+        ]
+      },
+      {
+        "id": "F-04", "name": "AI assistant", "area": "AI", "status": "designing",
+        "where": "Persistent element with contextual entry points; side panel that expands to full screen; insights on the homepage", "figma": "",
+        "roles": ["R-01"],
+        "summary": "An assistant inside the work, not a menu item, with ready-made actions.",
+        "how": ["Open from the task you are in", "Quick-action tags pre-fill an editable prompt", "Pick one of 6 specialised agents in a dropdown in the input field", "Expand the panel to full screen for longer analysis"],
+        "rules": ["One name and one look for every AI entry point"],
+        "notes": [
+          { "text": "Three AI entry points had different names and looks", "source": "res-02", "by": "Taisiia S." },
+          { "text": "The insights draw on the client's internal libraries (details under NDA)", "source": "call-05", "by": "VP of Product" }
+        ],
+        "refs": ["D-06"],
+        "history": [
+          { "date": "2026-06-19", "source": "call-02", "by": "Taisiia S.", "text": "Users don't know what the chat can do: put AI inside tasks" },
+          { "date": "2026-07-29", "source": "call-05", "by": "VP of Product", "text": "Quick-action tags replace 'Try asking'; agents move into a dropdown (D-06)" }
+        ]
+      },
+      {
+        "id": "F-05", "name": "Homepage", "area": "Home", "status": "approved",
+        "where": "Home", "figma": "",
+        "roles": ["R-01"],
+        "summary": "A daily dashboard and a showcase of the full cycle.",
+        "how": ["Brand Hub", "Latest campaigns", "Tool widgets", "AI insights"],
+        "rules": ["Premium modules stay visible but locked, with 'Contact Us' (D-07)"],
+        "notes": [ { "text": "The old empty state showed '0' and '$0' with no next step", "source": "res-02", "by": "Taisiia S." } ],
+        "refs": ["D-07"],
+        "history": [
+          { "date": "2026-07-01", "source": "call-03", "by": "VP of Product", "text": "Homepage in scope: dashboard and showcase" },
+          { "date": "2026-07-29", "source": "call-05", "by": "VP of Product", "text": "Approved; goes to dev in batch 1" }
+        ]
+      },
+      {
+        "id": "F-06", "name": "Onboarding", "area": "Home", "status": "planned",
+        "where": "First visits of a new client", "figma": "",
+        "roles": ["R-01"],
+        "summary": "A new client never lands on an empty dashboard.",
+        "how": ["A short tour", "A video knowledge base", "Contextual AI tips", "A day 3 / day 7 data timeline; on day 3 the assistant offers to explain the first numbers"],
+        "rules": ["New clients arrive with one active campaign"],
+        "notes": [ { "text": "An empty dashboard looks broken", "source": "res-03", "by": "Client Service leads" } ],
+        "refs": [],
+        "history": [
+          { "date": "2026-07-08", "source": "res-03", "by": "Client Service leads", "text": "Data arrives on day 3 and is complete by day 7" }
+        ]
+      },
+      {
+        "id": "F-07", "name": "Status model", "area": "Structure", "status": "approved",
+        "where": "Project status across all views", "figma": "",
+        "roles": ["R-01", "R-02", "R-03"],
+        "summary": "12 statuses and 8 roles: one real status, a label per role.",
+        "how": ["A project has one real status", "Each role sees its own label for it"],
+        "rules": ["A client never sees an internal draft", "A client sees 'Needs Revision' instead of 'Rejected'"],
+        "notes": [],
+        "refs": ["D-01"],
+        "history": [
+          { "date": "2026-07-15", "source": "call-04", "by": "VP of Product", "text": "Status map approved with the entity tree" }
+        ]
+      },
+      {
+        "id": "F-08", "name": "Audience Personas and Pro reports", "area": "Tools", "status": "planned",
+        "where": "Tools mode and reports", "figma": "",
+        "roles": ["R-01"],
+        "summary": "Redesign of the Audience Personas tool and two Pro reports.",
+        "how": [],
+        "rules": [],
+        "notes": [
+          { "text": "Personas: 20+ filter chips; placeholder contrast 1.83:1", "source": "res-02", "by": "Taisiia S." },
+          { "text": "Re-generate gives no progress feedback", "source": "res-02", "by": "Taisiia S." }
+        ],
+        "refs": [],
+        "history": [
+          { "date": "2026-07-01", "source": "call-03", "by": "VP of Product", "text": "In scope for phase 2" }
+        ]
+      }
+    ]
+  },
+  "questions": [
+    { "id": "Q-01", "text": "Where do research results go if there is no project yet?", "about": "F-02", "topic": "structure", "askedBy": "us", "owner": "VP of Product", "status": "answered", "answer": "Into the client-level Brand Hub; later they can be attached to a project", "answeredIn": "call-04", "answeredBy": "VP of Product", "source": "call-02" },
+    { "id": "Q-02", "text": "When does a new campaign have enough data to show on the dashboard?", "about": "F-06", "topic": "data", "askedBy": "us", "owner": "Client Service leads", "status": "answered", "answer": "First data on day 3, complete by day 7", "answeredIn": "res-03", "answeredBy": "Client Service leads", "source": "call-02" },
+    { "id": "Q-03", "text": "Can clients buy premium modules in the product?", "about": "F-05", "topic": "business", "askedBy": "us", "owner": "Commercial lead", "status": "answered", "answer": "No: upsell always goes through sales reps, so modules stay visible but locked with 'Contact Us'", "answeredIn": "call-04", "answeredBy": "Commercial lead", "source": "call-03" },
+    { "id": "Q-04", "text": "Which success metrics will be tracked after launch: daily active clients, AI assistant usage, campaign-flow completion?", "about": "project", "topic": "business", "askedBy": "us", "owner": "VP of Product", "due": "2026-08-05", "status": "open", "source": "call-05" },
+    { "id": "Q-05", "text": "When do we get access to the client's Figma workspace for the final handoff?", "about": "project", "topic": "access", "askedBy": "us", "owner": "Project coordinator", "due": "2026-08-14", "status": "open", "source": "call-05" },
+    { "id": "Q-06", "text": "When are manager and admin flows planned?", "about": "R-02", "topic": "scope", "askedBy": "us", "owner": "VP of Product", "status": "open", "source": "call-03" },
+    { "id": "Q-07", "text": "Do the 6 agents keep their current names, or do we rename them along with the rest of the terms?", "about": "F-04", "topic": "content", "askedBy": "us", "owner": "VP of Product", "due": "2026-08-05", "status": "open", "source": "call-05" }
+  ],
+  "decisions": [
+    { "id": "D-01", "date": "2026-07-15", "text": "One Project entity (formerly Campaign) from the brief onward, with one status and a label per role", "why": "The entity has to exist before a campaign goes live; reports, plans and files need one home", "alternatives": ["Keep 'Campaign' as the entity"], "by": "VP of Product", "source": "call-04" },
+    { "id": "D-02", "date": "2026-07-15", "text": "Two modes, Projects and Tools, not a flat menu", "why": "Clients must easily tell where they do things from where they only see reports", "alternatives": ["Flat menu: Campaigns, Research, Plan and AI on one level"], "by": "VP of Product", "source": "call-04" },
+    { "id": "D-03", "date": "2026-07-15", "text": "Light collapsible sidebar with search and profile in the header", "why": "We needed a clear hierarchy, not a dark colour; the merged option met every point of feedback", "alternatives": ["Dark icon rail", "Light sidebar with a top bar"], "by": "Commercial lead", "source": "call-04" },
+    { "id": "D-04", "date": "2026-07-15", "text": "Planning is a step inside campaign creation; research is optional", "why": "'Create campaign' redirecting to a separate planning tool broke the mental model", "alternatives": ["Keep Advanced Planning as a separate section"], "by": "VP of Product", "source": "call-04" },
+    { "id": "D-05", "date": "2026-07-20", "text": "Critical pages go to dev as soon as they are ready: Home first, then Campaigns; phase 2 in about a month instead of two", "why": "Developers build in parallel close to the client's deadline", "alternatives": ["Hand off everything at the end"], "by": "VP of Product", "source": "email-01" },
+    { "id": "D-06", "date": "2026-07-29", "text": "AI assistant: quick-action tags that pre-fill an editable prompt replace 'Try asking'; 6 agents move into a dropdown in the input field", "why": "Client review: ready-made actions show what the assistant can do", "alternatives": ["'Try asking' prompt suggestions"], "by": "VP of Product", "source": "call-05" },
+    { "id": "D-07", "date": "2026-07-15", "text": "Premium modules stay visible on the homepage, locked, with 'Contact Us'", "why": "Upsell always goes through sales reps", "by": "Commercial lead", "source": "call-04" },
+    { "id": "D-08", "date": "2026-07-29", "text": "Blue is the base colour and lime an accent; charts get a colourful / all-blue theme toggle", "why": "Lime was hard to use on interactive elements", "alternatives": ["Lime as the base colour"], "by": "VP of Product", "source": "call-05" }
+  ],
+  "actions": [
+    { "id": "A-01", "text": "Send the task-level scope plan and the batch order", "owner": "Taisiia S.", "side": "us", "due": "2026-07-20", "status": "done", "source": "call-04" },
+    { "id": "A-02", "text": "Present the AI assistant flow and UI", "owner": "Taisiia S.", "side": "us", "due": "2026-07-29", "status": "done", "source": "call-04" },
+    { "id": "A-03", "text": "Home handoff: clickable prototype, acceptance criteria and edge cases", "owner": "Taisiia S.", "side": "us", "due": "2026-08-05", "status": "open", "source": "email-01" },
+    { "id": "A-04", "text": "AI assistant revisions: quick-action tags and the agent dropdown", "owner": "Taisiia S.", "side": "us", "due": "2026-08-07", "status": "open", "source": "call-05" },
+    { "id": "A-05", "text": "Fix the design-system components in use and document the rest", "owner": "UI designers (2)", "side": "us", "due": "2026-08-21", "status": "open", "source": "call-05" },
+    { "id": "A-06", "text": "Campaigns handoff: guided creation flow", "owner": "Taisiia S.", "side": "us", "due": "2026-08-14", "status": "open", "source": "email-01" },
+    { "id": "A-07", "text": "Confirm the success metrics to track after launch", "owner": "VP of Product", "side": "client", "due": "2026-08-05", "status": "open", "source": "call-05" },
+    { "id": "A-08", "text": "Give access to the client's Figma workspace", "owner": "Project coordinator", "side": "client", "due": "2026-08-14", "status": "open", "source": "call-05" },
+    { "id": "A-09", "text": "Collect the commercial team's comments on the homepage", "owner": "Project coordinator", "side": "client", "due": "2026-07-24", "status": "done", "source": "call-04" }
+  ],
+  "sources": [
+    { "id": "call-01", "type": "call", "date": "2026-06-01", "title": "Kickoff", "participants": ["VP of Product", "Project coordinator", "Design manager", "Taisiia S."], "summary": "Phase 1 agreed: UX audit and first interviews. The goal is a full-cycle platform, not a campaign submission tool.", "changes": [ { "kind": "added", "type": "scope", "text": "Phase 1: audit and interviews" }, { "kind": "added", "type": "constraint", "text": "Inherited design system; NDA" } ] },
+    { "id": "res-01", "type": "research", "date": "2026-06-05", "title": "Interviews, round 1", "author": "Taisiia S.", "summary": "5 internal users. They explain each tool but not the lifecycle, and many don't know what the AI chat can do.", "changes": [ { "kind": "added", "type": "fact", "text": "Users see tools, not a process" } ] },
+    { "id": "res-02", "type": "research", "date": "2026-06-12", "title": "UX audit", "author": "Taisiia S.", "summary": "Heuristics, consistency, analytics, flows and loading. Reports live in two places; 'Create campaign' opens a separate planning tool; three AI entry points look different.", "changes": [ { "kind": "added", "type": "document", "ref": "doc-audit", "text": "Audit report with priorities" } ] },
+    { "id": "call-02", "type": "call", "date": "2026-06-19", "title": "Phase 1 readout", "participants": ["VP of Product", "Commercial lead", "Project coordinator", "Taisiia S."], "summary": "Five findings presented with a direction for each. Interviews stay internal. Pause until phase 2.", "changes": [ { "kind": "added", "type": "feature", "ref": "F-01", "text": "Direction: a campaign entity" }, { "kind": "added", "type": "question", "ref": "Q-01", "text": "Where research goes without a project" }, { "kind": "added", "type": "question", "ref": "Q-02", "text": "When dashboard data arrives" } ] },
+    { "id": "call-03", "type": "call", "date": "2026-07-01", "title": "Phase 2 kickoff", "participants": ["VP of Product", "Commercial lead", "Project coordinator", "Design manager", "Taisiia S."], "summary": "Phase 2 scope: extra interviews, visual style, design-system audit, new flows, prototype. Client role first.", "changes": [ { "kind": "added", "type": "scope", "text": "Homepage, onboarding, Audience Personas, two Pro reports" }, { "kind": "removed", "type": "scope", "text": "Manager and admin flows deferred" } ] },
+    { "id": "res-03", "type": "research", "date": "2026-07-08", "title": "Interviews, round 2", "author": "Taisiia S.", "summary": "4 leads from Client Service, media planning and growth. Departments mapped to modules and lifecycle stages; data timeline for new campaigns.", "changes": [ { "kind": "closed", "type": "question", "ref": "Q-02", "text": "Day 3 first data, day 7 complete" }, { "kind": "added", "type": "document", "ref": "doc-lifecycle", "text": "Lifecycle map" } ] },
+    { "id": "call-04", "type": "call", "date": "2026-07-15", "title": "Structure sign-off", "participants": ["VP of Product", "Commercial lead", "Project coordinator", "Taisiia S."], "summary": "Project entity, status map, two-mode navigation, light sidebar and the guided campaign flow approved.", "changes": [ { "kind": "added", "type": "decision", "ref": "D-01", "text": "Project entity" }, { "kind": "added", "type": "decision", "ref": "D-02", "text": "Projects and Tools" }, { "kind": "added", "type": "decision", "ref": "D-03", "text": "Light sidebar" }, { "kind": "added", "type": "decision", "ref": "D-04", "text": "Planning inside creation" }, { "kind": "closed", "type": "question", "ref": "Q-01", "text": "Brand Hub" } ] },
+    { "id": "email-01", "type": "email", "date": "2026-07-20", "title": "Delivery plan and shorter timeline", "participants": ["Taisiia S.", "VP of Product"], "summary": "Task-level scope plan sent; batches agreed (Home, then Campaigns); phase 2 in about a month; lower-priority report metrics cut.", "changes": [ { "kind": "added", "type": "decision", "ref": "D-05", "text": "Batches and the shorter timeline" } ] },
+    { "id": "call-05", "type": "call", "date": "2026-07-29", "title": "UI review: AI assistant and visual direction", "participants": ["VP of Product", "Commercial lead", "Project coordinator", "Design manager", "Taisiia S."], "summary": "AI assistant reviewed: quick-action tags instead of 'Try asking', agents in a dropdown. Blue base, lime accent, chart theme toggle. Homepage approved for batch 1.", "changes": [ { "kind": "added", "type": "decision", "ref": "D-06", "text": "Quick actions and agent dropdown" }, { "kind": "added", "type": "decision", "ref": "D-08", "text": "Blue base, lime accent" }, { "kind": "changed", "type": "feature", "ref": "F-05", "text": "Homepage approved" }, { "kind": "added", "type": "question", "ref": "Q-04", "text": "Success metrics" }, { "kind": "added", "type": "question", "ref": "Q-05", "text": "Figma workspace access" } ] }
+  ],
+  "docs": [
+    { "id": "doc-ds", "label": "Inherited design system file", "url": "", "kind": "design", "from": "client", "by": "Project coordinator", "date": "2026-06-02", "status": "received", "source": "call-01", "comment": "Made by a previous agency. Contrast problems, no palette structure, too few type styles: the base for the design-system audit." },
+    { "id": "doc-board", "label": "Project FigJam board", "url": "", "kind": "research", "from": "us", "by": "Taisiia S.", "date": "2026-06-12", "status": "received", "source": "res-02", "comment": "Audit screenshots and sticky notes in 24 sections, about 65 unique screens reviewed." },
+    { "id": "doc-audit", "label": "UX audit report", "url": "", "kind": "research", "from": "us", "by": "Taisiia S.", "date": "2026-06-19", "status": "received", "source": "call-02", "comment": "64 issues in 6 areas, each with a screenshot, a priority and its user impact. The duplicated reports in the menu became the main structural finding." },
+    { "id": "doc-lifecycle", "label": "Lifecycle map", "url": "", "kind": "research", "from": "us", "by": "Taisiia S.", "date": "2026-07-08", "status": "received", "source": "res-03", "comment": "Departments, modules and lifecycle stages from both interview rounds. The base for the new IA." },
+    { "id": "doc-entity", "label": "Entity tree and status map", "url": "", "kind": "design", "from": "us", "by": "Taisiia S.", "date": "2026-07-15", "status": "received", "source": "call-04", "comment": "Staff → clients → projects, with what each project holds; 12 statuses × 8 roles with the label each role sees." },
+    { "id": "doc-nav", "label": "Navigation options", "url": "", "kind": "design", "from": "us", "by": "Taisiia S.", "date": "2026-07-15", "status": "received", "source": "call-04", "comment": "Dark rail vs. top header for client, manager and admin, and the merged option that was approved." },
+    { "id": "doc-plan", "label": "Scope plan and timeline", "url": "", "kind": "contract", "from": "us", "by": "Taisiia S.", "date": "2026-07-20", "status": "received", "source": "email-01", "comment": "Tasks for two designers, what runs in parallel and when each part goes to dev, so the client can plan their developers around it." },
+    { "id": "doc-figma", "label": "Figma: redesign and prototype", "url": "", "kind": "design", "from": "us", "by": "Taisiia S.", "date": "2026-07-29", "status": "received", "source": "call-05", "comment": "Flows, UI and the clickable prototype. Batch pages carry acceptance criteria and edge cases." },
+    { "id": "doc-access", "label": "Client Figma workspace access", "url": "", "kind": "access", "from": "client", "by": "Project coordinator", "status": "requested", "due": "2026-08-14", "source": "call-05", "comment": "Needed for the final handoff: files move there with a variables JSON export." }
+  ]
+}

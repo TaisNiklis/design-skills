@@ -26,6 +26,7 @@ names stay in English.
 | `references/research.md` | Why the passport is built this way: sources and design implications | When the user asks why, or wants to change the structure |
 | `templates/passport.json` | Skeleton with one item of each kind, placeholders say what to write | Creating a passport |
 | `examples/medvisit.json` | An illustrative full passport (fictional client, not real work) | To see the expected level of detail |
+| `examples/ai-marketing-platform.json` | A passport rebuilt from a real case study under NDA: people by role, call dates reconstructed | To see how an NDA project is kept |
 | `scripts/check-passport.cjs` | Finds broken ids, missing source / by, bad dates and statuses | Before every render |
 | `scripts/render-passport.cjs` | JSON → one self-contained HTML page (+ optional PNG preview) | After every change |
 
@@ -111,7 +112,9 @@ node <skill-dir>/scripts/render-passport.cjs --input passports/<project>/passpor
 - `--preview passport.png --tab steps` saves a screenshot of one tab or item: `overview`,
   `steps`, `product`, `docs`, `history`, or any id such as `F-04`. It needs Playwright; use
   it to look at the result yourself.
-- The page works offline, in light and dark themes and in print (all tabs one after another).
+- The page works offline and in print (all tabs one after another). It follows the system
+  theme; a button next to the search switches light / dark and remembers the choice.
+  `meta.theme: light | dark` sets the default for a passport.
   Any id in the address (`passport.html#Q-03`) opens that item.
 
 **Sharing.** The HTML is one file; it can be sent or put on any static host. If this session

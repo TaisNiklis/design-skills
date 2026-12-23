@@ -30,7 +30,8 @@ in text (`Q-03`, `D-05`, `doc-01`) become links.
 
 `meta`: `lang` (`en` or `uk`: page labels), `version` (+1 on every update), `updated` (date),
 `updatedAfter` (the source of the latest update; its items get a New / Updated badge),
-`accent` (optional colour), `artifact` (optional id of the published page, so updates replace
+`accent` (optional colour), `theme` (optional default: `light` or `dark`; without it the page
+follows the system, and the reader can switch), `artifact` (optional id of the published page, so updates replace
 it), `illustrative` (only in examples: a note that the content is made up).
 
 ## Overview

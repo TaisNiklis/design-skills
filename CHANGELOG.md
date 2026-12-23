@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23
+- **project-docs 0.2.0**: `project-passport` gets a light / dark theme switch (follows the
+  system by default, remembers the reader's choice, `meta.theme` sets a default) and a second
+  example, `ai-marketing-platform.json`, rebuilt from a real case study under NDA.
+
 ## 2026-12-21
 - **project-docs 0.1.0**: new plugin with `project-passport`: one HTML page per client project
   (Overview, Next steps, Project description with role and feature pages, Documents, History),

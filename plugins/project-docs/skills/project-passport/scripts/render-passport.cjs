@@ -33,7 +33,7 @@ const L = {
     timeline: 'Timeline', allQ: 'Questions', steps: 'Next steps', weDo: 'We do', clientDoes: 'Client does', open: 'Open', answered: 'Answered', all: 'All', aboutQ: 'About', projectWide: 'the whole project',
     asked: { us: 'we asked', client: 'client asked' }, owner: 'answers', due: 'due', overdue: 'overdue', answer: 'Answer', done: 'Done',
     superseded: 'superseded', replacedBy: 'replaced by', replaces: 'replaces', why: 'Why', considered: 'Considered', inFeatures: 'Features',
-    with: 'With', author: 'By', planned: 'Planned', search: 'Search the passport', nothing: 'Nothing found', isNew: 'New', isUpdated: 'Updated',
+    with: 'With', author: 'By', planned: 'Planned', search: 'Search the passport', toDark: 'Dark theme', toLight: 'Light theme', nothing: 'Nothing found', isNew: 'New', isUpdated: 'Updated',
     type: { call: 'Call', document: 'Document', research: 'Research', email: 'Email', chat: 'Chat', workshop: 'Workshop' },
     kind: { added: 'New', changed: 'Changed', closed: 'Closed', removed: 'Removed' }, impact: { high: 'High', medium: 'Medium', low: 'Low' },
   },
@@ -53,7 +53,7 @@ const L = {
     timeline: 'Хронологія', allQ: 'Питання', steps: 'Наступні кроки', weDo: 'Робимо ми', clientDoes: 'Робить клієнт', open: 'Відкриті', answered: 'Закриті', all: 'Усі', aboutQ: 'Про', projectWide: 'проєкт загалом',
     asked: { us: 'питали ми', client: 'питав клієнт' }, owner: 'відповідає', due: 'до', overdue: 'прострочено', answer: 'Відповідь', done: 'Виконано',
     superseded: 'скасовано', replacedBy: 'замінено на', replaces: 'замість', why: 'Чому', considered: 'Розглядали', inFeatures: 'Фічі',
-    with: 'Учасники', author: 'Автор', planned: 'Заплановано', search: 'Пошук по паспорту', nothing: 'Нічого не знайдено', isNew: 'Нове', isUpdated: 'Оновлено',
+    with: 'Учасники', author: 'Автор', planned: 'Заплановано', search: 'Пошук по паспорту', toDark: 'Темна тема', toLight: 'Світла тема', nothing: 'Нічого не знайдено', isNew: 'Нове', isUpdated: 'Оновлено',
     type: { call: 'Дзвінок', document: 'Документ', research: 'Дослідження', email: 'Лист', chat: 'Чат', workshop: 'Воркшоп' },
     kind: { added: 'Нове', changed: 'Змінено', closed: 'Закрито', removed: 'Прибрано' }, impact: { high: 'Високий', medium: 'Середній', low: 'Низький' },
   },
@@ -231,9 +231,12 @@ const start = args.tab || 'overview';
 
 const css = `
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--soft:light-dark(#f3f3f1,#1b1e21);--line:light-dark(#e2e2de,#2c3034);--ink:light-dark(#101418,#eef0f2);--mute:light-dark(#5e646b,#9aa2aa);
---acc:${esc(meta.accent || '#1f4fd8')};--hl:light-dark(#fff1a8,#463c0c);--ok:light-dark(#0f7a4a,#4cc58a);--warn:light-dark(#a35a00,#f0a640);--bad:light-dark(#b3261e,#ff7a70);
+--acc:light-dark(${esc(meta.accent || '#1f4fd8')},color-mix(in srgb,${esc(meta.accent || '#1f4fd8')} 50%,#fff));--hl:light-dark(#fff1a8,#463c0c);--ok:light-dark(#0f7a4a,#4cc58a);--warn:light-dark(#a35a00,#f0a640);--bad:light-dark(#b3261e,#ff7a70);
 --t-call:light-dark(#1f4fd8,#7ea2ff);--t-document:light-dark(#8a4b00,#f0a640);--t-research:light-dark(#0f7a4a,#4cc58a);--t-other:light-dark(#6b4fbb,#b9a4f5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.theme{flex:none;display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:700;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer}.theme:hover{border-color:var(--mute)}
+.ti{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+@media(max-width:520px){.tt{display:none}.theme{padding:0 12px}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
 a{color:var(--acc)}h1{font-size:clamp(30px,4.4vw,44px);line-height:1.1;margin:.15em 0 0;padding-bottom:4px;font-weight:800;letter-spacing:-.01em}
@@ -246,7 +249,7 @@ nav.tabs{position:sticky;top:0;z-index:3;background:var(--soft);border-bottom:1p
 nav.tabs .wrap{display:flex;flex-wrap:wrap;align-items:center;padding-top:12px}nav.tabs .tl{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 100%}
 nav.tabs a{flex:none;padding:8px 12px 10px;font-weight:700;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;font-size:15px}
 nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--ink)}nav.tabs a em{margin-left:5px}
-.search{order:-1;flex-basis:100%;padding-bottom:6px}.search input{font:inherit;font-size:16px;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.search{order:-1;flex-basis:100%;padding-bottom:6px;display:flex;gap:8px}.search input{font:inherit;font-size:16px;flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 main{padding-block:28px 56px}.panel>h1.ph{display:none}
 .lead{font-size:19px;line-height:1.5}.now{font-size:17px}.lastc{font-size:14px;margin-top:10px}
 .kv{margin:16px 0 28px;border-top:1px solid var(--line)}.kv>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -311,7 +314,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .js .panel[hidden],.js .page[hidden],.js .pmain[hidden]{display:none}.js .page{border:0;margin:0;padding:0}
 .searching .panel,.searching .page,.searching .pmain{display:block!important}.searching .panel>h1.ph{display:block;font-size:24px;margin:24px 0 12px}.searching .page{border-top:1px solid var(--line)!important;padding-top:16px!important;margin-top:16px!important}
 .searching .s:not(.hit),.searching .nohit{display:none!important}.searching .seg,.searching .back,.searching .cats{display:none}.searching .dlay{display:block}
-@media print{nav.tabs,.seg,.back,.cats{display:none}.dlay{display:block}.panel,.page,.pmain,[data-f]{display:block!important}.panel>h1.ph{display:block;font-size:26px;margin-top:28px}details>*{display:block}.card{break-inside:avoid}}
+@media print{:root{color-scheme:light!important}nav.tabs,.seg,.back,.cats{display:none}.dlay{display:block}.panel,.page,.pmain,[data-f]{display:block!important}.panel>h1.ph{display:block;font-size:26px;margin-top:28px}details>*{display:block}.card{break-inside:avoid}}
 `;
 
 const script = `{
@@ -339,6 +342,11 @@ q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();document.bo
 const cl=[...document.querySelectorAll('.cats a')];if(cl.length&&'IntersectionObserver' in window){const vis=new Map();
  const io=new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target.id,e.isIntersecting));const on=cl.find(a=>vis.get(a.hash.slice(1)));if(on)cl.forEach(a=>a.classList.toggle('on',a===on))},{rootMargin:'-140px 0px -55% 0px'});
  cl.forEach(a=>{const t=document.getElementById(a.hash.slice(1));if(t)io.observe(t)})}
+const tb=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme: dark)');
+const cur=()=>document.documentElement.dataset.theme||(mq.matches?'dark':'light');
+const paint=()=>{const next=cur()==='dark'?'light':'dark';tb.querySelector('.tt').textContent=tb.dataset[next];tb.setAttribute('aria-label',tb.dataset[next]);tb.setAttribute('aria-pressed',cur()==='dark')};
+tb.addEventListener('click',()=>{const t=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('passport-theme',t)}catch(e){}paint()});
+mq.addEventListener('change',paint);paint();
 addEventListener('hashchange',route);route();addEventListener('load',()=>setTimeout(()=>{if(ids.includes(location.hash.slice(1)))scrollTo(0,0)},0));
 }`;
 
@@ -346,10 +354,11 @@ const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><m
 <title>${esc(P.name || 'Project passport')}</title>
 <meta name="claude:search" content="${esc(`Project passport for ${P.name || 'a project'}: a one-column project document with an overview and scope, a project description with a page per user role and per feature, documents with notes, and a history of calls, research, decisions and questions. Every change shows its source, date and who decided.`)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>${css}</style></head><body>
+<style>${css}</style>
+<script>{let t='${esc(meta.theme || '')}';try{t=localStorage.getItem('passport-theme')||t}catch(e){}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}</script></head><body>
 <header class="top-h pad"><div class="wrap"><p class="kicker">${esc(P.client)} · ${L.updated} ${esc(fmt(meta.updated, true))}${last ? ` ${L.after} <a href="#${esc(last.ev)}">${esc(last.title)}</a>` : ''}${meta.version ? ` · v${esc(meta.version)}` : ''}</p><h1>${esc(P.name)}</h1></div></header>
 <nav class="tabs pad" aria-label="Sections"><div class="wrap"><div class="tl">${tabs.map(([id, t, n]) => `<a href="#${id}">${t}${n ? `<em>${n}</em>` : ''}</a>`).join('')}</div>
-<label class="search"><input id="q" type="search" placeholder="${L.search}" aria-label="${L.search}"></label></div></nav>
+<div class="search"><input id="q" type="search" placeholder="${L.search}" aria-label="${L.search}"><button type="button" class="theme" id="theme" data-dark="${L.toDark}" data-light="${L.toLight}"><span class="ti" aria-hidden="true"></span><span class="tt"></span></button></div></div></nav>
 <main class="pad"><div class="wrap"><p id="none" class="empty" hidden>${L.nothing}</p>
 ${tabs.map(([id, t, , body]) => `<div class="panel" id="${id}"><h1 class="ph">${t}</h1>${body}</div>`).join('\n')}
 ${meta.illustrative ? `<p class="note">${esc(meta.illustrative)}</p>` : ''}</div></main>
